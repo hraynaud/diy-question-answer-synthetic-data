@@ -1,12 +1,24 @@
-"""Step 6: iteration helpers. Prompt edits themselves are done by hand, as new version files.
+"""Step 6: iteration helpers. The prompt changes themselves are the owner's, as new files.
 
-Phase A (judge): show the worst-agreement dimension and the disagreeing items.
-Phase B (generator): rank segments by overall pass rate, show worst segment x worst dimension.
-Both: append an entry to iteration-log.md (change, hypothesis, result, decision, next step),
-and compute improvement = (baseline_fail - corrected_fail) / baseline_fail.
+Phase A (judge): `worst_agreement` lists dimensions by holdout agreement, lowest first.
+Phase B (generator): `rank_segments` lists categories by overall pass rate, lowest first,
+with each one's worst dimension. `compare` gives the before/after improvement ratio,
+`log_iteration` records each change, and `rerun_auto` generates, gates and judges a new run
+(labeling stays a separate, interactive step).
 """
 
 from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+from diyqa.config import ITERATION_LOG, SETTINGS, RunPaths, Settings
+from diyqa.llm import StructuredClient
+from diyqa.schemas import DIMENSIONS, GateReport
+from diyqa.step1_generate import generate
+from diyqa.step2_gate import Normalize, Precheck, run_gate
+from diyqa.step4_judge import judge
 
 
 def improvement(baseline_failure_rate: float, corrected_failure_rate: float) -> float:
@@ -15,9 +27,124 @@ def improvement(baseline_failure_rate: float, corrected_failure_rate: float) -> 
     return (baseline_failure_rate - corrected_failure_rate) / baseline_failure_rate
 
 
+@dataclass(frozen=True)
+class SegmentRank:
+    segment: str
+    overall: float
+    worst_dim: str
+    worst_rate: float
+
+
+def worst_agreement(metrics: dict) -> list[tuple[str, float]]:
+    holdout = metrics["agreement"].get("holdout")
+    if not holdout:
+        raise ValueError("no holdout agreement yet: label more items (Section 3) and analyze")
+    return sorted(((d, holdout[d]) for d in DIMENSIONS), key=lambda p: (p[1], p[0]))
+
+
+def rank_segments(metrics: dict) -> list[SegmentRank]:
+    ranks = []
+    for seg, rates in metrics["judge_by_segment"].items():
+        if not seg.startswith("category:"):
+            continue
+        worst = min(DIMENSIONS, key=lambda d: rates[d])
+        ranks.append(SegmentRank(seg, rates["overall"], worst, rates[worst]))
+    return sorted(ranks, key=lambda r: (r.overall, r.worst_rate))
+
+
+def failure_rate(metrics: dict) -> float:
+    return 1 - metrics["judge_by_segment"]["all"]["overall"]
+
+
+def _before_after(before: dict, after: dict) -> dict[str, dict[str, float]]:
+    return {k: {"before": before[k], "after": after[k]} for k in (*DIMENSIONS, "overall")}
+
+
+def compare(baseline_metrics: dict, corrected_metrics: dict) -> dict:
+    base, fix = failure_rate(baseline_metrics), failure_rate(corrected_metrics)
+    ratio = improvement(base, fix)
+    hb = baseline_metrics.get("human_by_segment", {}).get("all")
+    hc = corrected_metrics.get("human_by_segment", {}).get("all")
+    return {
+        "baseline_run": baseline_metrics["run"],
+        "corrected_run": corrected_metrics["run"],
+        "baseline_failure": base,
+        "corrected_failure": fix,
+        "improvement": ratio,
+        "meets_target": ratio >= 0.80,
+        "judge": _before_after(
+            baseline_metrics["judge_by_segment"]["all"],
+            corrected_metrics["judge_by_segment"]["all"],
+        ),
+        "human": _before_after(hb, hc) if hb and hc else None,
+    }
+
+
+def _pct(x: float | None) -> str:
+    return "-" if x is None else f"{x:.0%}"
+
+
+def log_iteration(
+    n: int,
+    title: str,
+    phase: str,
+    change: str,
+    hypothesis: str,
+    result: str,
+    decision: str,
+    next_step: str,
+    min_agreement: float | None,
+    failure_rate: float | None,
+    path: Path = ITERATION_LOG,
+) -> None:
+    """Add a row to the summary table and an `### Iteration N` block (the brief's format)."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    sep = next(i for i, ln in enumerate(lines) if ln.startswith("|---"))
+    end = sep + 1
+    while end < len(lines) and lines[end].startswith("|"):
+        end += 1
+    row = (
+        f"| {n} | {phase} | {change} | {_pct(min_agreement)} | {_pct(failure_rate)} | {decision} |"
+    )
+    lines.insert(end, row)
+    block = [
+        "",
+        f"### Iteration {n}: {title}",
+        f"- **Date**: {date.today().isoformat()}",
+        f"- **Change**: {change}",
+        f"- **Hypothesis**: {hypothesis}",
+        f"- **Result**: {result}",
+        f"- **Decision**: {decision}",
+        f"- **Next step**: {next_step}",
+    ]
+    path.write_text("\n".join(lines + block) + "\n", encoding="utf-8")
+
+
+def rerun_auto(
+    run: str,
+    prompt_version: str,
+    judge_version: str,
+    n: int,
+    precheck: Precheck,
+    normalize_question: Normalize,
+    gen_client: StructuredClient,
+    gen_model: str,
+    judge_client: StructuredClient,
+    judge_model: str,
+    settings: Settings = SETTINGS,
+) -> GateReport:
+    """Steps 1, 2 and 4 on a new run. Label it (Section 3), then analyze it (Section 5)."""
+    if RunPaths(run).generated.exists():
+        raise ValueError(f"run {run!r} already has generated items: pick a new run name")
+    generate(run, prompt_version, n, gen_client, gen_model, settings=settings)
+    report = run_gate(run, precheck, normalize_question, settings)
+    judge(run, judge_version, judge_client, judge_model, settings)
+    return report
+
+
 def phase_a(run: str, judge_version: str) -> None:
-    raise NotImplementedError("Step 6 Phase A: judge calibration report")
+    raise NotImplementedError("CLI wiring comes after the notebook")
 
 
 def phase_b(run: str, judge_version: str) -> None:
-    raise NotImplementedError("Step 6 Phase B: worst segment x dimension")
+    raise NotImplementedError("CLI wiring comes after the notebook")
