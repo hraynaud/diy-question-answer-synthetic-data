@@ -126,6 +126,7 @@ class LabelRecord(DimScores):
     trace_id: str
     labeler: Literal["human", "llm_judge"]
     judge_prompt_version: str | None = None
+    split: Literal["tune", "holdout"] | None = None  # human labels only
     overall_pass: bool
     timestamp: datetime = Field(default_factory=now_utc)
 

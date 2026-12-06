@@ -10,6 +10,7 @@ PROMPTS_DIR = ROOT / "prompts"
 RUNS_DIR = ROOT / "runs"
 VIZ_DIR = ROOT / "visualizations"
 ITERATION_LOG = ROOT / "iteration-log.md"
+_CATEGORIES = ("appliance", "plumbing", "electrical", "hvac", "general")  # = schemas.Category
 
 
 @dataclass(frozen=True)
@@ -19,15 +20,23 @@ class Settings:
     judge_model: str = "anthropic/claude-sonnet-5-5"
     generator_temperature: float = 0.9
     judge_temperature: float = 0.0  # must stay below the generator's
-    max_retries: int = 3
+    max_retries: int = 3  # Instructor's re-asks when output fails validation
     request_delay_s: float = 0.5  # simple rate limiting between calls
+    max_attempts: int = 4  # tries on rate limits and server errors
+    backoff_base_s: float = 2.0  # sleep base * 2**attempt between tries
 
     items_per_run: int = 60  # >= 50 after the gate
     min_category_share: float = 0.18  # 20% benchmark split, with tolerance
     dedup_threshold: float = 0.92  # similarity above this = duplicate
 
-    # TODO: the description leaves the dataset id blank; fill in from the course page.
+    # The brief leaves the dataset id blank; until it is known, use the brief's stated counts.
     benchmark_dataset: str = ""
+    benchmark_counts: dict[str, int] = field(default_factory=lambda: {c: 1000 for c in _CATEGORIES})
+    benchmark_source: str = "brief (1,000 per category)"
+
+    human_label_target: int = 30
+    holdout_fraction: float = 1 / 3
+    holdout_seed: int = 20261206
 
     agreement_target: float = 0.80
     dim_targets: dict[str, float] = field(
@@ -53,7 +62,7 @@ class RunPaths:
 
     @property
     def dir(self) -> Path:
-        return RUNS_DIR / self.run
+        return RUNS_DIR / self.run  # module global, read at call time (tests monkeypatch it)
 
     @property
     def generated(self) -> Path:
@@ -71,9 +80,15 @@ class RunPaths:
     def human(self) -> Path:
         return self.dir / "step3_human_labels.jsonl"
 
-    @property
-    def judge(self) -> Path:
-        return self.dir / "step4_judge_labels.jsonl"
+    def judge(self, version: str) -> Path:
+        """One file per judge prompt version, so Phase A reruns never overwrite."""
+        return self.dir / f"step4_judge_labels.{version}.jsonl"
+
+    @staticmethod
+    def require(path: Path) -> Path:
+        if not path.exists():
+            raise FileNotFoundError(f"{path} not found: run the step that writes it first")
+        return path
 
     @property
     def metrics(self) -> Path:

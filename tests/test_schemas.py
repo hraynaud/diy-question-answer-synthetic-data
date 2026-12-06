@@ -76,3 +76,33 @@ def test_prompt_templates_load():
     gen = load("generator", "v1-baseline")
     assert "{category}" in gen.user
     assert "{item_json}" in load("judge", "v1").user
+
+
+def test_human_label_split_optional():
+    rec = LabelRecord.model_validate({"trace_id": "t", "labeler": "human", **_scores()})
+    assert rec.split is None
+    rec = LabelRecord.model_validate(
+        {"trace_id": "t", "labeler": "human", "split": "holdout", **_scores()}
+    )
+    assert rec.split == "holdout"
+
+
+def test_label_split_rejects_other_values():
+    with pytest.raises(ValidationError):
+        LabelRecord.model_validate(
+            {"trace_id": "t", "labeler": "human", "split": "train", **_scores()}
+        )
+
+
+def test_run_paths_judge_file_per_version():
+    from diyqa.config import RunPaths
+
+    assert RunPaths("r").judge("v2").name == "step4_judge_labels.v2.jsonl"
+
+
+def test_require_names_missing_file(tmp_path):
+    from diyqa.config import RunPaths
+
+    missing = tmp_path / "nope.jsonl"
+    with pytest.raises(FileNotFoundError, match="nope.jsonl"):
+        RunPaths("r").require(missing)
