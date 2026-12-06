@@ -1,0 +1,29 @@
+"""Shared test data."""
+
+from diyqa.schemas import QAItem
+
+GOOD_ITEM = {
+    "question": "My ceiling light fixture is flickering intermittently — how can I fix this myself?",
+    "answer": "Tools: replacement bulb, voltage tester, stable ladder, wire nuts, screwdriver set. "
+    "Check the bulb, then turn off the breaker and re-make the wire nut connections.",
+    "equipment_problem": "Ceiling light fixture flickering intermittently",
+    "tools_required": ["replacement bulb", "voltage tester", "stable ladder", "wire nuts"],
+    "steps": [
+        "Turn off the light and check that the bulb is screwed in firmly",
+        "Replace the bulb with a known working one to rule out a faulty bulb",
+        "If flickering continues, turn off the breaker and verify power is off with a tester",
+        "Remove the fixture mounting screws and re-twist each wire nut connection",
+    ],
+    "safety_info": "Turn off the circuit breaker before accessing fixture wiring. Use a stable "
+    "ladder on a flat surface — never stand on the top step.",
+    "tips": [
+        (
+            "If the fixture flickers only when the furnace or AC kicks on, you may have a loose "
+            "neutral at the panel — that needs an electrician."
+        )
+    ],
+}
+
+
+def item(**over) -> QAItem:
+    return QAItem.model_validate({**GOOD_ITEM, **over})

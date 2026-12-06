@@ -1,20 +1,17 @@
 """Step 1: generation.
 
 One structured prompt, parameterized by category, through Instructor -> QAItem.
-Writes runs/<run>/step1_generated.jsonl: one GenerationRecord per attempt
+Appends one GenerationRecord per attempt to runs/<run>/step1_generated.jsonl
 (prompt variant, category, model, timestamp, raw response, item or error).
-
-TODO:
-- spread items_per_run evenly across the 5 categories (round-robin or weighted)
-- trace_id = f"{run}-{n:03d}"
-- capture the raw response (instructor create_with_completion) for the log
-- never crash on one bad output: record the error and continue
-- backoff on 429/5xx, sleep SETTINGS.request_delay_s between calls
+A failed call is recorded and the run continues.
 """
 
 from __future__ import annotations
 
-from diyqa.schemas import Category
+from diyqa import jsonl, prompts
+from diyqa.config import SETTINGS, RunPaths, Settings
+from diyqa.llm import StructuredClient, call_structured
+from diyqa.schemas import Category, GenerationRecord, QAItem
 
 CATEGORY_DESCRIPTIONS: dict[Category, str] = {
     Category.APPLIANCE: "refrigerators, washing machines, dryers, dishwashers, ovens",
@@ -26,5 +23,61 @@ CATEGORY_DESCRIPTIONS: dict[Category, str] = {
 }
 
 
+def load_generated(run: str) -> list[GenerationRecord]:
+    return list(jsonl.read(RunPaths(run).generated, GenerationRecord))
+
+
+def generate(
+    run: str,
+    prompt_version: str,
+    n: int,
+    client: StructuredClient,
+    model: str,
+    categories: list[Category] | None = None,
+    settings: Settings = SETTINGS,
+) -> list[GenerationRecord]:
+    """Generate n items, categories in rotation, appending each record as it is made."""
+    template = prompts.load("generator", prompt_version)
+    cats = categories or list(Category)
+    path = RunPaths(run).generated
+    start = len(load_generated(run))
+    out: list[GenerationRecord] = []
+    for i in range(n):
+        cat = cats[i % len(cats)]
+        user = template.render_user(
+            category=cat.value, category_description=CATEGORY_DESCRIPTIONS[cat]
+        )
+        fields = {
+            "trace_id": f"{run}-{start + i + 1:03d}",
+            "run": run,
+            "prompt_variant": prompt_version,
+            "category": cat,
+            "model": model,
+        }
+        try:
+            obj, raw = call_structured(
+                client, QAItem, template.system, user, settings.generator_temperature, settings
+            )
+            rec = GenerationRecord(**fields, raw_response=raw, item=obj)
+        except Exception as e:  # noqa: BLE001 - one bad item never stops the run
+            rec = GenerationRecord(**fields, raw_response="", error=f"{type(e).__name__}: {e}")
+        jsonl.append(path, rec)
+        out.append(rec)
+    return out
+
+
+def top_up(
+    run: str,
+    prompt_version: str,
+    category: Category,
+    n: int,
+    client: StructuredClient,
+    model: str,
+    settings: Settings = SETTINGS,
+) -> list[GenerationRecord]:
+    """More items for one short category (when the gate's distribution check fails)."""
+    return generate(run, prompt_version, n, client, model, [category], settings)
+
+
 def run(run: str, prompt_variant: str, n: int | None = None) -> None:
-    raise NotImplementedError("Step 1: generation")
+    raise NotImplementedError("CLI wiring comes after the notebook")
