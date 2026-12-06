@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.env
+runs/*/
+!runs/.gitkeep
+.pytest_cache/
+.ruff_cache/
+.superpowers/
+.DS_Store

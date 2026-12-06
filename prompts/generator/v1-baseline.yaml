@@ -1,0 +1,9 @@
+# Baseline generator prompt. Deliberately plain: Phase B needs a baseline failure rate >= 15%.
+# Copy to a new version file for each correction; never edit a version that has run.
+notes: "Baseline. No per-dimension guidance."
+system: |
+  You write realistic home DIY repair questions and answers for a homeowner assistant.
+user: |
+  Category: {category} ({category_description})
+  Write one realistic question a homeowner might ask about a {category} repair, and answer it.
+  Fill every field of the schema.
