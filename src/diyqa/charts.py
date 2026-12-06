@@ -26,6 +26,7 @@ SHORT = {
     "tip_usefulness": "D6 tips",
 }
 LABELS = [SHORT[d] for d in DIMENSIONS]
+HATCHES = ("", "//", "..", "xx", "\\\\")  # tells judge versions apart; colour shows the value
 
 
 def _save(fig, name: str) -> Path:
@@ -68,6 +69,7 @@ def segment_heatmap(metrics: dict) -> Path:
         yticklabels=[s.split(":", 1)[1] for s in segs],
         cbar_kws={"label": "Pass rate"},
     )
+    ax.tick_params(axis="y", rotation=0)
     ax.set_xlabel("Dimension")
     ax.set_ylabel("Category")
     ax.set_title(f"Pass rate by category and dimension — run {metrics['run']} (LLM judge)")
@@ -83,17 +85,19 @@ def agreement_chart(metrics_by_version: dict[str, dict], split: str = "holdout")
     for i, v in enumerate(versions):
         agree = metrics_by_version[v]["agreement"].get(split) or dict.fromkeys(DIMENSIONS, 0.0)
         vals = np.array([agree[d] for d in DIMENSIONS])
-        ax.bar(
+        bars = ax.bar(
             x + i * width,
             vals,
             width,
             label=f"judge {v}",
             color=plt.cm.RdYlGn(norm(np.clip(vals, 0.4, 1.0))),
             edgecolor="black",
+            hatch=HATCHES[i % len(HATCHES)],
         )
+        ax.bar_label(bars, labels=[f"{a:.0%}" for a in vals], fontsize=8)
     ax.axhline(SETTINGS.agreement_target, ls="--", color="grey", label="80% target")
     ax.set_xticks(x + width * (len(versions) - 1) / 2, LABELS)
-    ax.set_ylim(0, 1.05)
+    ax.set_ylim(0, 1.12)
     ax.set_ylabel(f"Human/judge agreement ({split})")
     run = next(iter(metrics_by_version.values()))["run"]
     ax.set_title(f"Human vs LLM agreement per dimension — run {run}, {split} labels")

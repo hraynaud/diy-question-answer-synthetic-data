@@ -33,3 +33,4 @@ packages = ["src/diyqa"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["pipeline.ipynb"]  # imports are for later sections; owner code lives there

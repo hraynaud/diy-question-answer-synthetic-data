@@ -10,7 +10,22 @@ export ANTHROPIC_API_KEY=...   # or another provider; models are set in src/diyq
 uv run pytest
 ```
 
-## Run the pipeline
+## Working in the notebook
+
+`pipeline.ipynb` walks through the six steps in order. Cells marked ✍ are yours to write, and
+cells marked ✔ check your function on worked examples. Everything else calls the tested
+`diyqa` package.
+
+1. In a terminal: `export ANTHROPIC_API_KEY=...`, then `uv sync` and `code .` (VS Code inherits
+   the key from that terminal).
+2. Open `pipeline.ipynb` and pick the `.venv` interpreter as the kernel when VS Code asks.
+3. Run Section 0, then work down. After a kernel restart, run Section 0 again and continue from
+   any section: each one reads the files the previous step wrote under `runs/<run>/`.
+
+`tests/reference.py` holds working versions of your four functions for testing the plumbing.
+Don't open it if you want to solve the exercises yourself.
+
+## Run the pipeline (CLI, not wired yet)
 
 Each step reads the files the previous step wrote under `runs/<run>/`.
 
@@ -40,4 +55,4 @@ steps 1–5 again under a new run name, with `--compare-to baseline` on `analyze
 
 ## Status
 
-Scaffold: the schemas, prompt loading and improvement ratio are implemented and tested. Steps 1–6 are stubs.
+The plumbing for all six steps is implemented and tested, and the notebook drives it. The CLI commands are still stubs: they get wired up once your functions have moved into the package (notebook Section 7).
