@@ -56,7 +56,7 @@ def generate(
         }
         try:
             obj, raw = call_structured(
-                client, QAItem, template.system, user, settings.generator_temperature, settings
+                client, QAItem, template.system, user, settings.generator_effort, settings
             )
             rec = GenerationRecord(**fields, raw_response=raw, item=obj)
         except Exception as e:  # noqa: BLE001 - one bad item never stops the run

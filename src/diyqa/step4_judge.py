@@ -1,6 +1,6 @@
 """Step 4: LLM-as-Judge.
 
-A different prompt and a lower temperature than the generator, with structured output
+A different prompt and model than the generator, more effort, with structured output
 (DimScores). Labels go to one file per judge prompt version, so Phase A can rerun the
 judge on the same items without overwriting. Resumable: items already judged with this
 version are skipped; a call that fails is reported and can be retried by running again.
@@ -49,7 +49,7 @@ def judge(
         user = template.render_user(item_json=rec.item.model_dump_json(indent=2))
         try:
             scores, _ = call_structured(
-                client, DimScores, template.system, user, settings.judge_temperature, settings
+                client, DimScores, template.system, user, settings.judge_effort, settings
             )
         except Exception as e:  # noqa: BLE001 - report and continue; rerun to retry
             print(f"{rec.trace_id}: judge call failed: {type(e).__name__}: {e}")

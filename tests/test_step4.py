@@ -59,12 +59,12 @@ def test_resume_skips_existing():
     assert len(ids) == len(set(ids))
 
 
-def test_judge_temperature_below_generator():
+def test_judge_uses_judge_effort():
     make_gated_run("r", 1, S)
     client = FakeClient([PASS])
     judge("r", "v1", client, "jm", S)
-    assert client.calls[0]["temperature"] == S.judge_temperature
-    assert S.judge_temperature < S.generator_temperature
+    assert client.calls[0]["output_config"] == {"effort": S.judge_effort}
+    assert "temperature" not in client.calls[0]
 
 
 def test_item_sent_to_judge():

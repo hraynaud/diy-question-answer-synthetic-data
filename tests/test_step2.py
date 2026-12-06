@@ -91,6 +91,22 @@ def test_precheck_raising_names_trace_id():
         _gate(precheck=boom)
 
 
+def test_normalize_raising_names_trace_id():
+    _gen(_items(1))
+
+    def boom(q):
+        raise AttributeError("oops")
+
+    with pytest.raises(ValueError, match="r-001"):
+        run_gate("r", reference.precheck, boom, S)
+
+
+def test_normalize_must_return_str():
+    _gen(_items(1))
+    with pytest.raises(ValueError, match="r-001"):
+        run_gate("r", reference.precheck, lambda q: None, S)
+
+
 def test_passed_items_requires_gate_file():
     with pytest.raises(FileNotFoundError):
         passed_items("r")

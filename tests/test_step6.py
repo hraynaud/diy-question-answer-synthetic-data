@@ -25,9 +25,10 @@ def _rates(overall, **dims):
     return dict.fromkeys(DIMENSIONS, 1.0) | dims | {"overall": overall}
 
 
-def _metrics(run="r", overall=0.68, segs=None, holdout=None, human=None):
+def _metrics(run="r", overall=0.68, segs=None, holdout=None, human=None, judge_version="v2"):
     return {
         "run": run,
+        "judge_version": judge_version,
         "judge_by_segment": {"all": _rates(overall)} | (segs or {}),
         "human_by_segment": {"all": human} if human else {},
         "agreement": {"all": None, "tune": None, "holdout": holdout},
@@ -83,6 +84,17 @@ def test_compare_improvement():
 def test_compare_includes_human_when_both_have_labels():
     c = compare(_metrics("base", 0.6, human=_rates(0.5)), _metrics("fix", 0.95, human=_rates(0.9)))
     assert c["human"]["overall"] == {"before": 0.5, "after": 0.9}
+
+
+def test_compare_reports_judge_versions():
+    c = compare(_metrics("base", 0.68), _metrics("fix", 0.95))
+    assert c["baseline_judge"] == c["corrected_judge"] == "v2"
+
+
+def test_compare_refuses_different_judge_versions():
+    # A different judge moves pass rates on its own; the ratio would not measure the generator.
+    with pytest.raises(ValueError, match="v1.*v2"):
+        compare(_metrics("base", 0.68, judge_version="v1"), _metrics("fix", 0.95))
 
 
 def test_log_iteration_appends_block_and_row(tmp_path):

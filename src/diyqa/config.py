@@ -18,8 +18,13 @@ class Settings:
     # instructor.from_provider strings, e.g. "anthropic/claude-sonnet-5-5"
     generator_model: str = "anthropic/claude-haiku-5-5"
     judge_model: str = "anthropic/claude-sonnet-5-5"
-    generator_temperature: float = 0.9
-    judge_temperature: float = 0.0  # must stay below the generator's
+    # These models reject a non-default temperature, so the brief's "judge at a lower
+    # temperature" can't be set. Effort (low|medium|high|xhigh|max) is the knob they take:
+    # how hard the model thinks before answering. The judge's consistency comes from its
+    # rubric and structured output; it gets more effort so it reads each item carefully.
+    generator_effort: str = "medium"
+    judge_effort: str = "high"
+    max_tokens: int = 16000  # room for thinking plus the answer; non-streaming calls
     max_retries: int = 3  # Instructor's re-asks when output fails validation
     request_delay_s: float = 0.5  # simple rate limiting between calls
     max_attempts: int = 4  # tries on rate limits and server errors

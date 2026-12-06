@@ -22,7 +22,8 @@ class StructuredClient(Protocol):
 
 def client_for(model: str) -> instructor.Instructor:
     """`model` is an instructor provider string, e.g. "anthropic/claude-sonnet-5-5"."""
-    return instructor.from_provider(model)
+    # JSON_SCHEMA = the API's native structured output; it keeps our output_config.effort.
+    return instructor.from_provider(model, mode=instructor.Mode.JSON_SCHEMA)
 
 
 def generator_client() -> instructor.Instructor:
@@ -36,11 +37,23 @@ def judge_client() -> instructor.Instructor:
 _TRANSIENT_NAMES = ("RateLimit", "Connection", "Timeout")
 
 
-def is_transient(e: BaseException) -> bool:
+def _is_transient_one(e: BaseException) -> bool:
     status = getattr(e, "status_code", None)
     if isinstance(status, int) and (status == 429 or status >= 500):
         return True
     return any(n in type(e).__name__ for n in _TRANSIENT_NAMES)
+
+
+def is_transient(e: BaseException) -> bool:
+    """True for rate limits, server errors and network errors, also when Instructor wraps them."""
+    seen: set[int] = set()
+    cur: BaseException | None = e
+    while cur is not None and id(cur) not in seen:
+        if _is_transient_one(cur):
+            return True
+        seen.add(id(cur))
+        cur = cur.__cause__ or cur.__context__
+    return False
 
 
 def _raw_text(completion: Any) -> str:
@@ -53,7 +66,7 @@ def call_structured[M: BaseModel](
     response_model: type[M],
     system: str,
     user: str,
-    temperature: float,
+    effort: str,
     settings: Settings = SETTINGS,
     sleep: Callable[[float], None] = time.sleep,
 ) -> tuple[M, str]:
@@ -64,9 +77,9 @@ def call_structured[M: BaseModel](
             obj, completion = client.create_with_completion(
                 messages=messages,
                 response_model=response_model,
-                temperature=temperature,
+                output_config={"effort": effort},
                 max_retries=settings.max_retries,
-                max_tokens=4096,
+                max_tokens=settings.max_tokens,
             )
         except Exception as e:
             if not is_transient(e) or attempt == settings.max_attempts - 1:

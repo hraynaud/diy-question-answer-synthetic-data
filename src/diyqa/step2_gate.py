@@ -34,6 +34,20 @@ def _checks(rec: GenerationRecord, precheck: Precheck) -> dict[str, bool]:
     return {"schema": True, **result}
 
 
+def _key(rec: GenerationRecord, normalize_question: Normalize) -> str:
+    try:
+        key = normalize_question(rec.item.question)
+    except Exception as e:
+        raise ValueError(
+            f"normalize_question raised on {rec.trace_id}: {type(e).__name__}: {e}"
+        ) from e
+    if not isinstance(key, str):
+        raise ValueError(  # noqa: TRY004 — one error type for every bad owner function
+            f"normalize_question must return str; got {key!r} for {rec.trace_id}"
+        )
+    return key
+
+
 def run_gate(
     run: str, precheck: Precheck, normalize_question: Normalize, settings: Settings = SETTINGS
 ) -> GateReport:
@@ -50,7 +64,7 @@ def run_gate(
         dropped.update(name for name, ok in checks.items() if not ok)
         duplicate_of = None
         if all(checks.values()):
-            key = normalize_question(rec.item.question)
+            key = _key(rec, normalize_question)
             duplicate_of = seen.get(key)
             if duplicate_of is None:
                 seen[key] = rec.trace_id

@@ -63,4 +63,4 @@ def test_prompt_rendered_with_category():
     _gen(client, 1, categories=[Category.PLUMBING])
     user = next(m for m in client.calls[0]["messages"] if m["role"] == "user")["content"]
     assert CATEGORY_DESCRIPTIONS[Category.PLUMBING] in user
-    assert client.calls[0]["temperature"] == S.generator_temperature
+    assert client.calls[0]["output_config"] == {"effort": S.generator_effort}

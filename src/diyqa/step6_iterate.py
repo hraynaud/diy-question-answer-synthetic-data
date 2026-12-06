@@ -61,6 +61,13 @@ def _before_after(before: dict, after: dict) -> dict[str, dict[str, float]]:
 
 
 def compare(baseline_metrics: dict, corrected_metrics: dict) -> dict:
+    """Before/after for the generator fix. Both runs must be scored by the same judge version."""
+    jb, jc = baseline_metrics.get("judge_version"), corrected_metrics.get("judge_version")
+    if jb != jc:
+        raise ValueError(
+            f"judge versions differ: baseline {jb}, corrected {jc}; "
+            f"re-judge the baseline with {jc} (section 4) before comparing"
+        )
     base, fix = failure_rate(baseline_metrics), failure_rate(corrected_metrics)
     ratio = improvement(base, fix)
     hb = baseline_metrics.get("human_by_segment", {}).get("all")
@@ -68,6 +75,8 @@ def compare(baseline_metrics: dict, corrected_metrics: dict) -> dict:
     return {
         "baseline_run": baseline_metrics["run"],
         "corrected_run": corrected_metrics["run"],
+        "baseline_judge": jb,
+        "corrected_judge": jc,
         "baseline_failure": base,
         "corrected_failure": fix,
         "improvement": ratio,
