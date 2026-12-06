@@ -1,28 +1,90 @@
 """Step 2: data-quality gate (first pass, before any labeling).
 
-Per item (drop on fail): Pydantic schema check, then cheap pre-checks per dimension.
-Per batch (regenerate on fail): dedup, and each category >= SETTINGS.min_category_share.
-Writes step2_gate.jsonl (GateResult per item) and step2_report.json (GateReport).
-
-TODO:
-- dedup by normalized question first; embeddings later if needed
-- compare category shares with the Hugging Face benchmark (load it once, cache counts)
+Per item (dropped on fail): the schema check (did Step 1 get a valid QAItem?) and the
+owner's `precheck`. Per batch: dedup with the owner's `normalize_question`, and each
+category's share of the passed items >= Settings.min_category_share.
+Writes step2_gate.jsonl (one GateResult per generated record) and step2_report.json.
 """
 
 from __future__ import annotations
 
-# Cheap filters. Not the full evaluation: the judge does that in Step 4.
-GENERIC_SAFETY_PHRASES = ("be careful", "use caution", "stay safe", "be safe")  # D2
-GENERIC_TIP_PHRASES = ("good luck", "take your time", "you've got this")  # D6
-PRO_TOOL_MARKERS = ("professional-grade", "trade-only", "industrial")  # D3
-MIN_SAFETY_CHARS = 80  # D2
-MIN_TIP_CHARS = 30  # D6
+from collections import Counter
+from collections.abc import Callable
+
+from diyqa import jsonl
+from diyqa.config import SETTINGS, RunPaths, Settings
+from diyqa.schemas import Category, GateReport, GateResult, GenerationRecord, QAItem
+from diyqa.step1_generate import load_generated
+
+Precheck = Callable[[QAItem], dict[str, bool]]
+Normalize = Callable[[str], str]
 
 
-def precheck(item_json: dict) -> dict[str, bool]:
-    """Return check name -> passed, including 'schema'. One entry per check, for the report."""
-    raise NotImplementedError("Step 2: per-item checks")
+def _checks(rec: GenerationRecord, precheck: Precheck) -> dict[str, bool]:
+    if rec.item is None:
+        return {"schema": False}
+    try:
+        result = precheck(rec.item)
+    except Exception as e:
+        raise ValueError(f"precheck raised on {rec.trace_id}: {type(e).__name__}: {e}") from e
+    if not isinstance(result, dict) or not all(
+        isinstance(k, str) and isinstance(v, bool) for k, v in result.items()
+    ):
+        raise ValueError(f"precheck must return dict[str, bool]; got {result!r} for {rec.trace_id}")
+    return {"schema": True, **result}
+
+
+def run_gate(
+    run: str, precheck: Precheck, normalize_question: Normalize, settings: Settings = SETTINGS
+) -> GateReport:
+    paths = RunPaths(run)
+    records = load_generated(run)
+    if not records:
+        paths.require(paths.generated)
+    results: list[GateResult] = []
+    seen: dict[str, str] = {}
+    dropped: Counter[str] = Counter()
+    kept: list[GenerationRecord] = []
+    for rec in records:
+        checks = _checks(rec, precheck)
+        dropped.update(name for name, ok in checks.items() if not ok)
+        duplicate_of = None
+        if all(checks.values()):
+            key = normalize_question(rec.item.question)
+            duplicate_of = seen.get(key)
+            if duplicate_of is None:
+                seen[key] = rec.trace_id
+                kept.append(rec)
+        results.append(GateResult(trace_id=rec.trace_id, checks=checks, duplicate_of=duplicate_of))
+    counts = {c: sum(r.category == c for r in kept) for c in Category}
+    shares = {c: (counts[c] / len(kept) if kept else 0.0) for c in Category}
+    report = GateReport(
+        run=run,
+        total=len(records),
+        passed=len(kept),
+        dropped_per_check=dict(dropped) | {"schema": dropped.get("schema", 0)},
+        duplicates_removed=sum(r.duplicate_of is not None for r in results),
+        category_counts=counts,
+        category_shares=shares,
+        min_share=settings.min_category_share,
+        distribution_ok=bool(kept)
+        and all(s >= settings.min_category_share for s in shares.values()),
+    )
+    jsonl.write_all(paths.gate, results)
+    paths.gate_report.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+    return report
+
+
+def load_gate(run: str) -> list[GateResult]:
+    paths = RunPaths(run)
+    return list(jsonl.read(paths.require(paths.gate), GateResult))
+
+
+def passed_items(run: str) -> list[GenerationRecord]:
+    """Generated records that cleared the gate, in file order."""
+    ok = {g.trace_id for g in load_gate(run) if g.passed}
+    return [r for r in load_generated(run) if r.trace_id in ok]
 
 
 def run(run: str) -> None:
-    raise NotImplementedError("Step 2: gate")
+    raise NotImplementedError("CLI wiring comes after the notebook")
