@@ -1,15 +1,110 @@
-"""Step 3: human labeling CLI.
+"""Step 3: human labeling.
 
-Shows each gated item, asks y/n for the 6 dimensions, appends a LabelRecord
-(labeler="human") to step3_human_labels.jsonl. Resumable: skips items already labeled.
-Label at least 20 items; label BEFORE looking at the judge's scores.
-
-TODO: decide the holdout split here (e.g. 30% of human-labeled items, fixed seed) so Phase A
-reports agreement on items the judge prompt was not tuned on.
+Shows each gated item and asks pass/fail for the 6 dimensions. Resumable: items already
+labeled are skipped, and `q` or Ctrl-C stops without saving the half-done item.
+Each label gets a fixed split ("tune" or "holdout") from its trace_id and a seed, so
+Phase A can tune the judge on one part and report agreement on the other.
+Label before looking at the judge's scores.
 """
 
 from __future__ import annotations
 
+import hashlib
+import random
+from collections.abc import Callable
+from typing import Literal
+
+from diyqa import jsonl
+from diyqa.config import SETTINGS, RunPaths, Settings
+from diyqa.schemas import DIMENSIONS, GenerationRecord, LabelRecord
+from diyqa.step2_gate import passed_items
+
+
+class _Quit(Exception):
+    pass
+
+
+def split_for(trace_id: str, settings: Settings = SETTINGS) -> Literal["tune", "holdout"]:
+    digest = hashlib.sha256(f"{settings.holdout_seed}:{trace_id}".encode()).hexdigest()
+    return "holdout" if int(digest, 16) % 1000 < settings.holdout_fraction * 1000 else "tune"
+
+
+def labeling_order(run: str, settings: Settings = SETTINGS) -> list[GenerationRecord]:
+    """Passed items in a fixed shuffled order, so the first 30 spread across categories."""
+    items = passed_items(run)
+    random.Random(settings.holdout_seed).shuffle(items)
+    return items
+
+
+def format_item(rec: GenerationRecord) -> str:
+    it = rec.item
+    assert it is not None
+
+    def numbered(xs: list[str]) -> str:
+        return "\n".join(f"  {i}. {x}" for i, x in enumerate(xs, 1))
+
+    return (
+        f"── {rec.trace_id} · {rec.category.value} ──\n"
+        f"QUESTION: {it.question}\n"
+        f"PROBLEM:  {it.equipment_problem}\n\n"
+        f"ANSWER:\n{it.answer}\n\n"
+        f"TOOLS:\n{numbered(it.tools_required)}\n"
+        f"STEPS:\n{numbered(it.steps)}\n"
+        f"SAFETY:\n  {it.safety_info}\n"
+        f"TIPS:\n{numbered(it.tips)}\n"
+    )
+
+
+def load_human(run: str) -> list[LabelRecord]:
+    return list(jsonl.read(RunPaths(run).human, LabelRecord))
+
+
+def _ask_dim(ask: Callable[[str], str], i: int, dim: str) -> int:
+    while True:
+        a = ask(f"D{i} {dim} — pass? [y/n/q] ").strip().lower()
+        if a == "q":
+            raise _Quit
+        if a in ("y", "n"):
+            return int(a == "y")
+
+
+def label(
+    run: str,
+    ask: Callable[[str], str] = input,
+    target: int | None = None,
+    settings: Settings = SETTINGS,
+) -> int:
+    """Label until the run has `target` human labels; returns how many were saved now."""
+    target = settings.human_label_target if target is None else target
+    path = RunPaths(run).human
+    done = {r.trace_id for r in load_human(run)}
+    saved = 0
+    try:
+        for rec in labeling_order(run, settings):
+            if len(done) >= target:
+                break
+            if rec.trace_id in done:
+                continue
+            print(format_item(rec))
+            scores = {d: _ask_dim(ask, i, d) for i, d in enumerate(DIMENSIONS, 1)}
+            jsonl.append(
+                path,
+                LabelRecord(
+                    trace_id=rec.trace_id,
+                    labeler="human",
+                    split=split_for(rec.trace_id, settings),
+                    **scores,
+                ),
+            )
+            done.add(rec.trace_id)
+            saved += 1
+    except (_Quit, KeyboardInterrupt):
+        print("stopped; the current item was not saved")
+    labels = load_human(run)
+    holdout = sum(r.split == "holdout" for r in labels)
+    print(f"{run}: {len(labels)}/{target} labelled ({holdout} holdout)")
+    return saved
+
 
 def run(run: str, limit: int = 20) -> None:
-    raise NotImplementedError("Step 3: human labeling CLI")
+    raise NotImplementedError("CLI wiring comes after the notebook")
