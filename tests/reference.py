@@ -31,3 +31,30 @@ def precheck(item: QAItem) -> dict[str, bool]:
 
 def normalize_question(q: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", q.lower()).split())
+
+
+DIMS = (
+    "answer_completeness",
+    "safety_specificity",
+    "tool_realism",
+    "scope_appropriateness",
+    "context_clarity",
+    "tip_usefulness",
+)
+
+
+def pass_rates(labels):
+    if not labels:
+        raise ValueError("no labels")
+    n = len(labels)
+    out = {d: sum(getattr(r, d) for r in labels) / n for d in DIMS}
+    out["overall"] = sum(r.overall_pass for r in labels) / n
+    return out
+
+
+def agreement(human, judge):
+    j = {r.trace_id: r for r in judge}
+    pairs = [(h, j[h.trace_id]) for h in human if h.trace_id in j]
+    if not pairs:
+        raise ValueError("no shared trace_ids")
+    return {d: sum(getattr(h, d) == getattr(k, d) for h, k in pairs) / len(pairs) for d in DIMS}

@@ -36,3 +36,44 @@ def test_identity_normalize_fails_some():
         return q
 
     assert check_normalize(normalize_question) > 0
+
+
+def test_reference_pass_rates_passes_all_cases():
+    from diyqa.exercises import check_pass_rates
+
+    assert check_pass_rates(reference.pass_rates) == 0
+
+
+def test_reference_agreement_passes_all_cases():
+    from diyqa.exercises import check_agreement
+
+    assert check_agreement(reference.agreement) == 0
+
+
+def test_agreement_without_overlap_case_present():
+    from diyqa.exercises import AGREEMENT_CASES
+
+    assert any(c.raises is ValueError for c in AGREEMENT_CASES)
+
+
+def test_naive_zip_agreement_fails_some():
+    from diyqa.exercises import check_agreement
+    from diyqa.schemas import DIMENSIONS
+
+    def agreement(human, judge):
+        pairs = list(zip(human, judge, strict=False))
+        return {
+            d: sum(getattr(h, d) == getattr(j, d) for h, j in pairs) / len(pairs)
+            for d in DIMENSIONS
+        }
+
+    assert check_agreement(agreement) > 0
+
+
+def test_expected_raise_passes_only_when_raised():
+    from diyqa.exercises import check_pass_rates
+
+    def pass_rates(labels):
+        return {}
+
+    assert check_pass_rates(pass_rates) > 0
