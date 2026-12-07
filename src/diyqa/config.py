@@ -34,10 +34,10 @@ class Settings:
     min_category_share: float = 0.18  # 20% benchmark split, with tolerance
     dedup_threshold: float = 0.92  # similarity above this = duplicate
 
-    # The brief leaves the dataset id blank; until it is known, use the brief's stated counts.
-    benchmark_dataset: str = ""
+    # Counts checked against the dataset on 2026-12-07 (train + eval): 1,000 per category.
+    benchmark_dataset: str = "dipenbhuva/home-diy-repair-qa"
     benchmark_counts: dict[str, int] = field(default_factory=lambda: {c: 1000 for c in _CATEGORIES})
-    benchmark_source: str = "brief (1,000 per category)"
+    benchmark_source: str = "dipenbhuva/home-diy-repair-qa (5,000 items)"
 
     human_label_target: int = 30
     holdout_fraction: float = 1 / 3
