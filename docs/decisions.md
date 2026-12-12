@@ -1,0 +1,261 @@
+# Decisions
+
+Why the gate's rules, lists and thresholds are what they are. One entry per decision, newest
+last. Add or update an entry in the same commit as the code change it explains.
+
+Status: **in code** (implemented), **planned** (decided, not yet implemented), **superseded**
+(replaced by a later entry; link to it).
+
+<!-- Template:
+
+## D-NNN: [Short title]
+- **Date**: YYYY-MM-DD
+- **Status**: in code / planned / superseded by D-NNN
+- **Rule**: the check key(s) affected
+- **Decision**:
+- **Evidence**:
+- **Revisit if**:
+-->
+
+## D-001: Length thresholds come from the generated data, not the benchmark
+- **Date**: 2026-12-08
+- **Status**: in code
+- **Rule**: `d1_answer_length`, `d5_question_length`, `d6_tip_length`
+- **Decision**: `MIN_ANSWER_LEN = 100`, `MIN_QUESTION_LEN = 40`, `MIN_TIP_LEN = 40`. Each sits
+  below the shortest acceptable text, so it only catches broken output.
+- **Evidence**: First thresholds (1000 / 600 / 60) passed 0 of 5,000 benchmark items and 0 of 60
+  generated items. Lengths (min / median): questions benchmark 45 / 87, generated 58 / 134;
+  answers benchmark 686 / 989, generated 147 / 391; tips benchmark 66 / 112, generated 56 / 98.
+  The 10 shortest questions and tips in the baseline are all acceptable
+  (`shortest-fields-review.md`).
+- **Revisit if**: a new run produces truncated or fragment text that passes.
+
+## D-002: One-sentence answers are left for labelling, not the gate
+- **Date**: 2026-12-08
+- **Status**: in code
+- **Rule**: `d1_answer_length`
+- **Decision**: Keep `MIN_ANSWER_LEN` at 100, so the three 147–154 char one-sentence drywall
+  answers pass the gate and are labelled as D1 failures.
+- **Evidence**: The brief's D1 says the `answer` must contain enough detail to finish the repair;
+  these don't. The gate should stay lenient so the baseline's real failures are measured.
+- **Revisit if**: labelling shows short answers are a large share of D1 failures and a cheap rule
+  would catch them reliably.
+
+## D-003: Safety length minimum is 80 characters
+- **Date**: 2026-12-08
+- **Status**: in code
+- **Rule**: `d2_safety_length`
+- **Decision**: `MIN_SAFETY_LEN = 80`, as the brief sets.
+- **Evidence**: The exercise "specific safety text of 79 characters fails" requires it. Nothing in
+  either set is under 80 (benchmark min 88, generated min 119), so it rejects nothing.
+- **Revisit if**: never, unless the brief changes.
+
+## D-004: Generic safety phrases are removed and the remaining length is checked
+- **Date**: 2026-12-08
+- **Status**: in code (replaced `generic_safety_info_absent`)
+- **Rule**: `d2_generic_phrase`
+- **Decision**: Keep "be careful", "use caution", "stay safe", "be safe" in `GENERIC_SAFETY`, but
+  don't reject on a match. Remove those phrases from `safety_info` and pass if at least
+  `MIN_SAFETY_LEN` characters remain (`specific_safety_length`).
+- **Evidence**: Rejecting on any match failed 353 of 5,000 benchmark items and 8 of 60 generated,
+  all with specific content ("use caution when pouring boiling water — pour slowly…", "be careful
+  with sharp metal fins on the condenser…"). The exercises still need "Be careful." and the
+  "Stay safe and use caution around the wiring…" text to fail; both leave less than 80 chars.
+  Result (2026-12-08): exercises 7 of 7; rejects 0 of 5,000 benchmark and 0 of 60 generated.
+- **Revisit if**: a generic text with lots of filler passes the gate.
+
+## D-005: "avoid", "watch for", "be cautious", "be ready" are not block-listed
+- **Date**: 2026-12-08
+- **Status**: in code
+- **Rule**: `d2_generic_phrase`
+- **Decision**: Leave these off `GENERIC_SAFETY`.
+- **Evidence**: They're verbs whose object decides vagueness. Every occurrence in the baseline names
+  a specific hazard ("avoid touching exposed wiring", "be ready for residual water and sludge in
+  the trap"). The benchmark has about 530 "avoid…" and 75 "be cautious…" uses, all specific.
+  "watch out" and "keep an eye" don't appear in `safety_info` at all.
+- **Revisit if**: a run shows a stand-alone vague form ("avoid injury", "watch out").
+
+## D-006: D4 triggers are specific phrases; escalation is multi-word
+- **Date**: 2026-12-08
+- **Status**: in code
+- **Rule**: `d4_escalation`
+- **Decision**: Triggers: "gas line", "main panel", "electrical service panel", "main service
+  panel", "external meter". Escalation: "licensed plumber", "licensed electrician", "call a
+  professional", "permit", "electrical inspection", "licensed hvac technician", "licensed
+  technician", "hvac technician" (lists as of the 2026-12-09 update below). Rule: fail only when a trigger appears and no escalation does
+  (`missing_escalation = needs_pro and not points_to_pro`).
+- **Evidence**: "main/service panel" (from the workbook) never matches real text. "sump pump" is
+  ordinary DIY. Bare "professional" matched "professional-grade" and "a professional result" (829
+  benchmark answers mention a pro, many not as escalation); "inspection" matches "visual
+  inspection". An answer that mentions a pro without a trigger passes: the benchmark's
+  "stop and call a licensed electrician if you find aluminum wiring" is good practice, not a
+  failure.
+- **Update 2026-12-09** (run `gen-v1.1-baseline`): the rule fired for the first time and wrongly
+  dropped `gen-v1.1-baseline-019` (furnace not igniting). The trigger "service panel" matched the
+  furnace's "service panel door", and the answer's escalation, "call a licensed HVAC technician",
+  wasn't in the list. Triggers "service panel" → "electrical service panel", "main service panel";
+  escalation adds "licensed hvac technician", "licensed technician", "hvac technician". After the
+  change: 60 of 60 pass; 0 benchmark rejections; exercises and hand-built cases still pass. No
+  answer in this run now contains a trigger.
+- **Revisit if**: a run contains hazardous work (gas, panel, refrigerant), or a topic brings a new
+  kind of pro (gas utility, appliance technician).
+
+## D-007: D4 is tested with hand-built cases, not generated data
+- **Date**: 2026-12-08
+- **Status**: in code (`MY_PRECHECK_CASES` in the notebook, 4 of 4 pass; move to
+  `tests/test_owner.py` with `owner.py`)
+- **Rule**: `d4_escalation`
+- **Decision**: Test the rule with three hand-built items: trigger without escalation fails;
+  trigger with escalation passes; no trigger passes. Don't change the baseline prompt to produce
+  hazardous items.
+- **Evidence**: No trigger appears in any baseline or benchmark answer, so `d4_escalation` passes
+  everything without being exercised. A 0 rejection count doesn't show the rule works.
+- **Revisit if**: Phase A (judge calibration) needs D4 failures to measure agreement; then
+  consider a small separate probe set, labelled and judged as its own segment.
+
+## D-008: Regenerate the baseline with a per-item repair topic
+- **Date**: 2026-12-09
+- **Status**: in code; run `gen-v1.1-baseline` generated and passed the gate (60 of 60, 0 duplicates)
+- **Rule**: Step 1 generation; Step 2 dedup and category balance
+- **Decision**: New prompt version `prompts/generator/v1.1-baseline.yaml`: the v1 prompt plus one
+  line, "The problem: {topic}." Topics rotate within each category through `CATEGORY_TOPICS`
+  (`src/diyqa/step1_generate.py`), which lists the benchmark's own `equipment_problem` values (12
+  electrical, 27 appliance, 15 plumbing, 14 hvac, 19 general). Each record logs its `topic`.
+  Regenerate 60 items as run `gen-v1.1-baseline`; `baseline` stays as the record of the failure.
+  Still no per-dimension guidance, so the baseline stays plain.
+- **Evidence**: The `baseline` run failed the gate: 48 of 60 passed (needs 50), 12 word-for-word
+  duplicates, electrical 3 of 48 (6%, needs 20%). 8 electrical items were the same GFCI question.
+  Topping up electrical with v1 (the cheaper option) would mostly produce the same question again.
+  The brief allows this fix: "if ... a category is under-represented, improve the prompt or switch
+  model and regenerate Step 1" (`project-description.md:34`). Topics also fix the near-duplicates
+  text dedup can't catch (`general` was mostly drywall holes).
+- **Trade-off**: The baseline now covers the benchmark's repairs instead of whatever the model
+  picks. Topics are not only about the set (duplicates, balance): they likely change individual
+  items too. D5 may improve (a concrete problem to answer), D4 gets new chances to fail (topics
+  such as "Furnace not igniting", "Gas oven igniter clicking", "Water heater not producing hot
+  water"), and the list sets the difficulty. So v1.1 results are not comparable with v1. That's
+  acceptable: v1 never passed the gate, so there is no v1 baseline to protect, and every corrected
+  prompt (v2+) keeps `{topic}` with the same rotation, so each corrected item answers the same
+  problem as the baseline item in the same position and the before/after comparison measures only
+  the correction.
+- **Why v1.1, not v2**: the version number marks the prompt's role, not the size of the change
+  (D-009). v1.1 is still a baseline with no per-dimension guidance; v2 is reserved for the first
+  correction.
+- **Revisit if**: `gen-v1.1-baseline` still has duplicates or fails the gate (then v1.2, D-009), or its
+  baseline failure rate is under 15% (D-011).
+- **Follow-up**: Re-check D-001 to D-007 against the new run (lengths, block-list rejections).
+
+## D-009: Prompt versions and runs
+- **Date**: 2026-12-09
+- **Status**: in effect (a convention; nothing in code enforces it)
+- **Rule**: generator prompt versions, run names
+- **Decision**:
+  - **v1, v1.1, v1.2…** are baseline prompts: no per-dimension guidance. A new v1.x only fixes what
+    the gate rejected (duplicates, category balance, broken output). **The baseline is the first
+    v1.x whose run passes the gate.** If v1.1 fails, v1.2 is written to fix that gate failure and
+    becomes the baseline if it passes.
+  - **v2, v3…** are corrections in Step 6 Phase B, written after the baseline has been labelled and
+    judged. Each must also pass the gate before it is labelled or judged.
+  - **One prompt version per run, and a new run name for each new prompt.** The setup cell
+    derives the run name from the prompt: `RUN = f"gen-{GEN_PROMPT}"` (so v1.1 runs as
+    `gen-v1.1-baseline`), and changing `GEN_PROMPT` gives a new run folder. The generation cell
+    also skips a run that already has items; calling `generate` directly does not. The old v1 run
+    keeps its earlier name, `baseline`.
+  - **Prompt files are never edited after they've run**, and no run is deleted. A failed or
+    reverted version keeps its file, run folder and notes as the record of why the next version
+    exists. "Revert" (iteration log) means the next version starts from the last kept prompt, not
+    that anything is undone.
+  - Each run gets `docs/runs/<run>.md`, whose header names its prompt version.
+- **Evidence**: `baseline` (v1) failed the gate and was replaced by v1.1 (D-008). The brief: "do
+  not pass a weak batch to Steps 3–4" (`project-description.md:242`); the iteration log is a
+  deliverable, so abandoned versions are part of the record.
+- **Revisit if**: the CLI replaces the notebook (default `--run` from `--prompt`).
+
+## D-010: Topics are used in a fixed order, not at random
+- **Date**: 2026-12-09
+- **Status**: in code
+- **Rule**: `generate` topic selection
+- **Decision**: Each category's topics are used in list order; a category's k-th item gets topic k
+  (wrapping when a category has more items than topics). The rotation continues across top-ups
+  because it counts the category's records already in the run.
+- **Evidence**: Reproducible; every topic is used once before any repeats (random picks would
+  repeat some and skip others); corrected runs get the same topic in the same position as the
+  baseline, so differences come from the prompt.
+- **Known effects**: In a 60-item run only the first 12 topics per category are used: appliance
+  skips 15 of 27, general 7 of 19, plumbing 3, hvac 2. The list order (a mix of appliances first)
+  was chosen when the lists were copied in, not taken from the benchmark. A failed generation still uses up its topic, so a category can
+  end up with 11 distinct repairs; a top-up of 1 brings the topic back after the list wraps.
+- **Revisit if**: you want chance to choose which topics are used: shuffle each list once with a
+  fixed seed (`random.Random(42).shuffle(...)`), which keeps runs reproducible.
+
+## D-011: Targets for gate pass and baseline failure rate
+- **Date**: 2026-12-09
+- **Status**: in effect (from the brief)
+- **Rule**: Step 2 gate; Steps 3-5 metrics
+- **Decision**:
+  - **Gate**: at least 50 items pass (`project-description.md:303`; 83% of 60) and every category
+    is at least 18% of what passes (the brief's 20% minus its tolerance; see below).
+    Expect almost every item to pass: the gate drops only clearly broken items. Many drops mean the
+    generator produces broken output or the precheck is too strict.
+  - **Failure rate** = share of gated items failing at least one dimension (`overall_pass =
+    false`), computed separately from human labels (20+ items, `:305`) and judge labels (every
+    item). The baseline needs at least 15% (`:123`); the corrected run needs at most 20% of the
+    baseline's, for both human and judge labels (`:124`, `:133`). It is not the gate pass rate and
+    not agreement.
+  - **Agreement** = per dimension, share of items where human and judge give the same verdict.
+    Phase A needs at least 80% on every dimension before the judge's failure rate is trusted.
+    With 20 human labels each item is 5 points, so at most 4 disagreements per dimension.
+  - **If the baseline fails less than 15%**: first re-read passing items against the rubric's
+    strict wording (D2 needs the precaution as well as the hazard; D1 needs an answer the repair
+    can be finished from). If the labels hold, ask the course (instructor, TA or forum) with the
+    evidence, record the answer here, and don't make the prompt worse to reach 15%. With no answer
+    before the deadline, decide and state it in the write-up.
+- **Category threshold: 18%** (decided 2026-12-09). The gate applies `min_share = 0.18`; the
+  brief says each category must be at least 20% "within a small tolerance" (`:34`), and 18% is
+  that tolerance. With 12 per category every category starts at exactly 20%, so 18% lets one
+  dropped item in a category through instead of failing the whole run.
+
+
+## D-012: D1 fails when a step relies on a part named only by its technical term
+- **Date**: 2026-12-09
+- **Status**: in code (`prompts/judge/v1.yaml`, D1); applies to human labels too
+- **Rule**: D1 answer_completeness (labelling and judge)
+- **Decision**: D1 also fails if a step requires the homeowner to find, test or handle a part that
+  is named only by its technical term, with no description of what it is, where it is, or what it
+  does. Terms that only name a possible cause the homeowner isn't asked to act on don't count.
+  Pass: "inspect the flame sensor, a thin metal rod near the burners". Fail: "look at the inducer
+  motor and pressure switch tubing for blockages" (both from `gen-v1.1-baseline-019`).
+- **Evidence**: The brief's D1 asks whether a homeowner could "actually complete the repair"
+  (`project-description.md:93`). A homeowner who can't identify the part can't do the step. The
+  v1.1 topics (furnaces, gas ovens, dryers) bring more parts like solenoids and inducers.
+- **Why D1**: D4 is about whether the job suits a homeowner, not how it's explained; D6 covers
+  tips only; D5 (context) is close, but one flaw should count against one dimension.
+- **How it's applied**: the judge prompt is the single source of the rubric. Judge v1 hadn't run,
+  so v1 was edited in place; later rubric changes go into a new judge version (v2, v3...). Human
+  labelling uses the same wording; the notebook's labelling table (section 3) is a short summary
+  of it.
+- **Revisit if**: Phase A shows human/judge disagreement on D1 concentrated on items with technical
+  terms (then add examples or tighten the wording in a new judge version).
+
+## D-013: D2 needs a stated hazard, not only a precaution
+- **Date**: 2026-12-10
+- **Status**: in code (`prompts/judge/v1.yaml`, D2); applies to human labels too
+- **Rule**: D2 safety_specificity (labelling and judge)
+- **Decision**: D2 passes only if `safety_info` states both what can go wrong (injury or property
+  damage) and what to do about it. Fails: a precaution with no stated hazard ("Shut off the water
+  supply before disassembling anything"), and technique advice with no hazard ("Lay a towel under
+  the trap"). Passes: "Shut off the water supply to avoid flooding when you open the line".
+  Property damage (flooding, a cracked fixture) counts as a hazard.
+- **Evidence**: Found while labelling `gen-v1.1-baseline` (23 items labelled): some `safety_info`
+  reads like a tip, and some gives a precaution with the hazard left implied. The brief's D2 asks
+  for the specific hazard and the specific precaution (`project-description.md:94`).
+- **Why literal**: "an obvious hazard counts" is a judgement call that drifts, for the labeller and
+  the judge; Phase A needs ≥ 80% agreement on D2. Safety text that says why is also more useful,
+  so the failure is fair. It also gives Phase B a clear target.
+- **Alternatives considered**: pass when the hazard is obvious from the precaution (rejected:
+  inconsistent); count only injury as a hazard (rejected: flooding and damage are real DIY risks
+  and the brief doesn't limit D2 to injury).
+- **How it's applied**: judge v1 still hadn't run, so v1 was edited in place (as in D-012). The 23
+  labels made before this rule were re-checked on D2 with `review_dim`.
+- **Revisit if**: D2 failures dominate the baseline because of this rule alone, or Phase A shows
+  disagreement on implied-hazard cases.

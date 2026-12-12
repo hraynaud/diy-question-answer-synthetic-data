@@ -67,11 +67,13 @@ class GenerationRecord(_Strict):
     run: str
     prompt_variant: str
     category: Category
+    topic: str | None = None  # the repair topic, when the prompt version takes one
     model: str
     timestamp: datetime = Field(default_factory=now_utc)
     raw_response: str
     item: QAItem | None = None  # None when the LLM output never validated
     error: str | None = None
+    reasks: int = 0  # answers Instructor rejected before the valid one (0 in older runs)
 
 
 # ---------- Step 2: the gate ----------

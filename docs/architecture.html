@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the diyqa code fits together</title>
+<meta name="claude:search" content="An architecture diagram of a small Python pipeline package: a command-line entry point dispatching to six step modules, the files each step writes, shared helper modules, and functions that still live only in a Jupyter notebook. Below the diagram are a suggested reading order, a module table and a refactoring plan. Also known as a code map, module dependency diagram or system overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e8ecef);--mute:light-dark(#4a5560,#9aa6b0);--line:light-dark(#b9c2ca,#3a4550);--card:light-dark(#f3f5f7,#1a2128);--y:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 12px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:44px 0 12px}
+p{max-width:70ch}
+.lead{font-size:18px;color:var(--mute);margin:0 0 20px}
+mark{background:var(--y);color:#101418;padding:0 4px;border-radius:3px}
+code{font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+figure{margin:0}
+.scroll svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:80ch}
+svg text{fill:currentColor;font-family:Manrope,system-ui,sans-serif}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.frame{fill:none;stroke:var(--line);stroke-dasharray:4 4}
+.own{fill:var(--y);stroke:#101418;stroke-width:1.2}
+.own-t{fill:#101418 !important}
+.ln{stroke:currentColor;stroke-width:1.4;fill:none}
+.dash{stroke-dasharray:5 4}
+.n{font-size:15px;font-weight:700}
+.r{font-size:13px}
+.m{font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace !important}
+.s{font-size:11px;fill:var(--mute) !important}
+.h{font-size:13px;font-weight:700}
+ol,ul{padding-left:22px;max-width:75ch}li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>How the diyqa code fits together</h1>
+<p class="lead"><code>cli.py</code> is meant to be the way in to six step modules. Today every step's <code>run()</code> is still a placeholder, and the steps depend on <mark>four functions that exist only in the notebook</mark>.</p>
+
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1040 990" role="img" aria-label="cli.py and pipeline.ipynb call six step modules in src/diyqa. Each step writes a file under runs/&lt;run&gt;; later steps read earlier files. The gate and analyze steps take functions that live only in the notebook. All steps import config, schemas, jsonl, llm and prompts.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+
+<!-- entry points -->
+<rect class="box" x="300" y="20" width="160" height="56" rx="8"/>
+<text class="n" x="380" y="45" text-anchor="middle">cli.py</text>
+<text class="m" x="380" y="64" text-anchor="middle">uv run diyqa &lt;step&gt;</text>
+<rect class="box" x="480" y="20" width="160" height="56" rx="8"/>
+<text class="n" x="560" y="45" text-anchor="middle">pipeline.ipynb</text>
+<text class="s" x="560" y="64" text-anchor="middle">runs the steps today</text>
+
+<line class="ln dash" x1="380" y1="76" x2="380" y2="114" marker-end="url(#a)"/>
+<text class="s" x="372" y="100" text-anchor="end">calls stepN.run(): placeholders</text>
+<line class="ln" x1="560" y1="76" x2="560" y2="114" marker-end="url(#a)"/>
+<text class="s" x="568" y="100">calls step functions directly</text>
+
+<!-- notebook-only helpers -->
+<line class="ln" x1="640" y1="48" x2="716" y2="48" marker-end="url(#a)"/>
+<text class="s" x="678" y="42" text-anchor="middle">imports</text>
+<rect class="box" x="720" y="12" width="250" height="22" rx="4"/><text class="m" x="732" y="27">charts.py → visualizations/*.png</text>
+<rect class="box" x="720" y="38" width="250" height="22" rx="4"/><text class="m" x="732" y="53">exercises.py: check cells</text>
+<rect class="box" x="720" y="64" width="250" height="22" rx="4"/><text class="m" x="732" y="79">benchmark.py: reference data</text>
+
+<!-- step container -->
+<rect class="frame" x="285" y="118" width="370" height="697" rx="10"/>
+<text class="h" x="300" y="142">src/diyqa/step*.py</text>
+<text class="h" x="720" y="142">runs/&lt;run&gt;/</text>
+
+<!-- steps -->
+<rect class="box" x="300" y="155" width="340" height="86" rx="8"/>
+<text class="n" x="318" y="183">step1_generate.py</text><text class="r" x="318" y="205">Claude writes the Q&amp;A items</text><text class="m" x="318" y="227">generate() · top_up() · load_generated()</text>
+<rect class="box" x="300" y="267" width="340" height="86" rx="8"/>
+<text class="n" x="318" y="295">step2_gate.py</text><text class="r" x="318" y="317">checks structure, drops duplicates</text><text class="m" x="318" y="339">run_gate() · passed_items()</text>
+<rect class="box" x="300" y="379" width="340" height="86" rx="8"/>
+<text class="n" x="318" y="407">step3_label.py</text><text class="r" x="318" y="429">you label a sample (tune / holdout)</text><text class="m" x="318" y="451">label() · split_for() · load_human()</text>
+<rect class="box" x="300" y="491" width="340" height="86" rx="8"/>
+<text class="n" x="318" y="519">step4_judge.py</text><text class="r" x="318" y="541">Claude grades every passed item</text><text class="m" x="318" y="563">judge() · load_judge()</text>
+<rect class="box" x="300" y="603" width="340" height="86" rx="8"/>
+<text class="n" x="318" y="631">step5_analyze.py</text><text class="r" x="318" y="653">joins 1–4 by trace_id, computes rates</text><text class="m" x="318" y="675">build_traces() · analyze()</text>
+<rect class="box" x="300" y="715" width="340" height="86" rx="8"/>
+<text class="n" x="318" y="743">step6_iterate.py</text><text class="r" x="318" y="765">ranks segments, compares runs</text><text class="m" x="318" y="787">compare() · rerun_auto() · log_iteration()</text>
+
+<!-- reads between steps -->
+<line class="ln" x1="470" y1="243" x2="470" y2="265" marker-end="url(#a)"/><text class="s" x="480" y="258">load_generated</text>
+<line class="ln" x1="470" y1="355" x2="470" y2="377" marker-end="url(#a)"/><text class="s" x="480" y="370">passed_items</text>
+<line class="ln" x1="470" y1="579" x2="470" y2="601" marker-end="url(#a)"/><text class="s" x="480" y="594">load_judge, load_human …</text>
+<line class="ln" x1="470" y1="691" x2="470" y2="713" marker-end="url(#a)"/><text class="s" x="480" y="706">metrics dict</text>
+<path class="ln" d="M300,324 C248,324 248,522 296,522" marker-end="url(#a)"/>
+<text class="s" x="244" y="426" text-anchor="end">passed_items</text>
+<text class="s" x="244" y="441" text-anchor="end">(step 4 skips step 3)</text>
+
+<!-- notebook-only functions the steps need -->
+<text class="h" x="30" y="266">Only in pipeline.ipynb</text>
+<rect class="own" x="30" y="278" width="200" height="64" rx="8"/>
+<text class="m own-t" x="46" y="305">precheck()</text><text class="m own-t" x="46" y="327">normalize_question()</text>
+<line class="ln" x1="230" y1="300" x2="297" y2="300" marker-end="url(#a)"/><text class="s" x="264" y="292" text-anchor="middle">passed in</text>
+<text class="h" x="30" y="602">Only in pipeline.ipynb</text>
+<rect class="own" x="30" y="614" width="200" height="64" rx="8"/>
+<text class="m own-t" x="46" y="641">pass_rates()</text><text class="m own-t" x="46" y="663">agreement()</text>
+<line class="ln" x1="230" y1="636" x2="297" y2="636" marker-end="url(#a)"/><text class="s" x="264" y="628" text-anchor="middle">passed in</text>
+
+<!-- files written -->
+<line class="ln" x1="640" y1="198" x2="716" y2="198" marker-end="url(#a)"/><text class="s" x="679" y="191" text-anchor="middle">writes</text>
+<rect class="box" x="720" y="178" width="250" height="40" rx="6"/><text class="m" x="734" y="202">step1_generated.jsonl</text>
+<line class="ln" x1="640" y1="310" x2="716" y2="310" marker-end="url(#a)"/>
+<rect class="box" x="720" y="286" width="250" height="48" rx="6"/><text class="m" x="734" y="306">step2_gate.jsonl</text><text class="m" x="734" y="323">step2_report.json</text>
+<line class="ln" x1="640" y1="422" x2="716" y2="422" marker-end="url(#a)"/>
+<rect class="box" x="720" y="402" width="250" height="40" rx="6"/><text class="m" x="734" y="426">step3_human_labels.jsonl</text>
+<line class="ln" x1="640" y1="534" x2="716" y2="534" marker-end="url(#a)"/>
+<rect class="box" x="720" y="514" width="250" height="40" rx="6"/><text class="m" x="734" y="538">step4_judge_labels.&lt;v&gt;.jsonl</text>
+<line class="ln" x1="640" y1="646" x2="716" y2="646" marker-end="url(#a)"/>
+<rect class="box" x="720" y="622" width="250" height="48" rx="6"/><text class="m" x="734" y="642">traces.jsonl</text><text class="m" x="734" y="659">step5_metrics.json</text>
+<line class="ln" x1="640" y1="758" x2="716" y2="758" marker-end="url(#a)"/>
+<rect class="box" x="720" y="738" width="250" height="40" rx="6"/><text class="m" x="734" y="762">iteration-log.md (project root)</text>
+
+<!-- rerun loop -->
+<path class="ln dash" d="M640,792 H1000 V168 H644" marker-end="url(#a)"/>
+<text class="s" transform="translate(1016,480) rotate(90)" text-anchor="middle">rerun_auto(): generate → gate → judge on a new run</text>
+
+<!-- shared modules -->
+<line class="ln" x1="470" y1="815" x2="470" y2="856" marker-end="url(#a)"/>
+<text class="s" x="480" y="842">every step imports</text>
+<text class="h" x="30" y="850">Shared helpers</text>
+<line class="ln" x1="30" y1="858" x2="990" y2="858"/>
+<rect class="box" x="30" y="866" width="180" height="104" rx="8"/><text class="n" x="46" y="894">config.py</text><text class="r" x="46" y="918">Settings, RunPaths</text><text class="r" x="46" y="938">models, folders, limits</text>
+<rect class="box" x="225" y="866" width="180" height="104" rx="8"/><text class="n" x="241" y="894">schemas.py</text><text class="r" x="241" y="918">Pydantic records</text><text class="r" x="241" y="938">QAItem, LabelRecord …</text>
+<rect class="box" x="420" y="866" width="180" height="104" rx="8"/><text class="n" x="436" y="894">jsonl.py</text><text class="r" x="436" y="918">read / append</text><text class="r" x="436" y="938">one record per line</text>
+<rect class="box" x="615" y="866" width="180" height="104" rx="8"/><text class="n" x="631" y="894">llm.py</text><text class="r" x="631" y="918">Claude via Instructor</text><text class="r" x="631" y="938">steps 1, 4, 6</text>
+<rect class="box" x="810" y="866" width="180" height="104" rx="8"/><text class="n" x="826" y="894">prompts.py</text><text class="r" x="826" y="918">loads prompts/*.yaml</text><text class="r" x="826" y="938">steps 1, 4</text>
+</svg>
+</div>
+<figcaption>Arrows down the middle are reads: each step loads the files an earlier step wrote. Dashed arrows are paths that don't run yet (the CLI) or run only in step 6 (the rerun loop). Yellow marks code the steps need that lives only in the notebook.</figcaption>
+</figure>
+
+<h2>Read the code in this order</h2>
+<ol>
+<li><code>schemas.py</code>: the shape of every record the files hold. Everything else passes these around.</li>
+<li><code>config.py</code>: <code>Settings</code> (models, effort, thresholds) and <code>RunPaths</code> (where each file lives).</li>
+<li><code>jsonl.py</code>, <code>prompts.py</code>, <code>llm.py</code>: small helpers, 30 to 92 lines each.</li>
+<li><code>step1_generate.py</code> to <code>step6_iterate.py</code>, following the arrows.</li>
+<li><code>cli.py</code> last: it only reads arguments and calls each step's <code>run()</code>.</li>
+</ol>
+
+<h2>Every module</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Module</th><th>Lines</th><th>What it does</th><th>Used by</th></tr></thead>
+<tbody id="mods"></tbody>
+</table>
+</div>
+
+<h2>Refactor in this order</h2>
+<ol>
+<li><strong>Move your four functions into the package.</strong> Put <code>precheck</code>, <code>normalize_question</code>, <code>pass_rates</code> and <code>agreement</code> in <code>src/diyqa/owner.py</code> (the file <code>exercises.py</code> already names). The checker cases in <code>exercises.py</code> become their tests.</li>
+<li><strong>Fill in each step's <code>run()</code>.</strong> Each one builds its client (<code>llm.generator_client()</code> or <code>llm.judge_client()</code>), passes in the <code>owner.py</code> functions and prints a summary. After this, <code>uv run diyqa generate</code>, <code>gate</code>, <code>label</code>, <code>judge</code> and <code>analyze</code> work without the notebook.</li>
+<li><strong>Hook <code>charts.py</code> into <code>diyqa analyze</code>.</strong> The command already takes <code>--compare-to</code> for the before/after chart.</li>
+<li><strong>Then reshape what you find hard to follow.</strong> Two places worth a look: step 4 reads step 2's output directly and skips step 3; step 6 calls steps 1, 2 and 4 again inside <code>rerun_auto</code>.</li>
+</ol>
+</main>
+<script>
+{
+const mods=[
+["cli.py",62,"Reads the command and calls one step's run()","you (terminal)"],
+["config.py",105,"Settings and RunPaths: models, effort, thresholds, folders","every module"],
+["schemas.py",165,"Pydantic models for every record; DIMENSIONS","every step"],
+["jsonl.py",30,"Read, append and rewrite one-record-per-line files","every step"],
+["llm.py",92,"Instructor clients for Claude; ask_llm_for with retries","steps 1, 4, 6"],
+["prompts.py",31,"Loads versioned prompt files from prompts/","steps 1, 4"],
+["step1_generate.py",197,"Generates Q&A items, one record per attempt","cli, notebook, step 2, 5, 6"],
+["step2_gate.py",104,"Structure checks, dedup, category balance","cli, notebook, steps 3, 4, 5, 6"],
+["step3_label.py",177,"Terminal labelling; assigns tune / holdout","cli, notebook, step 5"],
+["step4_judge.py",77,"LLM judge over every passed item","cli, notebook, steps 5, 6"],
+["step5_analyze.py",140,"Traces per item; pass rates and agreement per segment","cli, notebook"],
+["step6_iterate.py",159,"Rankings, before/after comparison, rerun, iteration log","cli, notebook"],
+["charts.py",149,"The brief's charts as PNGs","notebook only",1],
+["exercises.py",310,"Checker cases for the notebook exercises","notebook only",1],
+["benchmark.py",66,"Loads the Hugging Face reference dataset","notebook only",1]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('mods').innerHTML=mods.map(([f,n,w,u,nb])=>`<tr${nb?' class="nb"':''}><td><code>${esc(f)}</code></td><td class="num">${n}</td><td>${esc(w)}</td><td>${esc(u)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

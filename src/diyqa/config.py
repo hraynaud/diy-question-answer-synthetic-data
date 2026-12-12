@@ -22,6 +22,7 @@ class Settings:
     # temperature" can't be set. Effort (low|medium|high|xhigh|max) is the knob they take:
     # how hard the model thinks before answering. The judge's consistency comes from its
     # rubric and structured output; it gets more effort so it reads each item carefully.
+    temperature: int = None
     generator_effort: str = "medium"
     judge_effort: str = "high"
     max_tokens: int = 16000  # room for thinking plus the answer; non-streaming calls

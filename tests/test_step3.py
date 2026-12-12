@@ -5,7 +5,7 @@ from helpers import make_gated_run
 
 from diyqa import config
 from diyqa.config import SETTINGS
-from diyqa.step3_label import label, labeling_order, load_human, split_for
+from diyqa.step3_label import label, labeling_order, load_human, review, review_dim, split_for
 
 S = replace(SETTINGS, request_delay_s=0.0, max_attempts=1)
 
@@ -85,3 +85,74 @@ def test_stops_at_target():
 def test_label_before_gate_names_missing_file():
     with pytest.raises(FileNotFoundError):
         label("r", scripted(), target=1, settings=S)
+
+
+def test_show_gets_one_item_at_a_time_with_progress():
+    make_gated_run("r", 3, S)
+    shown = []
+    label("r", scripted(*["y"] * 12), target=2, settings=S, show=shown.append)
+    order = [r.trace_id for r in labeling_order("r", S)]
+    assert len(shown) == 2
+    assert shown[0].startswith("[1/2]") and order[0] in shown[0] and order[1] not in shown[0]
+    assert shown[1].startswith("[2/2]") and order[1] in shown[1]
+
+
+def test_progress_counts_labels_from_earlier_sessions():
+    make_gated_run("r", 3, S)
+    label("r", scripted(*["y"] * 6), target=1, settings=S)
+    shown = []
+    label("r", scripted(*["y"] * 6), target=2, settings=S, show=shown.append)
+    assert shown[0].startswith("[2/2]")
+
+
+def test_review_changes_one_dim_and_keeps_the_rest():
+    make_gated_run("r", 3, S)
+    label("r", scripted(*["y"] * 12), target=2, settings=S)
+    before = load_human("r")
+    shown = []
+    changed = review_dim("r", "safety_specificity", scripted("n", ""), show=shown.append)
+    after = load_human("r")
+    assert changed == 1
+    assert [r.trace_id for r in after] == [r.trace_id for r in before]
+    assert after[0].safety_specificity == 0 and after[0].overall_pass is False
+    assert after[0].answer_completeness == 1 and after[0].split == before[0].split
+    assert after[1] == before[1]
+    assert shown[0].startswith("[1/2]") and before[0].trace_id in shown[0]
+    assert "current: D2 pass" in shown[0]
+
+
+def test_review_quit_keeps_changes_made_so_far():
+    make_gated_run("r", 3, S)
+    label("r", scripted(*["y"] * 12), target=2, settings=S)
+    assert review_dim("r", "safety_specificity", scripted("n", "q"), show=lambda _: None) == 1
+    assert [r.safety_specificity for r in load_human("r")] == [0, 1]
+
+
+def test_review_rejects_unknown_dim():
+    with pytest.raises(ValueError):
+        review_dim("r", "safety", scripted())
+
+
+def test_review_asks_every_dim_and_saves_per_item():
+    make_gated_run("r", 3, S)
+    label("r", scripted(*["y"] * 12), target=2, settings=S)
+    before = load_human("r")
+    shown = []
+    # item 1: change D1 and D6, keep the rest; item 2: change D3, then quit before finishing
+    changed = review(
+        "r", ask=scripted("n", "", "", "", "", "n", "", "", "n", "q"), show=shown.append
+    )
+    after = load_human("r")
+    assert changed == 2
+    assert after[0].answer_completeness == 0 and after[0].tip_usefulness == 0
+    assert after[0].safety_specificity == 1
+    assert after[1] == before[1]  # quit mid-item discards that item's changes
+    assert "current: D1 pass, D2 pass, D3 pass, D4 pass, D5 pass, D6 pass" in shown[0]
+
+
+def test_review_can_start_partway():
+    make_gated_run("r", 3, S)
+    label("r", scripted(*["y"] * 18), target=3, settings=S)
+    shown = []
+    review("r", ask=scripted(*[""] * 6), show=shown.append, start=3)
+    assert len(shown) == 1 and shown[0].startswith("[3/3]")

@@ -8,7 +8,7 @@ from helpers import item
 from diyqa import config
 from diyqa.config import SETTINGS
 from diyqa.schemas import Category
-from diyqa.step1_generate import generate
+from diyqa.step1_generate import GenerationJob, generate
 from diyqa.step2_gate import passed_items, run_gate
 
 S = replace(SETTINGS, request_delay_s=0.0, max_attempts=1)
@@ -24,7 +24,8 @@ def _items(n, **over):
 
 
 def _gen(responses, cats=None):
-    generate("r", "v1-baseline", len(responses), FakeClient(responses), "m", cats, S)
+    job = GenerationJob.create("r", "v1-baseline", FakeClient(responses), "m", S)
+    generate(job, len(responses), cats)
 
 
 def _gate(**kw):

@@ -1,0 +1,12 @@
+# Baseline generator prompt, v1.1. Same as v1-baseline plus one repair topic per item, so the
+# run covers different repairs (v1-baseline repeated questions word for word: 12 duplicates,
+# electrical down to 3 distinct items). Still no per-dimension guidance: Phase B needs a
+# baseline failure rate >= 15%. Topics: CATEGORY_TOPICS in src/diyqa/step1_generate.py.
+# Never edit a version that has run; copy to a new version file instead.
+notes: "Baseline with a per-item repair topic. No per-dimension guidance."
+system: |
+  You write realistic home DIY repair questions and answers for a homeowner assistant.
+user: |
+  Write one realistic question a homeowner might ask about a {category} repair ({category_description}), and answer it.
+  The problem: {topic}.
+  Fill every field of the schema.

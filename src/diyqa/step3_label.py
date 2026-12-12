@@ -73,8 +73,13 @@ def label(
     ask: Callable[[str], str] = input,
     target: int | None = None,
     settings: Settings = SETTINGS,
+    show: Callable[[str], None] = print,
 ) -> int:
-    """Label until the run has `target` human labels; returns how many were saved now."""
+    """Label until the run has `target` human labels; returns how many were saved now.
+
+    Each item goes to `show` with a `[n/target]` prefix. The notebook passes a function
+    that clears the cell first, so only the item being labelled is on screen.
+    """
     target = settings.human_label_target if target is None else target
     path = RunPaths(run).human
     done = {r.trace_id for r in load_human(run)}
@@ -85,7 +90,7 @@ def label(
                 break
             if rec.trace_id in done:
                 continue
-            print(format_item(rec))
+            show(f"[{len(done) + 1}/{target}] {format_item(rec)}")
             scores = {d: _ask_dim(ask, i, d) for i, d in enumerate(DIMENSIONS, 1)}
             jsonl.append(
                 path,
@@ -106,5 +111,67 @@ def label(
     return saved
 
 
-def run(run: str, limit: int = 20) -> None:
+def review(
+    run: str,
+    dims: tuple[str, ...] = DIMENSIONS,
+    ask: Callable[[str], str] = input,
+    show: Callable[[str], None] = print,
+    view: Callable[[GenerationRecord], str] = format_item,
+    start: int = 1,
+) -> int:
+    """Re-check items already labelled, on `dims`; returns how many scores changed.
+
+    For a second, more careful pass or after a rubric rule changes. Each item is shown
+    through `view` with its current scores, then each dim is asked in turn: y/n sets it,
+    Enter keeps it, q stops. An item's changes are saved when its last dim is answered,
+    so q discards only the item in progress. `start` resumes at item n (1-based). Splits
+    and dims not reviewed are left as they were.
+    """
+    unknown = [d for d in dims if d not in DIMENSIONS]
+    if unknown:
+        raise ValueError(f"unknown dimension(s) {unknown}; expected some of {DIMENSIONS}")
+    number = {d: i for i, d in enumerate(DIMENSIONS, 1)}
+    path = RunPaths(run).human
+    labels = load_human(run)
+    items = {r.trace_id: r for r in passed_items(run)}
+    changed = 0
+    try:
+        for n, lab in enumerate(labels, 1):
+            if n < start:
+                continue
+            word = {d: "pass" if getattr(lab, d) == 1 else "fail" for d in dims}
+            current = ", ".join(f"D{number[d]} {word[d]}" for d in dims)
+            show(f"[{n}/{len(labels)}] {view(items[lab.trace_id])}\ncurrent: {current}")
+            updates = {}
+            for d in dims:
+                prompt = f"D{number[d]} {d} — pass? [y/n, Enter keeps {word[d]}, q stops] "
+                while (a := ask(prompt).strip().lower()) not in ("y", "n", "", "q"):
+                    pass
+                if a == "q":
+                    raise _Quit
+                if a and int(a == "y") != getattr(lab, d):
+                    updates[d] = int(a == "y")
+            if updates:
+                data = lab.model_dump(exclude={"overall_pass"})
+                labels[n - 1] = LabelRecord.model_validate({**data, **updates})
+                jsonl.write_all(path, labels)
+                changed += len(updates)
+    except (_Quit, KeyboardInterrupt):
+        print(f"stopped at item {n}; its changes were not saved")
+    print(f"{run}: {changed} score(s) changed")
+    return changed
+
+
+def review_dim(
+    run: str,
+    dim: str,
+    ask: Callable[[str], str] = input,
+    show: Callable[[str], None] = print,
+    view: Callable[[GenerationRecord], str] = format_item,
+) -> int:
+    """`review` on one dimension, e.g. after a rule for that dimension changes."""
+    return review(run, (dim,), ask=ask, show=show, view=view)
+
+
+def run(run_name: str, limit: int = 20) -> None:
     raise NotImplementedError("CLI wiring comes after the notebook")

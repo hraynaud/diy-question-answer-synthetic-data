@@ -100,5 +100,5 @@ def passed_items(run: str) -> list[GenerationRecord]:
     return [r for r in load_generated(run) if r.trace_id in ok]
 
 
-def run(run: str) -> None:
+def run(run_name: str) -> None:
     raise NotImplementedError("CLI wiring comes after the notebook")

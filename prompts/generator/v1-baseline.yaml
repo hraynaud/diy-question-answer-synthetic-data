@@ -4,6 +4,5 @@ notes: "Baseline. No per-dimension guidance."
 system: |
   You write realistic home DIY repair questions and answers for a homeowner assistant.
 user: |
-  Category: {category} ({category_description})
-  Write one realistic question a homeowner might ask about a {category} repair, and answer it.
+  Write one realistic question a homeowner might ask about a {category} repair ({category_description}), and answer it.
   Fill every field of the schema.

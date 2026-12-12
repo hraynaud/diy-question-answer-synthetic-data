@@ -14,9 +14,9 @@ from datetime import date
 from pathlib import Path
 
 from diyqa.config import ITERATION_LOG, SETTINGS, RunPaths, Settings
-from diyqa.llm import StructuredClient
+from diyqa.llm import LLMClient
 from diyqa.schemas import DIMENSIONS, GateReport
-from diyqa.step1_generate import generate
+from diyqa.step1_generate import GenerationJob, generate
 from diyqa.step2_gate import Normalize, Precheck, run_gate
 from diyqa.step4_judge import judge
 
@@ -94,7 +94,7 @@ def _pct(x: float | None) -> str:
 
 
 def log_iteration(
-    n: int,
+    iteration_number: int,
     title: str,
     phase: str,
     change: str,
@@ -112,13 +112,11 @@ def log_iteration(
     end = sep + 1
     while end < len(lines) and lines[end].startswith("|"):
         end += 1
-    row = (
-        f"| {n} | {phase} | {change} | {_pct(min_agreement)} | {_pct(failure_rate)} | {decision} |"
-    )
+    row = f"| {iteration_number} | {phase} | {change} | {_pct(min_agreement)} | {_pct(failure_rate)} | {decision} |"
     lines.insert(end, row)
     block = [
         "",
-        f"### Iteration {n}: {title}",
+        f"### Iteration {iteration_number}: {title}",
         f"- **Date**: {date.today().isoformat()}",
         f"- **Change**: {change}",
         f"- **Hypothesis**: {hypothesis}",
@@ -133,19 +131,22 @@ def rerun_auto(
     run: str,
     prompt_version: str,
     judge_version: str,
-    n: int,
+    num_items_to_generate: int,
     precheck: Precheck,
     normalize_question: Normalize,
-    gen_client: StructuredClient,
+    gen_client: LLMClient,
     gen_model: str,
-    judge_client: StructuredClient,
+    judge_client: LLMClient,
     judge_model: str,
     settings: Settings = SETTINGS,
 ) -> GateReport:
     """Steps 1, 2 and 4 on a new run. Label it (Section 3), then analyze it (Section 5)."""
     if RunPaths(run).generated.exists():
         raise ValueError(f"run {run!r} already has generated items: pick a new run name")
-    generate(run, prompt_version, n, gen_client, gen_model, settings=settings)
+    generate(
+        GenerationJob.create(run, prompt_version, gen_client, gen_model, settings),
+        num_items_to_generate,
+    )
     report = run_gate(run, precheck, normalize_question, settings)
     judge(run, judge_version, judge_client, judge_model, settings)
     return report

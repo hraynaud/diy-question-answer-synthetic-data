@@ -34,9 +34,9 @@ def make_gated_run(run: str, n: int, settings) -> None:
     import reference
     from fakes import FakeClient
 
-    from diyqa.step1_generate import generate
+    from diyqa.step1_generate import GenerationJob, generate
     from diyqa.step2_gate import run_gate
 
     items = [item(question=f"How do I fix problem number {i}?") for i in range(n)]
-    generate(run, "v1-baseline", n, FakeClient(items), "m", settings=settings)
+    generate(GenerationJob.create(run, "v1-baseline", FakeClient(items), "m", settings), n)
     run_gate(run, reference.precheck, reference.normalize_question, settings)

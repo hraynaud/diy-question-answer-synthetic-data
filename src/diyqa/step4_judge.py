@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 from diyqa import jsonl, prompts
 from diyqa.config import SETTINGS, RunPaths, Settings
-from diyqa.llm import StructuredClient, call_structured
+from diyqa.llm import LLMClient, ask_llm_for
 from diyqa.schemas import DimScores, LabelRecord
 from diyqa.step2_gate import passed_items
 
@@ -24,6 +24,7 @@ class JudgeSummary:
     judged: int
     skipped_existing: int
     failed: list[str] = field(default_factory=list)
+    reasks: int = 0  # answers Instructor rejected and re-asked, across the judged items
 
 
 def load_judge(run: str, judge_version: str) -> list[LabelRecord]:
@@ -34,7 +35,7 @@ def load_judge(run: str, judge_version: str) -> list[LabelRecord]:
 def judge(
     run: str,
     judge_version: str,
-    client: StructuredClient,
+    client: LLMClient,
     model: str,
     settings: Settings = SETTINGS,
 ) -> JudgeSummary:
@@ -42,13 +43,13 @@ def judge(
     template = prompts.load("judge", judge_version)
     path = RunPaths(run).judge(judge_version)
     done = {r.trace_id for r in jsonl.read(path, LabelRecord)}
-    judged, failed = 0, []
+    judged, reasks, failed = 0, 0, []
     for rec in items:
         if rec.trace_id in done:
             continue
         user = template.render_user(item_json=rec.item.model_dump_json(indent=2))
         try:
-            scores, _ = call_structured(
+            reply = ask_llm_for(
                 client, DimScores, template.system, user, settings.judge_effort, settings
             )
         except Exception as e:  # noqa: BLE001 - report and continue; rerun to retry
@@ -61,17 +62,18 @@ def judge(
                 trace_id=rec.trace_id,
                 labeler="llm_judge",
                 judge_prompt_version=judge_version,
-                **scores.as_dict(),
+                **reply.parsed.as_dict(),
             ),
         )
         judged += 1
-    summary = JudgeSummary(run, judge_version, judged, len(done), failed)
+        reasks += reply.reasks
+    summary = JudgeSummary(run, judge_version, judged, len(done), failed, reasks)
     print(
         f"{run} · judge {judge_version} ({model}): {judged} judged, "
-        f"{len(done)} already done, {len(failed)} failed"
+        f"{len(done)} already done, {len(failed)} failed, {reasks} re-asks"
     )
     return summary
 
 
-def run(run: str, judge_version: str) -> None:
+def run(run_name: str, judge_version: str) -> None:
     raise NotImplementedError("CLI wiring comes after the notebook")

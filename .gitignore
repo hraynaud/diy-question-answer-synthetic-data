@@ -7,3 +7,4 @@ runs/*/
 .ruff_cache/
 .superpowers/
 .DS_Store
+data/

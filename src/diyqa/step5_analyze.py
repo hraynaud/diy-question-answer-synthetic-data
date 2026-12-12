@@ -136,5 +136,5 @@ def analyze(
     return metrics
 
 
-def run(run: str, judge_version: str, compare_to: str | None = None) -> None:
+def run(run_name: str, judge_version: str, compare_to: str | None = None) -> None:
     raise NotImplementedError("CLI wiring comes after the notebook")

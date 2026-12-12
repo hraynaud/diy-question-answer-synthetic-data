@@ -18,36 +18,23 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="diyqa")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    g = sub.add_parser("generate", help="Step 1")
-    g.add_argument("--run", required=True)
-    g.add_argument("--prompt", default="v1-baseline", help="generator prompt version")
-    g.add_argument("-n", type=int)
+    step1_generator(sub)
 
-    q = sub.add_parser("gate", help="Step 2")
-    q.add_argument("--run", required=True)
+    step2_structure_gate(sub)
 
-    lab = sub.add_parser("label", help="Step 3 (human)")
-    lab.add_argument("--run", required=True)
-    lab.add_argument("--limit", type=int, default=20)
+    step3_human_labeler(sub)
 
-    j = sub.add_parser("judge", help="Step 4")
-    j.add_argument("--run", required=True)
-    j.add_argument("--judge", default="v1", help="judge prompt version")
+    step4_llm_judge(sub)
 
-    a = sub.add_parser("analyze", help="Step 5")
-    a.add_argument("--run", required=True)
-    a.add_argument("--judge", default="v1")
-    a.add_argument("--compare-to", help="baseline run for before/after charts")
+    step4_analyzer(sub)
 
-    i = sub.add_parser("iterate", help="Step 6")
-    i.add_argument("phase", choices=["a", "b"])
-    i.add_argument("--run", required=True)
-    i.add_argument("--judge", default="v1")
+    step6_iterator(sub)
 
     args = p.parse_args(argv)
+
     match args.cmd:
         case "generate":
-            step1_generate.run(args.run, args.prompt, args.n)
+            step1_generate.run(args.run, args.prompt, args.num_items_to_generate)
         case "gate":
             step2_gate.run(args.run)
         case "label":
@@ -60,3 +47,41 @@ def main(argv: list[str] | None = None) -> None:
             (step6_iterate.phase_a if args.phase == "a" else step6_iterate.phase_b)(
                 args.run, args.judge
             )
+
+
+def step1_generator(sub):
+    generator = sub.add_parser("generate", help="Step 1")
+    generator.add_argument("--run", required=True)
+    generator.add_argument("--prompt", default="v1-baseline", help="generator prompt version")
+    generator.add_argument("-n", "--num-items-to-generate", type=int, dest="num_items_to_generate")
+
+
+def step2_structure_gate(sub):
+    gate = sub.add_parser("gate", help="Step 2")
+    gate.add_argument("--run", required=True)
+
+
+def step3_human_labeler(sub):
+    label = sub.add_parser("label", help="Step 3 (human)")
+    label.add_argument("--run", required=True)
+    label.add_argument("--limit", type=int, default=20)
+
+
+def step4_llm_judge(sub):
+    judge = sub.add_parser("judge", help="Step 4")
+    judge.add_argument("--run", required=True)
+    judge.add_argument("--judge", default="v1", help="judge prompt version")
+
+
+def step4_analyzer(sub):
+    analyze = sub.add_parser("analyze", help="Step 5")
+    analyze.add_argument("--run", required=True)
+    analyze.add_argument("--judge", default="v1")
+    analyze.add_argument("--compare-to", help="baseline run for before/after charts")
+
+
+def step6_iterator(sub):
+    iterate = sub.add_parser("iterate", help="Step 6")
+    iterate.add_argument("phase", choices=["a", "b"])
+    iterate.add_argument("--run", required=True)
+    iterate.add_argument("--judge", default="v1")

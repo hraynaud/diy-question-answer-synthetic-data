@@ -84,3 +84,9 @@ def test_load_judge_missing_version_names_file():
     make_gated_run("r", 1, S)
     with pytest.raises(FileNotFoundError, match="v9"):
         load_judge("r", "v9")
+
+
+def test_summary_counts_reasks():
+    make_gated_run("r", 3, S)
+    summary = judge("r", "v1", FakeClient([PASS] * 3, reasks=[1, 0, 2]), "fake", S)
+    assert summary.reasks == 3
