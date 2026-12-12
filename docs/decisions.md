@@ -27,7 +27,7 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   generated items. Lengths (min / median): questions benchmark 45 / 87, generated 58 / 134;
   answers benchmark 686 / 989, generated 147 / 391; tips benchmark 66 / 112, generated 56 / 98.
   The 10 shortest questions and tips in the baseline are all acceptable
-  (`shortest-fields-review.md`).
+  (`archive/shortest-fields-review.md`).
 - **Revisit if**: a new run produces truncated or fragment text that passes.
 
 ## D-002: One-sentence answers are left for labelling, not the gate

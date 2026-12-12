@@ -63,4 +63,4 @@ category's most typical question again and again.
 
 - Rule and threshold decisions: [`../decisions.md`](../decisions.md)
 - Prompt iterations: [`../../iteration-log.md`](../../iteration-log.md)
-- Shortest fields reviewed: [`../../shortest-fields-review.md`](../../shortest-fields-review.md)
+- Shortest fields reviewed: [`../../archive/shortest-fields-review.md`](../../archive/shortest-fields-review.md)
