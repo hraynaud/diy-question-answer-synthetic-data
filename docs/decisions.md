@@ -259,3 +259,37 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   labels made before this rule were re-checked on D2 with `review_dim`.
 - **Revisit if**: D2 failures dominate the baseline because of this rule alone, or Phase A shows
   disagreement on implied-hazard cases.
+
+## D-014: Where D-012's "technical term" line falls
+- **Date**: 2026-12-14
+- **Status**: decided for human labels. Not yet in the judge prompt (see "How it's applied")
+- **Rule**: D1 answer_completeness (labelling and judge); sharpens D-012
+- **Decision**: A part counts as "named only by its technical term" under D-012 if its name
+  rarely comes up in everyday conversation, books, TV or film. Such a part needs a description
+  of what it is, where it is, or what it does, or D1 fails. A part whose name people meet in
+  daily life needs none.
+  - **Obvious, no description needed**: light switch, breaker, filter, drain hose, hinge screws,
+    faucet handle.
+  - **Needs a description**: closet flange, bonnet nut, valve seat, impeller, sump, newel post,
+    stair stringer, flapper, fill valve, float, cartridge, baluster.
+  - A part not listed here: apply the test, and add it to one of these lists.
+- **Evidence**: Judge v1 failed D1 on 14 items I passed; several name parts like these with no
+  description (027 "closet flange", 047 "bonnet nut", 012 "valve seat", 050 "newel post",
+  006 "impeller"). Re-reading 027: the step says to inspect the flange, with no word on what or
+  where it is. That fails D-012 as written; my label was more lenient than my own rule. This is
+  D-012's "Revisit if" case (`docs/runs/judge-v1-d1-disagreements.md`).
+- **Why everyday language as the test**: it can be checked without knowing the repair, and it
+  doesn't depend on how handy the homeowner is. Words like "float" and "cartridge" are common,
+  but not as names of a toilet or faucet part, so they fail.
+- **Why a test, not item-by-item calls**: deciding each disputed item while knowing the judge's
+  verdict drifts the labels toward the judge. A stated test, applied to every labelled item,
+  keeps the labels mine.
+- **Alternatives considered**: keep passing parts a "handy" homeowner would know (rejected: that
+  is the lenient reading that disagreed with D-012's own examples); fail every technical term
+  (rejected: light switch and breaker are technical but obvious).
+- **How it's applied**: re-check D1 on all 30 labelled items with `review_dim` (it shows my
+  current label, not the judge's), then re-run `analyze` for v1 and v2 on the corrected labels.
+  This is a label correction, not a judge iteration. If D1 agreement is still under 80%, the
+  test and the examples above go into the next judge version as rubric lines.
+- **Revisit if**: the test splits similar parts inconsistently, or the judge's reasons (once it
+  reports them) show it draws the line elsewhere.
