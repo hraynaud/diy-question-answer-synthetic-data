@@ -72,17 +72,34 @@ def test_analyze_writes_metrics_and_charts(capsys):
 
     cli.main(["analyze", "--run", "r"])
 
-    assert RunPaths("r").metrics.exists()
+    assert RunPaths("r").metrics("v1").exists()
     charts = sorted(p.name for p in config.VIZ_DIR.iterdir())
     assert charts == [
-        "r-agreement.png",
         "r-distribution.png",
-        "r-pass-rates.png",
-        "r-segment-heatmap.png",
+        "r-v1-agreement.png",
+        "r-v1-pass-rates.png",
+        "r-v1-segment-heatmap.png",
     ]
     out = capsys.readouterr().out
     assert "failure rate (judge): 20%" in out
     assert "safety_specificity" in out
+
+
+def test_analyze_second_judge_version_keeps_first_versions_charts():
+    _judged_run("r")
+    judge("r", "v2", FakeClient([DimScores(**ALL)] * 10), "jm", S)
+
+    cli.main(["analyze", "--run", "r", "--judge", "v1"])
+    cli.main(["analyze", "--run", "r", "--judge", "v2"])
+
+    charts = {p.name for p in config.VIZ_DIR.iterdir()}
+    for version in ("v1", "v2"):
+        assert RunPaths("r").metrics(version).exists()
+        assert {
+            f"r-{version}-agreement.png",
+            f"r-{version}-pass-rates.png",
+            f"r-{version}-segment-heatmap.png",
+        } <= charts
 
 
 def test_analyze_compare_to_reports_before_and_after(capsys):
@@ -91,7 +108,7 @@ def test_analyze_compare_to_reports_before_and_after(capsys):
 
     cli.main(["analyze", "--run", "fix", "--compare-to", "base"])
 
-    assert (config.VIZ_DIR / "fix-before-after.png").exists()
+    assert (config.VIZ_DIR / "fix-v1-before-after.png").exists()
     assert "failure 20% -> 20%" in capsys.readouterr().out
 
 

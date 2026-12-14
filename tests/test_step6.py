@@ -1,4 +1,3 @@
-import shutil
 from dataclasses import replace
 
 import pytest
@@ -7,7 +6,7 @@ from fakes import FakeClient
 from helpers import item
 
 from diyqa import config
-from diyqa.config import ROOT, SETTINGS
+from diyqa.config import SETTINGS
 from diyqa.schemas import DIMENSIONS, DimScores
 from diyqa.step6_iterate import (
     compare,
@@ -97,9 +96,17 @@ def test_compare_refuses_different_judge_versions():
         compare(_metrics("base", 0.68, judge_version="v1"), _metrics("fix", 0.95))
 
 
+# The header of iteration-log.md with no entries, so the real log's contents can't affect these tests.
+EMPTY_LOG = """# Iteration log
+
+| Iteration | Phase | Change | Min human/LLM agreement | Overall failure rate | Decision |
+|---|---|---|---|---|---|
+"""
+
+
 def test_log_iteration_appends_block_and_row(tmp_path):
     path = tmp_path / "log.md"
-    shutil.copy(ROOT / "iteration-log.md", path)
+    path.write_text(EMPTY_LOG)
     for n in (1, 3):
         log_iteration(
             n,
@@ -124,7 +131,7 @@ def test_log_iteration_appends_block_and_row(tmp_path):
 
 def test_log_iteration_unknown_numbers_shown_as_dash(tmp_path):
     path = tmp_path / "log.md"
-    shutil.copy(ROOT / "iteration-log.md", path)
+    path.write_text(EMPTY_LOG)
     log_iteration(1, "Baseline", "Baseline", "-", "-", "-", "Keep", "-", None, None, path=path)
     row = next(ln for ln in path.read_text().splitlines() if ln.startswith("| 1 |"))
     assert row.count("| - |") >= 1

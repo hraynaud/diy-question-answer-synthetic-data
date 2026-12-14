@@ -1,5 +1,9 @@
 """The brief's charts. Each saves a PNG under visualizations/ and returns its path.
 
+Charts built from judge labels carry the judge version in the file name, so Phase A
+reruns never overwrite an earlier version's charts. The distribution chart doesn't use
+the judge, so it is named by run only.
+
 Rates use a sequential colour scale; agreement uses a diverging one centred on the
 0.80 target.
 """
@@ -50,7 +54,7 @@ def dimension_pass_rates(metrics: dict) -> Path:
         f"Pass rate per dimension — run {metrics['run']}, judge {metrics['judge_version']}"
         f" · overall {rates['overall']:.0%}"
     )
-    return _save(fig, f"{metrics['run']}-pass-rates.png")
+    return _save(fig, f"{metrics['run']}-{metrics['judge_version']}-pass-rates.png")
 
 
 def segment_heatmap(metrics: dict) -> Path:
@@ -73,7 +77,7 @@ def segment_heatmap(metrics: dict) -> Path:
     ax.set_xlabel("Dimension")
     ax.set_ylabel("Category")
     ax.set_title(f"Pass rate by category and dimension — run {metrics['run']} (LLM judge)")
-    return _save(fig, f"{metrics['run']}-segment-heatmap.png")
+    return _save(fig, f"{metrics['run']}-{metrics['judge_version']}-segment-heatmap.png")
 
 
 def agreement_chart(metrics_by_version: dict[str, dict], split: str = "holdout") -> Path:
@@ -102,7 +106,8 @@ def agreement_chart(metrics_by_version: dict[str, dict], split: str = "holdout")
     run = next(iter(metrics_by_version.values()))["run"]
     ax.set_title(f"Human vs LLM agreement per dimension — run {run}, {split} labels")
     ax.legend(loc="lower right")
-    return _save(fig, f"{run}-agreement.png")
+    versions_tag = "-".join(versions)
+    return _save(fig, f"{run}-{versions_tag}-agreement.png")
 
 
 def distribution_chart(metrics: dict, settings: Settings = SETTINGS) -> Path:
@@ -146,4 +151,4 @@ def before_after(baseline: dict, corrected: dict) -> Path:
     ax.set_ylabel("Pass rate (LLM judge)")
     ax.set_title("Before / after correction, per dimension")
     ax.legend(loc="lower right")
-    return _save(fig, f"{corrected['run']}-before-after.png")
+    return _save(fig, f"{corrected['run']}-{corrected['judge_version']}-before-after.png")

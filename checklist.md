@@ -83,6 +83,6 @@ Goal: overall pass rate at least 80%, and failures down more than 80% from the b
   - [ ] before/after paired bars per dimension
 - [ ] Revised judge prompt and corrected generator prompt committed, with every change in
       `iteration-log.md`
-- [ ] Per-item trace records (`traces.jsonl`) for the baseline and final runs
+- [ ] Per-item trace records (`traces.<judge version>.jsonl`) for the baseline and final runs
 - [ ] Pipeline runs all 6 steps end to end from the CLI
 - [ ] README: how to run each step, how to read the results, and the final numbers

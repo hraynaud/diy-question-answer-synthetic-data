@@ -57,7 +57,7 @@ def test_trace_joins_all_steps(run10):
     assert t.human is not None and t.judge is not None
     assert set(t.agreement) == set(DIMENSIONS)
     assert traces[9].human is None and traces[9].agreement is None
-    assert RunPaths("r").traces.exists()
+    assert RunPaths("r").traces("v1").exists()
 
 
 def test_segments_by_category_and_variant(run10):
@@ -103,4 +103,18 @@ def test_metric_function_bad_shape_raises(run10):
 
 def test_metrics_file_written(run10):
     _analyze()
-    assert RunPaths("r").metrics.exists()
+    assert RunPaths("r").metrics("v1").exists()
+
+
+def test_second_judge_version_keeps_first_versions_outputs(run10):
+    judge("r", "v2", FakeClient([DimScores(**ALL)] * 10), "jm", S)
+    _analyze()
+    v1_metrics = RunPaths("r").metrics("v1").read_text()
+    v1_traces = RunPaths("r").traces("v1").read_text()
+
+    m2 = analyze("r", "v2", reference.pass_rates, reference.agreement, settings=S)
+
+    assert RunPaths("r").metrics("v1").read_text() == v1_metrics
+    assert RunPaths("r").traces("v1").read_text() == v1_traces
+    assert RunPaths("r").metrics("v2").exists() and RunPaths("r").traces("v2").exists()
+    assert m2["judge_by_segment"]["all"]["safety_specificity"] == 1.0

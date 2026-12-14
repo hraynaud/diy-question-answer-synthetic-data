@@ -20,7 +20,7 @@ The phases below reuse these steps. Each one is a CLI command of the `src/diyqa`
 | 2 Gate | Drops broken or obviously bad items, removes duplicates, checks the category split | `gate` | `step2_gate.jsonl`, `step2_report.json` |
 | 3 Label | I label items pass/fail on the 6 dimensions | `label` | `step3_human_labels.jsonl` |
 | 4 Judge | The LLM judge labels every item on the same 6 dimensions | `judge --judge <version>` | `step4_judge_labels.<version>.jsonl` |
-| 5 Analyze | Pass rates and judge/human agreement by dimension and category, plus charts | `analyze` | `step5_metrics.json`, `traces.jsonl`, charts |
+| 5 Analyze | Pass rates and judge/human agreement by dimension and category, plus charts | `analyze` | `step5_metrics.<judge>.json`, `traces.<judge>.jsonl`, charts (one set per judge version) |
 | 6 Iterate | Phase A (`iterate a`) or Phase B (`iterate b`): ranks what to fix next | `iterate a` / `iterate b` | entry in `iteration-log.md` |
 
 ---

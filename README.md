@@ -35,7 +35,7 @@ Each step reads the files the previous step wrote under `runs/<run>/`.
 | 2 Gate | `uv run diyqa gate --run baseline` | `step2_gate.jsonl`, `step2_report.json` |
 | 3 Human labels | `uv run diyqa label --run baseline --limit 20` | `step3_human_labels.jsonl` |
 | 4 LLM judge | `uv run diyqa judge --run baseline --judge v1` | `step4_judge_labels.jsonl` |
-| 5 Analyze | `uv run diyqa analyze --run baseline --judge v1` | `step5_metrics.json`, `traces.jsonl`, `visualizations/*.png` |
+| 5 Analyze | `uv run diyqa analyze --run baseline --judge v1` | `step5_metrics.v1.json`, `traces.v1.jsonl`, `visualizations/*.png` (one set per judge version) |
 | 6A Calibrate judge | `uv run diyqa iterate a --run baseline --judge v1` | entry in `iteration-log.md` |
 | 6B Fix generator | `uv run diyqa iterate b --run baseline --judge v2` | entry in `iteration-log.md` |
 

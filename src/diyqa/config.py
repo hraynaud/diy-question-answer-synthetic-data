@@ -96,10 +96,10 @@ class RunPaths:
             raise FileNotFoundError(f"{path} not found: run the step that writes it first")
         return path
 
-    @property
-    def metrics(self) -> Path:
-        return self.dir / "step5_metrics.json"
+    def metrics(self, judge_version: str) -> Path:
+        """One file per judge prompt version, like the judge labels."""
+        return self.dir / f"step5_metrics.{judge_version}.json"
 
-    @property
-    def traces(self) -> Path:
-        return self.dir / "traces.jsonl"
+    def traces(self, judge_version: str) -> Path:
+        """One file per judge prompt version, like the judge labels."""
+        return self.dir / f"traces.{judge_version}.jsonl"

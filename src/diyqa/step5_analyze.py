@@ -1,9 +1,9 @@
 """Step 5: analysis.
 
-Joins Steps 1-4 into one trace record per item (traces.jsonl), then computes, per segment
+Joins Steps 1-4 into one trace record per item (traces.<judge version>.jsonl), then computes, per segment
 (all, each category, each generator prompt version): judge and human pass rates with the
 `metrics.pass_rates`, and human/judge agreement with `metrics.agreement`, reported
-for all human labels, the tune split and the holdout split. Writes step5_metrics.json.
+for all human labels, the tune split and the holdout split. Writes step5_metrics.<judge version>.json.
 Charts are in diyqa.charts.
 """
 
@@ -49,7 +49,7 @@ def build_traces(run: str, judge_version: str) -> list[TraceRecord]:
                 agreement=agree,
             )
         )
-    jsonl.write_all(RunPaths(run).traces, traces)
+    jsonl.write_all(RunPaths(run).traces(judge_version), traces)
     return traces
 
 
@@ -132,7 +132,7 @@ def analyze(
         },
         "targets_met": targets,
     }
-    paths.metrics.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    paths.metrics(judge_version).write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(f"{run} · judge {judge_version}: {len(judged)} judged, {len(humans)} human labels")
     return metrics
 
