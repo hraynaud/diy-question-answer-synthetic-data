@@ -46,8 +46,8 @@ Phase A needs `analyze` and `judge` to run without the notebook.
 Goal: at least 80% agreement with my labels on every dimension.
 
 - [x] **Judge**: judge `v1` labelled all 60 items (`step4_judge_labels.v1.jsonl`)
-- [ ] **Compare**:
-  - [ ] run `analyze` and note agreement per dimension on the `tune` labels
+- [x] **Compare**:
+  - [x] run `analyze` and note agreement per dimension on the `tune` labels (`iteration-log.md`, iteration 0)
 - [ ] **Read the disagreements**: for each item where the judge and I differ, write down why
       (vague rubric, missing example, edge case)
 - [ ] **Fix the judge prompt by hand**, one change per round:
