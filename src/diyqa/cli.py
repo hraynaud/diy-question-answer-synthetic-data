@@ -38,11 +38,13 @@ def main(argv: list[str] | None = None) -> None:
         case "gate":
             step2_gate.run(args.run)
         case "label":
-            step3_label.run(args.run, args.limit)
+            step3_label.run(args.run, args.target)
         case "judge":
             step4_judge.run(args.run, args.judge)
         case "analyze":
-            step5_analyze.run(args.run, args.judge, args.compare_to)
+            metrics = step5_analyze.run(args.run, args.judge)
+            if args.compare_to:
+                step6_iterate.report_comparison(args.compare_to, metrics)
         case "iterate":
             (step6_iterate.phase_a if args.phase == "a" else step6_iterate.phase_b)(
                 args.run, args.judge
@@ -64,7 +66,9 @@ def step2_structure_gate(sub):
 def step3_human_labeler(sub):
     label = sub.add_parser("label", help="Step 3 (human)")
     label.add_argument("--run", required=True)
-    label.add_argument("--limit", type=int, default=20)
+    label.add_argument(
+        "--target", type=int, help="total human labels to reach (default: settings, 30)"
+    )
 
 
 def step4_llm_judge(sub):

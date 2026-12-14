@@ -1,4 +1,4 @@
-"""Working versions of the owner's exercise functions, for testing the plumbing only.
+"""Working versions of the exercise functions, for testing the plumbing only.
 
 SPOILER: the notebook and src/ never import this file. Don't read it if you want to solve
 the exercises yourself.

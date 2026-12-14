@@ -1,4 +1,4 @@
-"""Step 6: iteration helpers. The prompt changes themselves are the owner's, as new files.
+"""Step 6: iteration helpers. The prompt changes themselves are made by hand, as new files.
 
 Phase A (judge): `worst_agreement` lists dimensions by holdout agreement, lowest first.
 Phase B (generator): `rank_segments` lists categories by overall pass rate, lowest first,
@@ -13,12 +13,15 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+from diyqa import charts
 from diyqa.config import ITERATION_LOG, SETTINGS, RunPaths, Settings
 from diyqa.llm import LLMClient
+from diyqa.metrics import agreement, pass_rates
 from diyqa.schemas import DIMENSIONS, GateReport
 from diyqa.step1_generate import GenerationJob, generate
 from diyqa.step2_gate import Normalize, Precheck, run_gate
 from diyqa.step4_judge import judge
+from diyqa.step5_analyze import analyze
 
 
 def improvement(baseline_failure_rate: float, corrected_failure_rate: float) -> float:
@@ -153,8 +156,32 @@ def rerun_auto(
 
 
 def phase_a(run: str, judge_version: str) -> None:
-    raise NotImplementedError("CLI wiring comes after the notebook")
+    """Print the dimensions by holdout agreement, lowest first: fix the judge there."""
+    metrics = analyze(run, judge_version, pass_rates, agreement)
+    print("holdout agreement, lowest first:")
+    for dimension, rate in worst_agreement(metrics):
+        print(f"  {dimension:<24}{rate:>6.0%}")
 
 
 def phase_b(run: str, judge_version: str) -> None:
-    raise NotImplementedError("CLI wiring comes after the notebook")
+    """Print the categories by judge overall pass rate, lowest first, with each worst dimension."""
+    metrics = analyze(run, judge_version, pass_rates, agreement)
+    print("categories by overall pass rate (judge), lowest first:")
+    for rank in rank_segments(metrics):
+        print(
+            f"  {rank.segment:<28} overall {rank.overall:>4.0%} · "
+            f"worst {rank.worst_dim} {rank.worst_rate:.0%}"
+        )
+
+
+def report_comparison(baseline_run: str, corrected_metrics: dict) -> dict:
+    """Score the baseline with the corrected run's judge version, print before/after and
+    save the before/after chart."""
+    baseline = analyze(baseline_run, corrected_metrics["judge_version"], pass_rates, agreement)
+    result = compare(baseline, corrected_metrics)
+    print(
+        f"failure {result['baseline_failure']:.0%} -> {result['corrected_failure']:.0%} · "
+        f"improvement {result['improvement']:.2f} · meets target: {result['meets_target']}"
+    )
+    print(f"chart: {charts.before_after(baseline, corrected_metrics)}")
+    return result

@@ -1,7 +1,7 @@
 """Step 2: data-quality gate (first pass, before any labeling).
 
 Per item (dropped on fail): the schema check (did Step 1 get a valid QAItem?) and the
-owner's `precheck`. Per batch: dedup with the owner's `normalize_question`, and each
+`gate_checks.precheck`. Per batch: dedup with `gate_checks.normalize_question`, and each
 category's share of the passed items >= Settings.min_category_share.
 Writes step2_gate.jsonl (one GateResult per generated record) and step2_report.json.
 """
@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Callable
 
-from diyqa import jsonl
+from diyqa import gate_checks, jsonl
 from diyqa.config import SETTINGS, RunPaths, Settings
 from diyqa.schemas import Category, GateReport, GateResult, GenerationRecord, QAItem
 from diyqa.step1_generate import load_generated
@@ -42,7 +42,7 @@ def _key(rec: GenerationRecord, normalize_question: Normalize) -> str:
             f"normalize_question raised on {rec.trace_id}: {type(e).__name__}: {e}"
         ) from e
     if not isinstance(key, str):
-        raise ValueError(  # noqa: TRY004 — one error type for every bad owner function
+        raise ValueError(  # noqa: TRY004 — one error type for every bad check function
             f"normalize_question must return str; got {key!r} for {rec.trace_id}"
         )
     return key
@@ -101,4 +101,11 @@ def passed_items(run: str) -> list[GenerationRecord]:
 
 
 def run(run_name: str) -> None:
-    raise NotImplementedError("CLI wiring comes after the notebook")
+    report = run_gate(run_name, gate_checks.precheck, gate_checks.normalize_question)
+    print(
+        f"passed {report.passed} of {report.total} · duplicates {report.duplicates_removed} "
+        f"· distribution ok: {report.distribution_ok}"
+    )
+    for check, dropped in sorted(report.dropped_per_check.items()):
+        if dropped:
+            print(f"  dropped by {check}: {dropped}")

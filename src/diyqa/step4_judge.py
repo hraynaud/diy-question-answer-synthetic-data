@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 from diyqa import jsonl, prompts
 from diyqa.config import SETTINGS, RunPaths, Settings
-from diyqa.llm import LLMClient, ask_llm_for
+from diyqa.llm import LLMClient, ask_llm_for, judge_client
 from diyqa.schemas import DimScores, LabelRecord
 from diyqa.step2_gate import passed_items
 
@@ -76,4 +76,4 @@ def judge(
 
 
 def run(run_name: str, judge_version: str) -> None:
-    raise NotImplementedError("CLI wiring comes after the notebook")
+    judge(run_name, judge_version, judge_client(), SETTINGS.judge_model)

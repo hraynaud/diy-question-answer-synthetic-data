@@ -173,5 +173,6 @@ def review_dim(
     return review(run, (dim,), ask=ask, show=show, view=view)
 
 
-def run(run_name: str, limit: int = 20) -> None:
-    raise NotImplementedError("CLI wiring comes after the notebook")
+def run(run_name: str, target: int | None = None) -> None:
+    """Label until the run has `target` human labels (default: Settings.human_label_target)."""
+    label(run_name, target=target)

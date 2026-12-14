@@ -96,7 +96,7 @@ def test_analyze_before_judge_names_missing_file():
         _analyze()
 
 
-def test_owner_function_bad_shape_raises(run10):
+def test_metric_function_bad_shape_raises(run10):
     with pytest.raises(ValueError, match="pass_rates"):
         _analyze(pass_rates=lambda labels: {})
 

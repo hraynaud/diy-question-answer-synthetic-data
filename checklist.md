@@ -2,7 +2,8 @@
 
 The working list for this project. The process it follows is in
 [`docs/process-overview.md`](docs/process-overview.md). Current run: `gen-v1.1-baseline`.
-Steps run in `pipeline.ipynb` (only `generate` is wired to the CLI so far).
+The pipeline is the `src/diyqa` package, run with `uv run diyqa <command> --run <run>`.
+`pipeline.ipynb` was only for getting familiar with the code; it isn't a deliverable.
 
 ## Setup: build the baseline
 
@@ -23,14 +24,30 @@ Steps run in `pipeline.ipynb` (only `generate` is wired to the CLI so far).
       hazard (D-013)
 - [x] **Check the baseline fails at least 15%**: 13 of 30 items fail on my labels (43%)
 
+## Move off the notebook
+
+Phase A needs `analyze` and `judge` to run without the notebook.
+
+- [x] Move your functions into the package, each with a test that runs its
+      `exercises.check_*`: `src/diyqa/gate_checks.py` (`tests/test_gate_checks.py`) and
+      `src/diyqa/metrics.py` (`tests/test_metrics.py`):
+  - [x] `agreement`
+  - [x] `pass_rates`
+  - [x] `precheck`
+  - [x] `normalize_question`
+- [x] Wire the CLI commands to the package: `gate`, `label`, `judge`, `analyze`, `iterate`
+      (`tests/test_cli.py`)
+- [x] Check: `analyze --run gen-v1.1-baseline` reproduces the hand-label numbers (the
+      notebook never saved metrics): human overall 57% (13 of 30 fail), D1 77%, D2 73%,
+      D3–D6 100%
+
 ## Phase A: calibrate the judge
 
 Goal: at least 80% agreement with my labels on every dimension.
 
 - [x] **Judge**: judge `v1` labelled all 60 items (`step4_judge_labels.v1.jsonl`)
 - [ ] **Compare**:
-  - [ ] finish `agreement()` in notebook section 5 until `exercises.check_agreement` passes
-  - [ ] run Analyze and note agreement per dimension on the `tune` labels
+  - [ ] run `analyze` and note agreement per dimension on the `tune` labels
 - [ ] **Read the disagreements**: for each item where the judge and I differ, write down why
       (vague rubric, missing example, edge case)
 - [ ] **Fix the judge prompt by hand**, one change per round:
@@ -67,5 +84,5 @@ Goal: overall pass rate at least 80%, and failures down more than 80% from the b
 - [ ] Revised judge prompt and corrected generator prompt committed, with every change in
       `iteration-log.md`
 - [ ] Per-item trace records (`traces.jsonl`) for the baseline and final runs
-- [ ] Pipeline runs all 6 steps end to end (notebook or CLI)
+- [ ] Pipeline runs all 6 steps end to end from the CLI
 - [ ] README: how to run each step, how to read the results, and the final numbers

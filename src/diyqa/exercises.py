@@ -1,6 +1,7 @@
-"""Exercises: the owner's functions, their contracts, and the check cells' worked examples.
+"""Exercises: the hand-written functions, their contracts, and the check cells' worked examples.
 
-The owner writes these functions (in the notebook first, later in src/diyqa/owner.py):
+These functions are written by hand (in the notebook first, now in
+src/diyqa/gate_checks.py and src/diyqa/metrics.py):
 
     precheck(item: QAItem) -> dict[str, bool]
         Cheap rule checks screening each of the 6 dimensions before any labeling.

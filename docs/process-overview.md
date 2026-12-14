@@ -10,9 +10,9 @@ judge makes any improvement unprovable.
 
 ## The six pipeline steps
 
-The phases below reuse these steps. Each one is a section of `pipeline.ipynb`, and will
-become a CLI command (`uv run diyqa <command> --run <run>`); only `generate` is wired so far.
-Outputs go to `runs/<run>/`.
+The phases below reuse these steps. Each one is a CLI command of the `src/diyqa` package
+(`uv run diyqa <command> --run <run>`). Outputs go to `runs/<run>/`, charts to
+`visualizations/`.
 
 | Step | What it does | Command | Output |
 |---|---|---|---|

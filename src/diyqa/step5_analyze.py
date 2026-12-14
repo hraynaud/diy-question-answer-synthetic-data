@@ -2,7 +2,7 @@
 
 Joins Steps 1-4 into one trace record per item (traces.jsonl), then computes, per segment
 (all, each category, each generator prompt version): judge and human pass rates with the
-owner's `pass_rates`, and human/judge agreement with the owner's `agreement`, reported
+`metrics.pass_rates`, and human/judge agreement with `metrics.agreement`, reported
 for all human labels, the tune split and the holdout split. Writes step5_metrics.json.
 Charts are in diyqa.charts.
 """
@@ -14,8 +14,9 @@ from collections import defaultdict
 from collections.abc import Callable
 from typing import Any
 
-from diyqa import jsonl
+from diyqa import charts, jsonl
 from diyqa.config import SETTINGS, RunPaths, Settings
+from diyqa.metrics import agreement, pass_rates
 from diyqa.schemas import DIMENSIONS, GateReport, GenerationRecord, LabelRecord, TraceRecord
 from diyqa.step1_generate import load_generated
 from diyqa.step2_gate import load_gate
@@ -136,5 +137,38 @@ def analyze(
     return metrics
 
 
-def run(run_name: str, judge_version: str, compare_to: str | None = None) -> None:
-    raise NotImplementedError("CLI wiring comes after the notebook")
+def run(run_name: str, judge_version: str) -> dict:
+    """Analyze the run, print the summary table and save the charts. Returns the metrics."""
+    metrics = analyze(run_name, judge_version, pass_rates, agreement)
+    print(f"failure rate (judge): {1 - metrics['judge_by_segment']['all']['overall']:.0%}")
+    print(summary_table(metrics))
+    chart_paths = (
+        charts.dimension_pass_rates(metrics),
+        charts.segment_heatmap(metrics),
+        charts.agreement_chart({judge_version: metrics}),
+        charts.distribution_chart(metrics),
+    )
+    for path in chart_paths:
+        print(f"chart: {path}")
+    return metrics
+
+
+def summary_table(metrics: dict) -> str:
+    """Rows: the 6 dimensions and overall. Columns: judge and human pass rates (all items),
+    and human/judge agreement on the tune and holdout labels. "-" where there is no value."""
+    columns = {
+        "judge": metrics["judge_by_segment"].get("all"),
+        "human": metrics["human_by_segment"].get("all"),
+        "agree tune": metrics["agreement"]["tune"],
+        "agree holdout": metrics["agreement"]["holdout"],
+    }
+    lines = [f"{'dimension':<24}" + "".join(f"{name:>15}" for name in columns)]
+    for row in (*DIMENSIONS, "overall"):
+        cells = ""
+        for values in columns.values():
+            value = values.get(row) if values else None
+            cells += f"{'-' if value is None else f'{value:.0%}':>15}"
+        lines.append(f"{row:<24}{cells}")
+    counts = metrics["agreement_counts"]
+    lines.append(f"agreement labels: tune {counts['tune']}, holdout {counts['holdout']}")
+    return "\n".join(lines)
