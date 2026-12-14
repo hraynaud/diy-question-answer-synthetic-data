@@ -3,7 +3,7 @@
 | Iteration | Phase | Change | Min human/LLM agreement | Overall failure rate | Decision |
 |---|---|---|---|---|---|
 | 0 | A | Baseline: judge `v1` on `gen-v1.1-baseline` | 50% (D1, tune) | 75% judge / 43% human | Baseline |
-| 1 | A | Judge `v2`: D1 no longer asks for safety or tips | pending | pending | pending |
+| 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -86,6 +86,38 @@
     enough for 80% on its own: the other 5 D1 disagreements (008, 012, 027, 050, 051) pass D2
     and D6, so this change can't explain them.
   - **Refuted if**: D1 still fails on those 5 items. Then the overlap was coincidence.
-- **Result**: pending (run `judge --judge v2`, then `analyze`)
+- **Result**: Hypothesis refuted. D1 stayed fail on all 5 predicted items (001, 006, 007, 015,
+  047), including 007 and 015 where the judge's D6 flipped to pass.
+
+  | Agreement | D1 completeness | D2 safety | D3 tools | D4 scope | D5 clarity | D6 tips |
+  |---|---|---|---|---|---|---|
+  | tune, v1 → v2 | 50% → 55% | 91% → 91% | 100% → 100% | 100% → 100% | 100% → 100% | 59% → 64% |
+  | holdout, v1 → v2 | 50% → 50% | 75% → 62% | 100% → 100% | 100% → 100% | 88% → 100% | 38% → 38% |
+
+  Judge overall pass rate 25% → 17% (failure 75% → 83%). The only tune D1 item that flipped
+  is 027, which was in the "jargon rule too broad" group, not the predicted group.
+
+  **Noise check (judge `v1-rerun`, same system and user text as v1, run again).** The judge
+  model rejects a temperature setting (`src/diyqa/config.py:21`), so each run samples afresh.
+  Items whose judge score flipped:
+
+  | Dimension | v1 vs v1-rerun (no change) | v1 vs v2 (D1 changed) |
+  |---|---|---|
+  | D1 completeness | 6 of 60 | 5 of 60 |
+  | D2 safety | 5 of 60 | 12 of 60 |
+  | D3 tools | 0 | 0 |
+  | D4 scope | 0 | 0 |
+  | D5 clarity | 1 | 1 |
+  | D6 tips | 7 of 60 | 12 of 60 |
+
+  - v2's effect on D1 (5 flips) is within run-to-run noise (6): no measurable effect.
+  - D2 and D6 moved more under v2 (12 each) than between identical runs (5 and 7), though
+    their text didn't change. Either the D1 edit shifted how the judge reads the whole item,
+    or two runs are too few to pin the noise down. Not settled.
+  - Agreement with my labels is stable across identical runs: tune D1 11/22 both times, D6
+    13/22 vs 14/22. The flips mostly cancel out or fall on unlabelled items. So the judge's
+    disagreements with me are systematic, not noise.
+  - Rule of thumb for later iterations: on tune (22 items) a change of 1 item (~5 points) is
+    noise; look for at least 3 items (~14 points) before crediting a prompt change.
 - **Decision**: pending
 - **Next step**: pending
