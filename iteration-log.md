@@ -121,3 +121,27 @@
     noise; look for at least 3 items (~14 points) before crediting a prompt change.
 - **Decision**: pending
 - **Next step**: pending
+
+### Label correction: D1 under D-014 (not a prompt change)
+- **Date**: 2026-12-15
+- **Change**: Re-checked D1 on all 30 labelled items with `review_dim`, applying D-014 (a part
+  whose name rarely comes up in everyday language needs a description). 9 labels changed; no
+  other dimension and no split changed. `runs/` isn't in git, so this list is the record:
+  - pass → fail: 001, 006, 007, 012, 027, 047, 050 (tune); 022 (holdout, "shower valve
+    cartridge" in step 6)
+  - fail → pass: 043 (tune)
+- **Why**: my D1 labels were more lenient than D-012 as written (`docs/decisions.md`, D-014).
+- **Result**: agreement with my corrected labels, no new judge calls:
+
+  | Judge run | D1 tune | D1 holdout | D6 tune | D6 holdout |
+  |---|---|---|---|---|
+  | v1 | 50% → 77% | 50% → 62% | 59% | 38% |
+  | v1-rerun | 86% | 62% | 64% | 50% |
+  | v2 | 55% → 73% | 50% → 62% | 64% | 38% |
+
+  Human baseline: D1 pass 77% → 53%, overall pass 57% → 40% (failure 43% → 60%).
+- **Reading**: tune D1 is now near the 80% target, but the two identical v1 runs differ by 2
+  items (77% vs 86%), so it isn't met yet. D6 is now the worst dimension: the judge fails tips
+  on 8-9 tune items I pass, and I pass D6 on all 30.
+- **Next step**: decide Iteration 1 (keep v2 or not); then Iteration 2, the judge reports a
+  reason for each failed dimension, aimed first at D6.
