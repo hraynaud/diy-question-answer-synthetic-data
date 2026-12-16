@@ -215,3 +215,26 @@
   the D1 items: decide the new D-014 parts (disconnect, canopy/downrod set screws, joists) and
   read the completeness reasons for 008, 015, 043, 051, so one prompt change covers D1 and D2.
 
+### Label correction: D1 for parts added to D-014 (not a prompt change)
+- **Date**: 2026-12-15
+- **Change**: D-014 gained joists and downrod (obvious), canopy and set screws (need a
+  description), and the AC disconnect (needs where it is relative to the unit and what it looks
+  like). Re-checked the 3 labelled items that use them: 028 (holdout, "canopy and downrod set
+  screws"), 029 (tune, "the outdoor condenser's disconnect") and 009 (holdout, "turn off power at
+  the disconnect"). All three pass → fail.
+- **Result**: D1 agreement, no new judge calls:
+
+  | Judge run | D1 tune | D1 holdout |
+  |---|---|---|
+  | v1 | 17/22 → 16/22 | 5/8 → 7/8 |
+  | v1-rerun | 19/22 → 18/22 | 5/8 → 7/8 |
+  | v2 | 16/22 → 15/22 | 5/8 → 7/8 |
+  | v3 | 16/22 → 15/22 (68%) | 6/8 → 8/8 |
+
+  Human baseline: overall pass 9/30 → 8/30.
+- **Reading**: holdout D1 now agrees fully; tune lost 029, which the judge passes. The 7 tune
+  disagreements left on v3: judge fails, I pass 008, 015, 043, 051 (completeness) and 060
+  ("joists", now obvious under D-014); judge passes, I fail 001 and 029.
+- **Next step**: judge v4 carries D-014 (test and lists) into D1 and D-013's clarifications into
+  D2; read the completeness reasons for 008, 015, 043, 051 first.
+
