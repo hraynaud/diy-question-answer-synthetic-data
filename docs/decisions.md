@@ -285,6 +285,11 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     set screws.
   - **The AC disconnect** (outdoor shutoff for the condenser) needs where it is relative to the
     AC unit and what it looks like. "Disconnect" as a verb ("disconnect the wires") is not a part.
+  - **A part the question already locates** needs no description: the homeowner who reports a
+    broken pull chain knows where the pull-chain switch is, since it's what the chain was
+    attached to (058, holdout, passes; clarified 2026-12-16). Not carried into the judge prompt,
+    because it came from a holdout item. A stricter generator prompt could still ask for it
+    (Phase B).
   - A part not listed here: apply the test, and add it to one of these lists.
 - **Evidence**: Judge v1 failed D1 on 14 items I passed; several name parts like these with no
   description (027 "closet flange", 047 "bonnet nut", 012 "valve seat", 050 "newel post",
