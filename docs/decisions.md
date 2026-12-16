@@ -361,6 +361,11 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     repair would work without it, but the homeowner ends up with a scratched fixture).
   - **Fails**: a tip that restates a step (it adds nothing the homeowner doesn't already have),
     and generic advice not specific to the repair.
+  - **Maintenance tips** pass only if they keep this problem from coming back: tied to the cause
+    the answer identified, and something a first-timer might not know ("use a drain screen and
+    clear it weekly" after clearing a hair clog). General upkeep unrelated to this problem fails
+    ("flush the tank once a year" on a pilot-light repair), and so does a generic reminder even
+    when it is related ("replace the filter regularly").
 - **Evidence**: judge v4 and its rerun fail D6 on holdout items 031 and 037 ("tips mostly restate
   the steps or are generic"); I passed D6 on all 30 items with no written standard.
 - **Why every tip**: a weak tip costs the homeowner attention and dilutes the useful ones; the
