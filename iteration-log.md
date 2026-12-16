@@ -5,6 +5,7 @@
 | 0 | A | Baseline: judge `v1` on `gen-v1.1-baseline` | 50% (D1, tune) | 75% judge / 43% human | Baseline |
 | 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | Keep |
 | 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
+| 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -254,4 +255,36 @@
   - judge passes, I fail: 001 (step 4 needs power cut in step 1), 029 (AC disconnect with no
     description)
 - **Next step**: judge v4 puts D-013, D-014 and D-015 into the D1 and D2 rubric.
+
+### Iteration 3: D1 and D2 rubric carry the labelling rules
+- **Date**: 2026-12-16
+- **Change**: `prompts/judge/v4.yaml` = v3 with the D1 and D2 rubric rewritten to state
+  D-013 (D2), D-014 and D-015 (D1). D3-D6 text unchanged. This is several rubric lines at once,
+  but one change in kind: the judge gets the rules my labels already follow. Each rule has
+  named items it should flip, so the result still shows which rule worked.
+- **Baseline (v3 vs my current labels)**: D1 tune 16/22 (73%), holdout 8/8; D2 tune 18/22
+  (82%), holdout 6/8; D6 tune 21/22, holdout 5/8.
+- **Hypothesis**: the remaining D1/D2 disagreements come from rules the judge was never told.
+  Predicted flips (judge v3 → v4):
+
+  | Item | Dim | v3 → expected v4 | Rule |
+  |---|---|---|---|
+  | 001 | D1 | pass → fail | D-015 steps must work in order |
+  | 029 | D1 | pass → fail | D-014 AC disconnect needs location and look |
+  | 008 | D1 | fail → pass | D-015 simple unavoidable step is obvious |
+  | 043 | D1 | fail → pass | D-015 tips count (photo the wiring) |
+  | 051 | D1 | fail → pass | D-015 referral to a pro counts as a fix |
+  | 060 | D1 | fail → pass | D-014 joists are obvious |
+  | 012, 027, 047 | D2 | pass → fail | D-013 part damage from technique is a tip |
+  | 050 | D2 | pass → fail | D-013 name the consequence of hitting wiring |
+  | 058 | D2 | fail → pass | D-013 one stated hazard is enough |
+
+  If most of these flip, tune D1 and D2 reach ≥ 86%.
+- **Refuted if**: fewer than half of the predicted flips happen, or the new D1 lines cause 3 or
+  more new D1 disagreements elsewhere (the "steps work in order" and "every cause has a fix"
+  lines could make the judge stricter on items we agree on now). D6 should stay within noise
+  (±1-2 items), since its text didn't change.
+- **Result**: pending
+- **Decision**: pending
+- **Next step**: pending
 
