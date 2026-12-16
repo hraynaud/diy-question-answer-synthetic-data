@@ -339,3 +339,25 @@
 - **Next step**: decide what D6 requires (one useful tip, or most tips?) as a decision on its
   own terms, then re-check D6 on all 30 items. Not a D6 prompt change aimed at 031 and 037.
 
+### Label correction: D6 under D-016 (not a prompt change)
+- **Date**: 2026-12-16
+- **Change**: D-016 sets the D6 bar: every tip must be something a first-time homeowner might
+  not think of that improves the outcome, avoids a mistake or avoids expense; maintenance tips
+  count only if they keep this problem from coming back; a tip must be complete. Re-checked D6
+  on all 30 labelled items. 9 labels pass → fail:
+  - tune: 001, 008, 019, 027, 043, 053
+  - holdout: 009, 022, 028
+  Reasons recorded for 043, 027, 028, 022 (obvious), 009 in D-016. 031 and 037 stay pass.
+- **Result**: D6 agreement, no new judge calls:
+
+  | Judge run | D6 tune | D6 holdout |
+  |---|---|---|
+  | v4 | 20/22 → 16/22 (73%) | 6/8 → 3/8 |
+  | v4-rerun | 22/22 → 16/22 (73%) | 6/8 → 3/8 |
+
+  My D6 pass rate 100% → 70%; overall failure unchanged at 80% (24/30): every item that lost
+  D6 already failed another dimension.
+- **Reading**: as expected, the judge is now more lenient than me on D6. On tune it passes 001,
+  008, 019, 027, 043, 053, which I fail, and fails 007, which I pass. The v4 prompt has no D-016.
+- **Next step**: judge v5 = v4 with D-016 in the D6 rubric.
+

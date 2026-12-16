@@ -366,6 +366,15 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     clear it weekly" after clearing a hair clog). General upkeep unrelated to this problem fails
     ("flush the tank once a year" on a pilot-light repair), and so does a generic reminder even
     when it is related ("replace the filter regularly").
+  - **A tip must be complete** (clarified 2026-12-16, from the D6 re-check): a tip that raises
+    a check or a concern says how to tell or what to do about it. "Confirm you have the
+    three-way type before buying" with no way to tell them apart fails (043); "check the subfloor
+    for soft spots" with nothing on what to do if you find them fails (027). A tip about a cause
+    the answer never raised fails unless it says why it matters (028: "make sure the fan is on a
+    fan-rated ceiling box", for a wobbling fan). A tip that repeats what the answer already says
+    fails (009: clearance around the outdoor unit, when the answer already covers obstructions).
+  - **Borderline pass**: "order a replacement gasket using your oven's model number" (051): a
+    first-timer might think all gaskets are the same.
 - **Evidence**: judge v4 and its rerun fail D6 on holdout items 031 and 037 ("tips mostly restate
   the steps or are generic"); I passed D6 on all 30 items with no written standard.
 - **Why every tip**: a weak tip costs the homeowner attention and dilutes the useful ones; the
