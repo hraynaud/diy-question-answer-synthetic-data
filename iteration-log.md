@@ -5,7 +5,7 @@
 | 0 | A | Baseline: judge `v1` on `gen-v1.1-baseline` | 50% (D1, tune) | 75% judge / 43% human | Baseline |
 | 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | Keep |
 | 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
-| 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | pending | pending | pending |
+| 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -284,7 +284,35 @@
   more new D1 disagreements elsewhere (the "steps work in order" and "every cause has a fix"
   lines could make the judge stricter on items we agree on now). D6 should stay within noise
   (±1-2 items), since its text didn't change.
-- **Result**: pending
-- **Decision**: pending
-- **Next step**: pending
+- **Result**: 8 of 11 predicted flips happened; 3 new disagreements, 1 of them on D1.
+
+  | Dim | tune v3 → v4 | holdout v3 → v4 |
+  |---|---|---|
+  | D1 | 16 → 20/22 (91%) | 8 → 7/8 |
+  | D2 | 18 → 20/22 (91%) | 6 → 7/8 |
+  | D3-D5 | 22/22 | 8/8 |
+  | D6 | 21 → 20/22 (91%) | 5 → 6/8 (75%) |
+
+  - **Hits**: 001, 029, 008, 051 (D1); 012, 047, 050, 058 (D2).
+  - **Misses, each with a new reason under my own rules**: 043 D1 (step 2 keeps the wires
+    attached, step 4's continuity test needs them off: steps don't work in order); 060 D1
+    ("check the joists for rot" with no fix if rot is found: a named defect with no fix, not the
+    joist term); 027 D2 (judge passes; "wash your hands after handling ... sewage-contaminated
+    parts" may count as a stated hazard).
+  - **New disagreements**: 058 D1 holdout (pull-chain switch never located or how to remove it);
+    006 D2 (judge passes "work carefully to avoid electrical hazards"); 007 and 019 D6 (within
+    the D6 noise: 7 D6 flips over 60 with unchanged D6 text).
+  - Judge overall pass rate (all 60): 11 → 8.
+- **Reading**: hypothesis holds. Tune meets ≥ 80% on every dimension. Holdout D6 is 6/8 (75%),
+  one item short; one holdout item is 12.5 points, so it needs a rerun before calling it.
+- **Label correction after reading v4's reasons** (no new judge calls): the judge was right on
+  all three misses, under my own rules. 043 D1 pass → fail (step 4's continuity test needs the
+  wires off, step 2 keeps them on: D-015 steps in order; I hadn't known how a continuity test
+  works). 060 D1 pass → fail (rot named, no fix or referral: D-015). 027 D2 fail → pass
+  (sewage contamination is the stated hazard, washing hands the precaution: D-013).
+  v4 tune after this: D1 22/22, D2 21/22, D3-D5 22/22, D6 20/22. Holdout unchanged: D1 7/8,
+  D2 7/8, D6 6/8. Human failure 77% → 80% (24/30).
+- **Decision**: Keep v4. Tune meets ≥ 80% on every dimension.
+- **Next step**: rerun v4 unchanged (`v4-rerun`) to see whether holdout D6 at 6/8 is noise
+  before any D6 change; holdout items are not relabelled to reach the target.
 
