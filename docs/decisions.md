@@ -279,9 +279,12 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   of what it is, where it is, or what it does, or D1 fails. A part whose name people meet in
   daily life needs none.
   - **Obvious, no description needed**: light switch, breaker, filter, drain hose, hinge screws,
-    faucet handle.
+    faucet handle, joists, downrod (a ceiling fan's downrod is clear from context).
   - **Needs a description**: closet flange, bonnet nut, valve seat, impeller, sump, newel post,
-    stair stringer, flapper, fill valve, float, cartridge, baluster.
+    stair stringer, flapper, fill valve, float, cartridge, baluster, canopy (ceiling fan),
+    set screws.
+  - **The AC disconnect** (outdoor shutoff for the condenser) needs where it is relative to the
+    AC unit and what it looks like. "Disconnect" as a verb ("disconnect the wires") is not a part.
   - A part not listed here: apply the test, and add it to one of these lists.
 - **Evidence**: Judge v1 failed D1 on 14 items I passed; several name parts like these with no
   description (027 "closet flange", 047 "bonnet nut", 012 "valve seat", 050 "newel post",
