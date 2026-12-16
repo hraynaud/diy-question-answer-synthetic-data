@@ -245,12 +245,17 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   damage) and what to do about it. Fails: a precaution with no stated hazard ("Shut off the water
   supply before disassembling anything"), and technique advice with no hazard ("Lay a towel under
   the trap"). Passes: "Shut off the water supply to avoid flooding when you open the line".
-  Property damage (flooding, a cracked fixture) counts as a hazard. Obvious hazards still need
+  Property damage beyond the repair (flooding, water damage) counts as a hazard. Obvious hazards still need
   stating, but a few words are enough: "Turn off the breaker so you can't get a shock" passes;
   no explanation of why the hazard is dangerous is needed (clarified 2026-12-15). One stated
   hazard with its precaution is enough: other precautions in the same text may leave their hazard
   implied, and the stated hazard need not be the main one for the repair (clarified 2026-12-15,
   from item 060: dust hazard stated, wiring and structural hazards implied, passes).
+  Two things don't count as the stated hazard (clarified 2026-12-15, from the D2 re-check):
+  damage to the part being worked on from poor technique ("Avoid over-tightening nuts, which can
+  crack plastic components") is a tip, not safety (items 012, 027, 047); and hitting something is
+  not the hazard, its consequence is: "avoid drilling into wiring or plumbing" fails, "...so you
+  don't get a shock or burst a pipe" passes (item 050).
 - **Evidence**: Found while labelling `gen-v1.1-baseline` (23 items labelled): some `safety_info`
   reads like a tip, and some gives a precaution with the hazard left implied. The brief's D2 asks
   for the specific hazard and the specific precaution (`project-description.md:94`).

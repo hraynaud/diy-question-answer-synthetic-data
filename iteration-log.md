@@ -183,3 +183,35 @@
   the reasons make every remaining disagreement readable.
 - **Next step**: label correction for D2 under D-013 (re-check all 30 items), then decide the
   new D-014 parts (disconnect, canopy/downrod set screws, joists).
+
+### Label correction: D2 under D-013 (not a prompt change)
+- **Date**: 2026-12-15
+- **Change**: Re-checked D2 on all 30 labelled items with `review_dim`, applying D-013 and its
+  two clarifications of today (a few words naming the hazard are enough; one stated hazard with
+  its precaution is enough). 8 labels changed, all pass → fail; no other dimension and no split
+  changed. `runs/` isn't in git, so this list is the record:
+  - pass → fail: 006, 019, 027, 043, 047, 050, 055 (tune); 028 (holdout)
+- **D-013 clarified again** from this re-check: damage to the part being worked on from poor
+  technique is a tip, not a safety hazard (012, 027, 047), and "avoid drilling into wiring" must
+  name the consequence (shock, burst pipe) to count (050).
+- **Result**: agreement with my corrected labels, no new judge calls:
+
+  | Judge run | D2 tune | D2 holdout |
+  |---|---|---|
+  | v1 | 15/22 (68%) | 5/8 (62%) |
+  | v1-rerun | 15/22 (68%) | 5/8 (62%) |
+  | v2 | 17/22 (77%) | 6/8 (75%) |
+  | v3 | 17/22 (77%) → 18/22 (82%) | 5/8 (62%) → 6/8 (75%) |
+
+  Human baseline: overall pass 12/30 → 9/30 (failure 60% → 70%).
+- **Reading**: the judge now agrees on 006, 019, 043, 055 and 028. It disagrees in both
+  directions:
+  - judge passes, I fail: 012, 027, 047 (crack-the-part advice, now a tip under D-013) and 050
+    (consequence of hitting wiring not named). The v3 prompt doesn't carry today's D-013
+    clarifications, so this is expected.
+  - judge fails, I pass: 058 (judge calls "avoid working under it without support" too vague,
+    though the fall hazard is stated) and 037 (gas leak implied by "if you smell gas").
+- **Next step**: the next judge prompt carries D-013's clarifications into the D2 rubric. First,
+  the D1 items: decide the new D-014 parts (disconnect, canopy/downrod set screws, joists) and
+  read the completeness reasons for 008, 015, 043, 051, so one prompt change covers D1 and D2.
+
