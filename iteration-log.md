@@ -318,3 +318,24 @@
 - **Next step**: rerun v4 unchanged (`v4-rerun`) to see whether holdout D6 at 6/8 is noise
   before any D6 change; holdout items are not relabelled to reach the target.
 
+### Noise check: v4 rerun (no prompt change)
+- **Date**: 2026-12-16
+- **Change**: `prompts/judge/v4-rerun.yaml`, system and user text identical to v4.
+- **Result**: flips v4 vs rerun over 60 items: D1 2, D2 3, D6 3, D3-D5 0 (v1 vs its rerun was
+  6, 5, 7: the v4 rubric is steadier).
+
+  | Dim | tune v4 / rerun | holdout v4 / rerun |
+  |---|---|---|
+  | D1 | 22 / 22 | 7 / 7 |
+  | D2 | 22 / 21 | 7 / 7 |
+  | D3-D5 | 22 / 22 | 8 / 8 |
+  | D6 | 20 / 22 | 6 / 6 |
+
+- **Reading**: tune meets ≥ 80% on every dimension in both runs. Holdout D6 is 6/8 (75%) in
+  both runs, on the same two items (031, 037: judge says the tips mostly restate steps or are
+  generic), so it is not noise. Holdout D1 (058) and D2 (037) are 7/8 in both runs.
+  I pass D6 on all 30 items and have no written D6 standard yet, unlike D1 (D-012, D-014,
+  D-015) and D2 (D-013).
+- **Next step**: decide what D6 requires (one useful tip, or most tips?) as a decision on its
+  own terms, then re-check D6 on all 30 items. Not a D6 prompt change aimed at 031 and 037.
+
