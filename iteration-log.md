@@ -3,7 +3,8 @@
 | Iteration | Phase | Change | Min human/LLM agreement | Overall failure rate | Decision |
 |---|---|---|---|---|---|
 | 0 | A | Baseline: judge `v1` on `gen-v1.1-baseline` | 50% (D1, tune) | 75% judge / 43% human | Baseline |
-| 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | pending |
+| 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | Keep |
+| 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -119,8 +120,9 @@
     disagreements with me are systematic, not noise.
   - Rule of thumb for later iterations: on tune (22 items) a change of 1 item (~5 points) is
     noise; look for at least 3 items (~14 points) before crediting a prompt change.
-- **Decision**: pending
-- **Next step**: pending
+- **Decision**: Keep v2. No measurable effect on D1, but no harm either, and a D1 that doesn't
+  also score safety and tips keeps the dimensions separate as the rubric intends.
+- **Next step**: Iteration 2: the judge reports a reason for each failed dimension.
 
 ### Label correction: D1 under D-014 (not a prompt change)
 - **Date**: 2026-12-15
@@ -145,3 +147,39 @@
   on 8-9 tune items I pass, and I pass D6 on all 30.
 - **Next step**: decide Iteration 1 (keep v2 or not); then Iteration 2, the judge reports a
   reason for each failed dimension, aimed first at D6.
+
+### Iteration 2: Judge reports a reason for each failed dimension
+- **Date**: 2026-12-15
+- **Change**: `prompts/judge/v3.yaml` = v2 plus `ask_reasons: true` and one system line asking
+  for a one-sentence reason, quoting the item, for each dimension scored 0. Rubric text
+  unchanged. The reasons are saved on each judge label (`reasons`) and in the traces.
+- **Hypothesis**: This is a diagnostic change, not a fix. Agreement should stay within noise
+  of v2 (tune: within 1-2 items per dimension). The reasons should show why the judge fails
+  D6 on tips I pass (8-9 tune items) and D1 on the 3 holdout items with no D-014 part (009,
+  028, 058). Asking for reasons could itself shift scores; if agreement moves by 3+ items on
+  a dimension, note that before reading anything into it.
+- **Result**: Hypothesis refuted for D6 and D2: asking for reasons changed the scores, not
+  just explained them. Agreement with my labels (D1 labels corrected under D-014):
+
+  | Agreement | D1 | D2 | D3 | D4 | D5 | D6 |
+  |---|---|---|---|---|---|---|
+  | tune, v2 → v3 | 73% → 73% | 91% → 77% | 100% | 100% | 100% | 64% → **95%** |
+  | holdout, v2 → v3 | 62% → 75% | 62% → 62% | 100% | 100% | 100% | 38% → 62% |
+
+  Judge overall pass 17% → 18%. 49 of 60 labels carry reasons (11 pass every dimension).
+  - **D6** moved 7 tune items toward my labels, far beyond noise (1-2). Having to quote what
+    fails seems to stop the judge failing tips by default. Remaining D6 disagreements: 053
+    (tune), 009, 031, 037 (holdout); the judge says those tips restate steps or are generic.
+  - **D2** moved 3 tune items away from my labels. Every D2 reason applies D-013 literally: a
+    precaution with no named hazard ("shut off the breaker and verify with a voltage tester",
+    no mention of shock). Disputed: 006, 019, 043, 055 (tune), 028, 037, 058 (holdout); my
+    labels pass them, D-013 as written would fail them. 012: judge passes, I fail.
+  - **D1** reasons fall in two groups. Technical terms not on D-014's lists: 009
+    "disconnect", 028 "canopy and downrod set screws", 060 "joists". Missing or contradictory
+    steps: 008 (no ground wire), 015 (screw sizes contradict; shim direction), 043 (no
+    continuity check guidance), 051 (hinge adjustment and gasket too thin). 001: judge
+    passes, I fail.
+- **Decision**: Keep v3. The D6 gain (+7 tune items) is far beyond the 1-2 item noise, and
+  the reasons make every remaining disagreement readable.
+- **Next step**: label correction for D2 under D-013 (re-check all 30 items), then decide the
+  new D-014 parts (disconnect, canopy/downrod set screws, joists).
