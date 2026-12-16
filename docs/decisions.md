@@ -372,7 +372,13 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     for soft spots" with nothing on what to do if you find them fails (027). A tip about a cause
     the answer never raised fails unless it says why it matters (028: "make sure the fan is on a
     fan-rated ceiling box", for a wobbling fan). A tip that repeats what the answer already says
-    fails (009: clearance around the outdoor unit, when the answer already covers obstructions).
+    fails (009: clearance around the outdoor unit, when the answer already covers obstructions;
+    008: "a switch that feels loose ... often has a loose mounting or wire connection" restates
+    the answer's diagnosis).
+  - **Other fails from the re-check**: obvious to a first-timer (001: "keep the door closed as
+    much as possible"; 022: "if the shower arm is cracked, replace it"; 053: "buy a plate that
+    matches the outlet count and style"); unrelated to this problem (019: "keep the area around
+    the furnace clear of debris", never named as a cause).
   - **Borderline pass**: "order a replacement gasket using your oven's model number" (051): a
     first-timer might think all gaskets are the same.
 - **Evidence**: judge v4 and its rerun fail D6 on holdout items 031 and 037 ("tips mostly restate

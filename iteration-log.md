@@ -348,7 +348,7 @@
   on all 30 labelled items. 9 labels pass → fail:
   - tune: 001, 008, 019, 027, 043, 053
   - holdout: 009, 022, 028
-  Reasons recorded for 043, 027, 028, 022 (obvious), 009 in D-016. 031 and 037 stay pass.
+  Reasons for all 9 are recorded in D-016. 031 and 037 stay pass; 051 is a borderline pass.
 - **Result**: D6 agreement, no new judge calls:
 
   | Judge run | D6 tune | D6 holdout |
