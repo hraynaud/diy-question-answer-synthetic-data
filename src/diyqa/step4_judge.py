@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from diyqa import jsonl, prompts
 from diyqa.config import SETTINGS, RunPaths, Settings
 from diyqa.llm import LLMClient, ask_llm_for, judge_client
-from diyqa.schemas import DimScores, LabelRecord
+from diyqa.schemas import DimScores, JudgeVerdict, LabelRecord
 from diyqa.step2_gate import passed_items
 
 
@@ -48,9 +48,10 @@ def judge(
         if rec.trace_id in done:
             continue
         user = template.render_user(item_json=rec.item.model_dump_json(indent=2))
+        response_model = JudgeVerdict if template.ask_reasons else DimScores
         try:
             reply = ask_llm_for(
-                client, DimScores, template.system, user, settings.judge_effort, settings
+                client, response_model, template.system, user, settings.judge_effort, settings
             )
         except Exception as e:  # noqa: BLE001 - report and continue; rerun to retry
             print(f"{rec.trace_id}: judge call failed: {type(e).__name__}: {e}")
@@ -62,6 +63,7 @@ def judge(
                 trace_id=rec.trace_id,
                 labeler="llm_judge",
                 judge_prompt_version=judge_version,
+                reasons=_reasons(reply.parsed),
                 **reply.parsed.as_dict(),
             ),
         )
@@ -73,6 +75,12 @@ def judge(
         f"{len(done)} already done, {len(failed)} failed, {reasks} re-asks"
     )
     return summary
+
+
+def _reasons(parsed: DimScores) -> dict[str, str] | None:
+    if isinstance(parsed, JudgeVerdict):
+        return parsed.reasons_by_dimension()
+    return None
 
 
 def run(run_name: str, judge_version: str) -> None:

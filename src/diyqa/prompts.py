@@ -16,6 +16,7 @@ class PromptTemplate:
     system: str
     user: str
     notes: str = ""
+    ask_reasons: bool = False  # judge only: also return a reason for each failed dimension
 
     def render_user(self, **params: str) -> str:
         return self.user.format(**params)

@@ -122,6 +122,42 @@ class DimScores(_Strict):
         return {d: getattr(self, d) for d in DIMENSIONS}
 
 
+class FailReason(_Strict):
+    """Why the judge failed one dimension, in a sentence."""
+
+    dimension: Literal[
+        "answer_completeness",
+        "safety_specificity",
+        "tool_realism",
+        "scope_appropriateness",
+        "context_clarity",
+        "tip_usefulness",
+    ]
+    reason: str
+
+
+class JudgeVerdict(DimScores):
+    """The judge's response model when its prompt asks for reasons: the scores plus one
+    reason for each failed dimension, and none for a passing one."""
+
+    reasons: list[FailReason]
+
+    @model_validator(mode="after")
+    def _one_reason_per_fail(self) -> JudgeVerdict:
+        failed = [d for d in DIMENSIONS if getattr(self, d) == 0]
+        given = [r.dimension for r in self.reasons]
+        missing = [d for d in failed if d not in given]
+        if missing:
+            raise ValueError(f"give a reason for each failed dimension; missing {missing}")
+        extra = [d for d in given if d not in failed or given.count(d) > 1]
+        if extra:
+            raise ValueError(f"give one reason per failed dimension only; unexpected {extra}")
+        return self
+
+    def reasons_by_dimension(self) -> dict[str, str]:
+        return {r.dimension: r.reason for r in self.reasons}
+
+
 class LabelRecord(DimScores):
     """Same shape for the human (Step 3) and the LLM judge (Step 4)."""
 
@@ -129,6 +165,7 @@ class LabelRecord(DimScores):
     labeler: Literal["human", "llm_judge"]
     judge_prompt_version: str | None = None
     split: Literal["tune", "holdout"] | None = None  # human labels only
+    reasons: dict[str, str] | None = None  # judge labels from a prompt with ask_reasons
     overall_pass: bool
     timestamp: datetime = Field(default_factory=now_utc)
 

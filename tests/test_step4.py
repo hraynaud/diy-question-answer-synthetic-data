@@ -6,7 +6,7 @@ from helpers import make_gated_run
 
 from diyqa import config
 from diyqa.config import SETTINGS, RunPaths
-from diyqa.schemas import DIMENSIONS, DimScores
+from diyqa.schemas import DIMENSIONS, DimScores, FailReason, JudgeVerdict
 from diyqa.step4_judge import judge, load_judge
 
 S = replace(SETTINGS, request_delay_s=0.0, max_attempts=1)
@@ -90,3 +90,59 @@ def test_summary_counts_reasks():
     make_gated_run("r", 3, S)
     summary = judge("r", "v1", FakeClient([PASS] * 3, reasks=[1, 0, 2]), "fake", S)
     assert summary.reasks == 3
+
+
+def _judge_prompts(tmp_path, monkeypatch, extra: str = "") -> None:
+    """A prompts dir whose judge v1 is the real v1 plus `extra` YAML lines."""
+    import shutil
+
+    from diyqa import prompts
+
+    pdir = tmp_path / "prompts"
+    shutil.copytree(config.PROMPTS_DIR / "generator", pdir / "generator")
+    (pdir / "judge").mkdir(parents=True)
+    text = (config.PROMPTS_DIR / "judge" / "v1.yaml").read_text()
+    (pdir / "judge" / "v1.yaml").write_text(text + extra)
+    monkeypatch.setattr(prompts, "PROMPTS_DIR", pdir)
+
+
+def _verdict(**fails: str) -> JudgeVerdict:
+    scores = {d: 0 if d in fails else 1 for d in DIMENSIONS}
+    reasons = [FailReason(dimension=d, reason=r) for d, r in fails.items()]
+    return JudgeVerdict(**scores, reasons=reasons)
+
+
+def test_verdict_needs_a_reason_for_each_failed_dimension():
+    with pytest.raises(ValueError, match="tip_usefulness"):
+        JudgeVerdict(**({d: 1 for d in DIMENSIONS} | {"tip_usefulness": 0}), reasons=[])
+
+
+def test_verdict_rejects_a_reason_for_a_passing_dimension():
+    reasons = [FailReason(dimension="tool_realism", reason="fine")]
+    with pytest.raises(ValueError, match="tool_realism"):
+        JudgeVerdict(**{d: 1 for d in DIMENSIONS}, reasons=reasons)
+
+
+def test_prompt_asking_for_reasons_stores_them(tmp_path, monkeypatch):
+    _judge_prompts(tmp_path, monkeypatch, extra="ask_reasons: true\n")
+    make_gated_run("r", 1, S)
+    client = FakeClient([_verdict(tip_usefulness="restates step 3")])
+
+    judge("r", "v1", client, "jm", S)
+
+    assert client.calls[0]["response_model"] is JudgeVerdict
+    (label,) = load_judge("r", "v1")
+    assert label.tip_usefulness == 0
+    assert label.reasons == {"tip_usefulness": "restates step 3"}
+
+
+def test_prompt_without_reasons_keeps_scores_only(tmp_path, monkeypatch):
+    _judge_prompts(tmp_path, monkeypatch)
+    make_gated_run("r", 1, S)
+    client = FakeClient([PASS])
+
+    judge("r", "v1", client, "jm", S)
+
+    assert client.calls[0]["response_model"] is DimScores
+    (label,) = load_judge("r", "v1")
+    assert label.reasons is None
