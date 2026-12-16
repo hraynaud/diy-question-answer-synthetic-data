@@ -238,3 +238,20 @@
 - **Next step**: judge v4 carries D-014 (test and lists) into D1 and D-013's clarifications into
   D2; read the completeness reasons for 008, 015, 043, 051 first.
 
+### Label correction: D1 under D-015 (not a prompt change)
+- **Date**: 2026-12-16
+- **Change**: D-015 sets what "complete" means for D1: the steps work in order, every named
+  cause has a fix (a professional referral counts), nothing integral is missing (simple,
+  unavoidable steps and housekeeping are obvious), and the whole item counts, tips included.
+  Re-checked D1 on all 30 labelled items. 1 label changed: 015 (tune) pass → fail (tools list
+  says four-inch screws, step says three-inch; the shim makes the rub worse).
+- **Result**: judge v3 D1 tune 15/22 → 16/22 (73%); holdout stays 8/8. Human overall pass
+  8/30 → 7/30.
+- **Reading**: the 6 tune D1 disagreements left on v3 are all cases D-014/D-015 decide and the
+  v3 prompt doesn't know about:
+  - judge fails, I pass: 008 (unavoidable ground wire), 043 (photo-the-wiring tip), 051 (bent
+    hinge sent to a pro in the tips), 060 (joists are obvious)
+  - judge passes, I fail: 001 (step 4 needs power cut in step 1), 029 (AC disconnect with no
+    description)
+- **Next step**: judge v4 puts D-013, D-014 and D-015 into the D1 and D2 rubric.
+

@@ -317,8 +317,11 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     fan and compressor running, power back only in step 6), or a step makes the problem worse
     (015: the shim pushes the door further into the rub).
   - **A named cause or defect has no fix**: every cause the answer identifies needs a fully
-    defined fix (051: the bent hinge is named but never repaired). An action the problem itself
-    makes obvious needs no detail (051: "realign the door" when the door won't close).
+    defined fix. Sending that cause to a professional, with the point to stop at, counts as its
+    fix (051: the bent hinge is covered by the tip "if the door still will not close flush after
+    tightening the hinges, the hinge assembly or springs may need professional replacement",
+    passes). An action the problem itself makes obvious needs no detail (051: "realign the door"
+    when the door won't close).
   - **A step integral to the repair is missing**: if a part must be undone for the repair, the
     steps say so. Exception: a step that is both simple and unavoidable while doing the named
     action counts as obvious (008: unscrewing the ground wire to remove a switch, passes). A step
@@ -333,7 +336,7 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     wiring tip supplies the rewiring step, passes). Weak tips or safety text don't fail D1 on
     their own; they're scored by D6 and D2.
 - **Evidence**: judge v3's D1 reasons on 008, 015, 043, 051, and my own fail on 001, which judge
-  v3 passed. Re-check outcome: 001, 015, 051 fail; 008 and 043 pass (both borderline).
+  v3 passed. Re-check outcome: 001 and 015 fail; 008, 043 and 051 pass (all three borderline).
 - **Why**: "enough detail to complete the repair end to end" didn't say what counts as missing;
   these are the cases where my labels and the judge split.
 - **How it's applied**: re-check D1 on all 30 labelled items with `review_dim`, then re-run
