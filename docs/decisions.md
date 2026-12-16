@@ -306,3 +306,30 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   test and the examples above go into the next judge version as rubric lines.
 - **Revisit if**: the test splits similar parts inconsistently, or the judge's reasons (once it
   reports them) show it draws the line elsewhere.
+
+## D-015: D1 steps must work as written, fix every named cause, and leave out nothing integral
+- **Date**: 2026-12-15
+- **Status**: decided for human labels. Not yet in the judge prompt
+- **Rule**: D1 answer_completeness (labelling and judge); adds to D-012 and D-014
+- **Decision**: D1 fails if any of these holds.
+  - **The steps don't work in order**: they contradict each other or the tools list, a step
+    can't be done in the state an earlier step left (001: power cut in step 1, step 4 needs the
+    fan and compressor running, power back only in step 6), or a step makes the problem worse
+    (015: the shim pushes the door further into the rub).
+  - **A named cause or defect has no fix**: every cause the answer identifies needs a fully
+    defined fix (051: the bent hinge is named but never repaired). An action the problem itself
+    makes obvious needs no detail (051: "realign the door" when the door won't close).
+  - **A step integral to the repair is missing**: if a part must be undone for the repair, the
+    steps say so (008: replacing a switch means moving the ground wire, never mentioned).
+    Obvious housekeeping is not required and its absence doesn't fail D1 ("set the screw aside",
+    which glove goes on first).
+  - **Rewiring a replacement**: "note the wire positions" or "take a photo of the wiring" before
+    disconnecting is enough to rewire the new part, unless the problem is that the wiring was
+    wrong to begin with; then the correct wiring must be given.
+- **Evidence**: judge v3's D1 reasons on 008, 015, 043, 051, and my own fail on 001, which judge
+  v3 passed.
+- **Why**: "enough detail to complete the repair end to end" didn't say what counts as missing;
+  these are the cases where my labels and the judge split.
+- **How it's applied**: re-check D1 on all 30 labelled items with `review_dim`, then re-run
+  `analyze`. This is a label correction; the rule goes into judge v4's D1 rubric.
+- **Revisit if**: "integral" vs "obvious" splits similar steps inconsistently.
