@@ -247,7 +247,10 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   the trap"). Passes: "Shut off the water supply to avoid flooding when you open the line".
   Property damage (flooding, a cracked fixture) counts as a hazard. Obvious hazards still need
   stating, but a few words are enough: "Turn off the breaker so you can't get a shock" passes;
-  no explanation of why the hazard is dangerous is needed (clarified 2026-12-15).
+  no explanation of why the hazard is dangerous is needed (clarified 2026-12-15). One stated
+  hazard with its precaution is enough: other precautions in the same text may leave their hazard
+  implied, and the stated hazard need not be the main one for the repair (clarified 2026-12-15,
+  from item 060: dust hazard stated, wiring and structural hazards implied, passes).
 - **Evidence**: Found while labelling `gen-v1.1-baseline` (23 items labelled): some `safety_info`
   reads like a tip, and some gives a precaution with the hazard left implied. The brief's D2 asks
   for the specific hazard and the specific precaution (`project-description.md:94`).
