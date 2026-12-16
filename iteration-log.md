@@ -6,6 +6,7 @@
 | 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | Keep |
 | 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
 | 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
+| 4 | A | Judge `v5`: D6 rubric carries D-016 | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -360,4 +361,17 @@
 - **Reading**: as expected, the judge is now more lenient than me on D6. On tune it passes 001,
   008, 019, 027, 043, 053, which I fail, and fails 007, which I pass. The v4 prompt has no D-016.
 - **Next step**: judge v5 = v4 with D-016 in the D6 rubric.
+
+### Iteration 4: D6 rubric carries D-016
+- **Date**: 2026-12-16
+- **Change**: `prompts/judge/v5.yaml` = v4 with the D6 rubric rewritten to state D-016 (every
+  tip must help a first-timer; maintenance and completeness rules). D1-D5 text unchanged.
+- **Baseline (v4 and v4-rerun vs my current labels)**: D6 tune 16/22 (73%) in both runs.
+- **Hypothesis**: the judge passes tips I fail because v4 asks only that tips be non-obvious
+  and beyond the steps, read as "mostly". Predicted flips on tune: 001, 008, 019, 027, 043, 053
+  pass → fail. 007 (judge fails, I pass) may stay a disagreement.
+- **Refuted if**: fewer than 4 of the 6 flip, or D1/D2 tune agreement drops by 3+ items.
+- **Result**: pending
+- **Decision**: pending
+- **Next step**: pending
 
