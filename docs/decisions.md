@@ -320,14 +320,20 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     defined fix (051: the bent hinge is named but never repaired). An action the problem itself
     makes obvious needs no detail (051: "realign the door" when the door won't close).
   - **A step integral to the repair is missing**: if a part must be undone for the repair, the
-    steps say so (008: replacing a switch means moving the ground wire, never mentioned).
-    Obvious housekeeping is not required and its absence doesn't fail D1 ("set the screw aside",
-    which glove goes on first).
+    steps say so. Exception: a step that is both simple and unavoidable while doing the named
+    action counts as obvious (008: unscrewing the ground wire to remove a switch, passes). A step
+    that isn't simple still needs saying where and how ("remove the inducer housing" with no
+    location or method fails). Obvious housekeeping is not required either ("set the screw
+    aside", which glove goes on first).
   - **Rewiring a replacement**: "note the wire positions" or "take a photo of the wiring" before
     disconnecting is enough to rewire the new part, unless the problem is that the wiring was
     wrong to begin with; then the correct wiring must be given.
+  - **The whole item counts**: assume the homeowner reads everything, tips included, before
+    starting. An instruction the repair needs counts wherever it appears (043: the photo-the-
+    wiring tip supplies the rewiring step, passes). Weak tips or safety text don't fail D1 on
+    their own; they're scored by D6 and D2.
 - **Evidence**: judge v3's D1 reasons on 008, 015, 043, 051, and my own fail on 001, which judge
-  v3 passed.
+  v3 passed. Re-check outcome: 001, 015, 051 fail; 008 and 043 pass (both borderline).
 - **Why**: "enough detail to complete the repair end to end" didn't say what counts as missing;
   these are the cases where my labels and the judge split.
 - **How it's applied**: re-check D1 on all 30 labelled items with `review_dim`, then re-run
