@@ -347,3 +347,24 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
 - **How it's applied**: re-check D1 on all 30 labelled items with `review_dim`, then re-run
   `analyze`. This is a label correction; the rule goes into judge v4's D1 rubric.
 - **Revisit if**: "integral" vs "obvious" splits similar steps inconsistently.
+
+## D-016: Every tip must help a first-time homeowner
+- **Date**: 2026-12-16
+- **Status**: decided for human labels. Not yet in the judge prompt
+- **Rule**: D6 tip_usefulness (labelling and judge)
+- **Decision**: D6 passes only if **every** tip is something a homeowner with no repair
+  experience might not think of, and that improves the outcome, avoids a mistake, or avoids
+  expense. One weak tip fails D6. A tip can pass even when the repair would technically succeed
+  without it, if it prevents an unhappy outcome.
+  - **Passes**: "put a towel over the drain" (a first-timer doesn't think of it until a part is
+    lost); "wrap the shower head in a rag before using the wrench" (protects the finish; the
+    repair would work without it, but the homeowner ends up with a scratched fixture).
+  - **Fails**: a tip that restates a step (it adds nothing the homeowner doesn't already have),
+    and generic advice not specific to the repair.
+- **Evidence**: judge v4 and its rerun fail D6 on holdout items 031 and 037 ("tips mostly restate
+  the steps or are generic"); I passed D6 on all 30 items with no written standard.
+- **Why every tip**: a weak tip costs the homeowner attention and dilutes the useful ones; the
+  bar is the same one a good tradesperson's advice would meet.
+- **How it's applied**: re-check D6 on all 30 labelled items with `review_dim`, then re-run
+  `analyze`. The rule goes into the judge prompt only if tune disagreements call for it.
+- **Revisit if**: "might not think of" splits similar tips inconsistently.
