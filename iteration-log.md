@@ -309,8 +309,10 @@
   all three misses, under my own rules. 043 D1 pass → fail (step 4's continuity test needs the
   wires off, step 2 keeps them on: D-015 steps in order; I hadn't known how a continuity test
   works). 060 D1 pass → fail (rot named, no fix or referral: D-015). 027 D2 fail → pass
-  (sewage contamination is the stated hazard, washing hands the precaution: D-013).
-  v4 tune after this: D1 22/22, D2 21/22, D3-D5 22/22, D6 20/22. Holdout unchanged: D1 7/8,
+  (sewage contamination is the stated hazard, washing hands the precaution: D-013). 006 D2
+  fail → pass ("unplug the dishwasher or turn off its breaker" plus "electrical hazards" is a
+  stated hazard with its precaution; "work carefully" is generic but one pair is enough).
+  v4 tune after this: D1 22/22, D2 22/22, D3-D5 22/22, D6 20/22. Holdout unchanged: D1 7/8,
   D2 7/8, D6 6/8. Human failure 77% → 80% (24/30).
 - **Decision**: Keep v4. Tune meets ≥ 80% on every dimension.
 - **Next step**: rerun v4 unchanged (`v4-rerun`) to see whether holdout D6 at 6/8 is noise
