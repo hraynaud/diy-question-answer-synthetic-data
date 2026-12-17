@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import random
+import sys
 from collections.abc import Callable
 from typing import Literal
 
@@ -22,6 +23,16 @@ from diyqa.step2_gate import passed_items
 
 class _Quit(Exception):
     pass
+
+
+def show_on_clear_screen(text: str) -> None:
+    """Print `text` on a cleared terminal, so only the current item is on screen.
+
+    Clears only when stdout is a terminal; piped or captured output gets plain text.
+    """
+    if sys.stdout.isatty():
+        print("\033[2J\033[H", end="")
+    print(text)
 
 
 def split_for(trace_id: str, settings: Settings = SETTINGS) -> Literal["tune", "holdout"]:
@@ -73,7 +84,7 @@ def label(
     ask: Callable[[str], str] = input,
     target: int | None = None,
     settings: Settings = SETTINGS,
-    show: Callable[[str], None] = print,
+    show: Callable[[str], None] = show_on_clear_screen,
 ) -> int:
     """Label until the run has `target` human labels; returns how many were saved now.
 
@@ -115,7 +126,7 @@ def review(
     run: str,
     dims: tuple[str, ...] = DIMENSIONS,
     ask: Callable[[str], str] = input,
-    show: Callable[[str], None] = print,
+    show: Callable[[str], None] = show_on_clear_screen,
     view: Callable[[GenerationRecord], str] = format_item,
     start: int = 1,
 ) -> int:
@@ -166,7 +177,7 @@ def review_dim(
     run: str,
     dim: str,
     ask: Callable[[str], str] = input,
-    show: Callable[[str], None] = print,
+    show: Callable[[str], None] = show_on_clear_screen,
     view: Callable[[GenerationRecord], str] = format_item,
 ) -> int:
     """`review` on one dimension, e.g. after a rule for that dimension changes."""

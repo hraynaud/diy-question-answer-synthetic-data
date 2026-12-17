@@ -1,3 +1,5 @@
+import inspect
+import sys
 from dataclasses import replace
 
 import pytest
@@ -5,7 +7,15 @@ from helpers import make_gated_run
 
 from diyqa import config
 from diyqa.config import SETTINGS
-from diyqa.step3_label import label, labeling_order, load_human, review, review_dim, split_for
+from diyqa.step3_label import (
+    label,
+    labeling_order,
+    load_human,
+    review,
+    review_dim,
+    show_on_clear_screen,
+    split_for,
+)
 
 S = replace(SETTINGS, request_delay_s=0.0, max_attempts=1)
 
@@ -156,3 +166,21 @@ def test_review_can_start_partway():
     shown = []
     review("r", ask=scripted(*[""] * 6), show=shown.append, start=3)
     assert len(shown) == 1 and shown[0].startswith("[3/3]")
+
+
+def test_clear_screen_show_clears_a_terminal_before_printing(monkeypatch, capsys):
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    show_on_clear_screen("item text")
+    assert capsys.readouterr().out == "\033[2J\033[H" + "item text\n"
+
+
+def test_clear_screen_show_only_prints_when_not_a_terminal(monkeypatch, capsys):
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: False)
+    show_on_clear_screen("item text")
+    assert capsys.readouterr().out == "item text\n"
+
+
+def test_review_clears_the_screen_by_default():
+    assert inspect.signature(review).parameters["show"].default is show_on_clear_screen
+    assert inspect.signature(review_dim).parameters["show"].default is show_on_clear_screen
+    assert inspect.signature(label).parameters["show"].default is show_on_clear_screen
