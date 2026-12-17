@@ -430,6 +430,20 @@
 - **Refuted if**: fewer than 3 of the 5 predicted flips happen, or the judge creates 3 or more
   new D6 disagreements on the 18 tune items we agree on now (the v5 overshoot again), or D1/D2
   tune agreement drops by 3 or more items.
-- **Result**: pending
+- **Result**: refuted on overshoot. Every predicted flip happened (008, 047, 057 D6 to fail;
+  019 stays fail; 045 D1 to fail), but the judge also failed D6 on 7 tune items we agreed on
+  under v4 (006, 012, 015, 040, 043, 050, 053), and 007 stayed a fail.
+  | | D1 tune | D2 tune | D3 tune | D6 tune | D6 holdout |
+  |---|---|---|---|---|---|
+  | v4 | 21/22 | 22/22 | 22/22 | 18/22 | 5/8 |
+  | v6 | 21/22 | 21/22 | 21/22 | **14/22** | 4/8 |
+  - Judge D6 pass rate over 60: 54 (v4) to 32 (v6); 26 of 60 D6 scores flipped. Judge
+    failure rate 52/60.
+  - Its reasons apply the "more than half" count correctly; the gap is in what it calls weak.
+    It counts as a repeat a tip that overlaps the tools list or the safety text (007, 012, 013),
+    and calls some tips generic that I counted useful (006 grease, 050 pilot holes).
+  - Some reasons match my own D-016 notes: 043's three-way tip is the incomplete tip I named.
+  - New D1 tune disagreement: 055, the caulk tip names a fix with no how, and caulk is missing
+    from the tools list (D-015 contradiction with the tools list).
 - **Decision**: pending
 
