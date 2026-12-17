@@ -8,7 +8,7 @@
 | 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
 | 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | Revert |
 | 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
-| 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | pending | pending | pending |
+| 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | 77% (D6, tune; rerun 77%) | 88% judge / 83% human | Keep |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -487,5 +487,17 @@
   - D1 tune passes kept fell to 4/6 (008 and 055 now fail); D2 unchanged.
   - With only 4 fails on tune, each one is 25 points of "fails caught": the tune set can't
     separate v6 from v7 reliably.
-- **Decision**: pending
+- **Noise check (v7-rerun, identical text)**: D6 tune fails caught 3/4 (047 caught this time,
+  with a reason matching my own: the shutoff-valve tip is dubious and the grease tip repeats
+  the steps), passes kept 14/18 (006 failed this time). 9 of 60 D6 scores flipped between the
+  identical runs (v4's two runs: 3), so v7 sits closer to the one-weak-tip line and each count
+  moves by about one item run to run. Across the two runs v7 averages 2.5/4 caught, 14.5/18
+  kept; 057 was missed both times. D1 tune passes kept 4/6 in both runs (stricter than v4's
+  6/6, still 20/22 agreement).
+- **Decision**: Keep v7 as the Phase A judge: the rerun catches 3/4, the bar set before it ran.
+  It is the best balance of the D6 prompts (v4 1/4 caught, v6 10/18 kept). D6 stays the weakest
+  measure: 4 tune fails and 1 holdout fail are too few to tell judges apart, and the judge
+  flips about 1 in 7 D6 scores between identical runs.
+- **Next step**: label fresh unlabelled items under D-013 to D-016 as a clean holdout, so D6
+  has enough fails to measure; then freeze v7 for Phase B.
 
