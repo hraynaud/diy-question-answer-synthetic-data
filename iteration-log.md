@@ -7,7 +7,7 @@
 | 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
 | 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
 | 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | Revert |
-| 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | pending | pending | pending |
+| 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -445,5 +445,11 @@
   - Some reasons match my own D-016 notes: 043's three-way tip is the incomplete tip I named.
   - New D1 tune disagreement: 055, the caulk tip names a fix with no how, and caulk is missing
     from the tools list (D-015 contradiction with the tools list).
-- **Decision**: pending
+- **Decision**: Revert v6; v4 stays the best judge. Phase A is done on tune: v4 meets 80% on
+  every dimension (D1 21/22, D2 22/22, D3-D5 22/22, D6 18/22). Two D6 prompt changes (v5, v6)
+  both made the judge stricter than me; the remaining D6 gap is which tips count as obvious or
+  generic, a judgment call, so I stop tuning the prompt here.
+- **Open on holdout** (seen every round, so not a clean check): D1 6/8, D6 5/8.
+- **Next step**: label 8 to 10 fresh unlabelled items under the current rules (D-013 to D-016)
+  and measure v4 on them as a clean holdout. Then Phase B with v4 frozen.
 
