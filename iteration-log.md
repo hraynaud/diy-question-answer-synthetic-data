@@ -471,6 +471,21 @@
   change alone; if passes kept lands near 12, the next single change is the "strict reviewer"
   opening or a "call a tip weak only when it clearly fits" line.
 - **Refuted if**: neither 007 nor 012 flips to pass, or fails caught drops below 3/4.
-- **Result**: pending
+- **Result**: refuted on fails caught, but passes kept beat the prediction.
+  | D6 tune | fails caught | passes kept | agreement |
+  |---|---|---|---|
+  | v4 | 1/4 | 17/18 | 18/22 |
+  | v6 | 4/4 | 10/18 | 14/22 |
+  | v7 | 2/4 | 15/18 | 17/22 |
+  - 007 flipped to pass as predicted; 012 did not (the judge says its rag tip repeats the
+    safety text, which v7 now allows, and its valve-seat tip repeats step 5).
+  - Passes kept rose to 15/18, not the ~12 predicted: v7 also passed 006, 040, 043 and 050,
+    whose v6 reasons were not about overlap. Still failed: 012, 015, 053.
+  - Fails caught fell to 2/4: 047 and 057 now pass (019 and 008 still caught).
+  - 12 of 60 D6 scores flipped from v6 (identical v4 runs flipped 3), so most of the change is
+    the prompt, but 047 and 057 sit at the one-weak-tip line and could flip on a rerun.
+  - D1 tune passes kept fell to 4/6 (008 and 055 now fail); D2 unchanged.
+  - With only 4 fails on tune, each one is 25 points of "fails caught": the tune set can't
+    separate v6 from v7 reliably.
 - **Decision**: pending
 
