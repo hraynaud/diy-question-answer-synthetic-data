@@ -7,6 +7,7 @@
 | 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
 | 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
 | 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | Revert |
+| 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -410,3 +411,25 @@
   must be complete.
 - **Next step**: judge v6 from v4: D6 text carries the revised D-016 (most tips; precise data;
   reason or ongoing practice is not a restatement; incomplete tips fail).
+
+### Iteration 5: D6 carries the revised D-016; D1 holds a fix-tip to the standard of a step
+- **Date**: 2026-12-17
+- **Change**: `prompts/judge/v6.yaml` = v4 (not v5) with:
+  - D6 rewritten to state the revised D-016: judge each tip, pass if more than half are useful
+    (at most one weak tip with 3 or 4); weak = repeats a step or the answer, generic or obvious,
+    unrelated maintenance, or incomplete; precise data (frequency, lifespan, material) is useful;
+    a reason for a step or an ongoing practice is not a repeat.
+  - D1: one added line, a tip that names a fix the repair may need must say where and how (045).
+  - D2-D5 text and the "strict reviewer" opening unchanged.
+- **Baseline (v4 / v4-rerun vs my current labels)**: D1 tune 21/22; D6 tune 18/22 in both runs.
+- **Hypothesis**: v4's one-line D6 lets the judge pass sets of tips with two or more weak ones,
+  and its D1 doesn't hold tips to the standard of steps. Predicted flips on tune:
+  - D6 pass -> fail: 008, 047, 057 (both v4 runs disagree), 019 (one run).
+  - D1 pass -> fail: 045.
+  - 007 (judge failed D6 in one v4 run) should pass: its lifespan tip is precise data.
+- **Refuted if**: fewer than 3 of the 5 predicted flips happen, or the judge creates 3 or more
+  new D6 disagreements on the 18 tune items we agree on now (the v5 overshoot again), or D1/D2
+  tune agreement drops by 3 or more items.
+- **Result**: pending
+- **Decision**: pending
+
