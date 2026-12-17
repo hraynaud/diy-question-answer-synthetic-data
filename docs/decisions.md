@@ -348,13 +348,15 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   `analyze`. This is a label correction; the rule goes into judge v4's D1 rubric.
 - **Revisit if**: "integral" vs "obvious" splits similar steps inconsistently.
 
-## D-016: Every tip must help a first-time homeowner
+## D-016: Most tips must help a first-time homeowner
 - **Date**: 2026-12-16
 - **Status**: decided for human labels. Not yet in the judge prompt
 - **Rule**: D6 tip_usefulness (labelling and judge)
-- **Decision**: D6 passes only if **every** tip is something a homeowner with no repair
-  experience might not think of, and that improves the outcome, avoids a mistake, or avoids
-  expense. One weak tip fails D6. A tip can pass even when the repair would technically succeed
+- **Decision**: D6 passes if **more than half** of the tips are useful: something a homeowner
+  with no repair experience might not think of, and that improves the outcome, avoids a mistake,
+  or avoids expense. With 3 or 4 tips that means at most one weak tip. (Changed 2026-12-16 from
+  "every tip; one weak tip fails": reading judge v5's reasons showed most items mix one weak tip
+  with useful ones, and failing the whole item for one weak tip hid the useful advice.) A tip can pass even when the repair would technically succeed
   without it, if it prevents an unhappy outcome.
   - **Passes**: "put a towel over the drain" (a first-timer doesn't think of it until a part is
     lost); "wrap the shower head in a rag before using the wrench" (protects the finish; the
@@ -379,12 +381,26 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     much as possible"; 022: "if the shower arm is cracked, replace it"; 053: "buy a plate that
     matches the outlet count and style"); unrelated to this problem (019: "keep the area around
     the furnace clear of debris", never named as a cause).
+  - **Precise data is useful** (added 2026-12-16): a tip that gives a frequency, a lifespan, a
+    material or another specific figure passes, even on a familiar topic, unless the answer
+    already gives it. A first-timer rarely knows the right interval, and the right one can differ
+    from the manufacturer's (024: "replace the air filter every 1 to 3 months"; 006: "clean the
+    filter monthly"; 007: "flappers last 5 to 7 years"; 047: "a faucet over 15 years old";
+    040: silicone, not oil, on the tracks).
+  - **Not a restatement** (added 2026-12-16): a tip that adds the reason for a step, or the
+    difference between two materials, adds clarity (015, 050, 055). A tip that sets an ongoing
+    practice is not a repeat of a step that makes a one-time fix (036: "use rinse aid
+    consistently" vs a step that changes the setting; 056: a monthly cleaning cycle; 029).
+  - **Incomplete tips may be a D1 problem**: when a tip names a fix the repair needs but not how
+    to do it (040: "match the replacement balance"; 045: the European concealed hinge), judge it
+    under D1 (D-015, which counts tips), not only D6.
   - **Borderline pass**: "order a replacement gasket using your oven's model number" (051): a
     first-timer might think all gaskets are the same.
 - **Evidence**: judge v4 and its rerun fail D6 on holdout items 031 and 037 ("tips mostly restate
   the steps or are generic"); I passed D6 on all 30 items with no written standard.
-- **Why every tip**: a weak tip costs the homeowner attention and dilutes the useful ones; the
-  bar is the same one a good tradesperson's advice would meet.
+- **Why most tips**: one weak tip costs the homeowner a little attention but doesn't undo the
+  useful ones; a reply where most tips are weak is padding. Requiring every tip made judge v5
+  fail all 60 items (iteration 4).
 - **How it's applied**: re-check D6 on all 30 labelled items with `review_dim`, then re-run
   `analyze`. The rule goes into the judge prompt only if tune disagreements call for it.
 - **Revisit if**: "might not think of" splits similar tips inconsistently.

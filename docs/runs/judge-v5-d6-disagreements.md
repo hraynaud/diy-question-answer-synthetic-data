@@ -16,7 +16,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: Several tips are generic or obvious to a first-timer, such as "Avoid pouring grease or large food scraps into the dishwasher; scrape plates well before loading" and "Clean the filter monthly", which restates a step as a generic reminder.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict): While . I think most adult users would understand that avoiding pouring grease and large food scraps in a dishwasher is a good idea, however clean filter monthly is a good tip if users are not familiar with the frequency at which the filter should be cleaned. Filter cleaning schedule is also not mentioned in the answer so the judge is wrong there.
 
 ## 007: My toilet keeps running after I flush and the tank never seems to stop filling. I can hear water trickling into the bowl every few minutes even when I'm not using it. What's causing this and how do I fix it myself?
 
@@ -28,7 +28,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: Several tips are weak: "replace them as routine maintenance" is generic, "Buy parts matched to your toilet brand" repeats the tools list, and "If the float is adjusted and the tank still overfills, the fill valve likely needs replacement" restates step 5.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict/right): the 5 - 7 years is not obvious and is helpful to homeowner confused about life span. The judge right about step 5
 
 ## 012: My kitchen faucet keeps dripping from the spout even when it's turned all the way off. How do I fix it myself?
 
@@ -40,7 +40,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The drain-rag tip repeats the safety_info line about keeping a towel in the sink to catch small parts, and the valve-seat tip repeats step 5, so these tips restate content already given.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict and right ): the drain rag tip in safety_info is the problem not the tip. Judge is right that the valve seat tip  restates step 
 
 ## 015: My interior bedroom door sticks at the top corner when I close it, and I have to lift and push to get it latched. What's causing this and how do I fix it without replacing the door?
 
@@ -52,7 +52,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: Several tips restate steps or give no action: "Planing only removes a little wood at a time" repeats "thin shavings only", "Paint the cut edge right away" repeats step 5, and "Use a level... to see whether the jamb is out of plumb" raises a check without saying what to do about the result.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict)): the tips don't restate steps they add clarity. The judge keeps imagining a step 5 restating but that doesn't seem to be the case.
 
 ## 024: Why is one room in my house much warmer than the rest, and what can I do about it without calling an HVAC technician?
 
@@ -65,7 +65,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: Several tips are weak: "Check and replace the air filter every one to three months" is a generic maintenance reminder that repeats step 3, and "Keep a log of room temperatures" is generic advice. The zoning tip names a solution without saying how to tell if it applies.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict):  Judge is completely worng here one to 3 months might be in contrast to manufacturs 4 to 6 months. both zoning and temp log explain their purpose.
 
 ## 029: My central AC keeps freezing up and I can see ice on the copper lines and indoor coil. The house is barely cooling. What's causing this and can I fix it myself?
 
@@ -78,7 +78,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: Several tips are weak: "Check the filter monthly... replace it every 1 to 3 months" is a generic filter reminder, the vent tip repeats step 5, and "Keep the outdoor condenser clear of leaves, grass, and debris" is unrelated maintenance for an indoor coil freezing problem.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict):  Frequency of maintenance may not be obvious. In the steps the vent directions are a debugging tip whereas the tip describes a policy.
 
 ## 036: My dishwasher is leaving a white, chalky film on all my glasses and dishes even though I use dishwasher detergent. What's causing this and how do I fix it?
 
@@ -91,7 +91,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The tip "Use a rinse aid consistently, as it helps water sheet off glassware and prevents spots" restates step 1 and the answer's own advice, and "Avoid overloading the dishwasher" is generic advice any first-timer already knows.
 
-**My call** (right / too strict, and why): 
+**My call** (too stricty): use rinse aid consistently is policy as opposed to immediate fix in the anser to change the setting. avoid overloading with a description of the exact consequences as opposed to vague tip is fine.  Some homeowners might think overloading is only a weight hazard not a water flow issue. 
 
 ## 040: My double-hung window keeps sliding down on its own after I open it. How do I fix it so it stays put?
 
@@ -102,7 +102,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: Tips are weak or incomplete: "Match the replacement balance to the sash weight and window brand" gives no way to determine the weight or brand and repeats the tools list, while the cord-and-weight tip is a vague alternative with no how-to. Lubricating the tracks is generic advice.
 
-**My call** (right / too strict, and why): 
+**My call** (right  & too strict): The judge is right about matching the replacement balance. This feels more like a D1 failure than a D6 failure what is the balance how to find and replace it?. Lubricating the tracks specifies something not obvious silicone vs oil so there it is too strict.
 
 ## 045: My kitchen cabinet door has started sagging and doesn't close flush anymore. The hinge looks loose. How do I fix it without replacing the whole cabinet?
 
@@ -113,7 +113,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The tip "Check all hinges on the cabinet, since one loose hinge often means the others are close behind" largely repeats step 1, which already says to check the hinge screws and tighten each one. The tip "If the hinge is a European concealed type..." also never says how to tell whether you have one.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict & right): The tip acknowledges that the user might only address the most obviously loose hinge and advises against a partial fix. Re european concealed type the judge is correct. this feals like D1 failure. 
 
 ## 047: My bathroom sink faucet handle has gotten really stiff and hard to turn. How do I fix it without replacing the whole faucet?
 
@@ -125,7 +125,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: Several tips are weak: the shutoff-valve tip claims "a partly closed valve can strain the faucet" (it would not stiffen the handle) and raises a check with no real fix, "Lightly grease the handle stem" largely repeats the greasing step, and the 15-year replacement tip is generic.
 
-**My call** (right / too strict, and why): 
+**My call** (right): if the claim about strain in the answer is wrong then the judge is right. the tip does repeat advice already in the steps. I think the judge is too strict about the 15 years. this info gives the homeowner and expected life expectancy which is useful information preventing a possible early replacement of a faucet or provides support for making a warranty claim.
 
 ## 050: My stair railing wobbles when I grab it and feels unsafe. How do I tighten it up myself?
 
@@ -137,7 +137,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: "Drill pilot holes to avoid splitting the wood" is generic advice, and "Wood glue plus screws holds far better" restates what steps 2 and 3 already instruct.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict): most homeowners would not know this information without prior experience. 
 
 ## 051: My oven door doesn't close or seal properly anymore. It sits a little open and heat seems to escape around the edges. What could be causing this and can I fix it myself?
 
@@ -148,7 +148,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The tip "If the door still will not close flush after tightening the hinges, the hinge assembly or springs may need professional replacement" repeats the answer's "a broken spring or damaged latch may call for a technician" and the safety note about springs, and the dollar bill tip largely restates the final step.
 
-**My call** (right / too strict, and why): 
+**My call** (right & too strict, and why): I agree the hinge information is duplicative. But the dollar bill test is useful in that it advices the homeowner to be thorough in their investigation.
 
 ## 055: There's a long crack running along the seam where my ceiling meets the wall in the living room. How do I fix it so it doesn't come back?
 
@@ -159,7 +159,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The tip "Using setting-type compound for the first coat reduces shrinkage and cracking" repeats what the steps and tools list already specify (setting-type compound in step 3), so it adds nothing new.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict): The tip provides rationale for the sequence of application and the differences between the two substances which to an uninformed homeowner might seem interchangeable especially if there hardware store is out of one or the other. 
 
 ## 056: My front-load washing machine smells musty like mildew even after I run it on hot. What's causing this and how do I fix it?
 
@@ -171,7 +171,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The tip "Leave the door ajar after each wash so the drum and gasket can dry completely" repeats step 6 ("leave the door open between loads"), and "Run a monthly maintenance cleaning cycle" is a generic reminder.
 
-**My call** (right / too strict, and why): 
+**My call** (too strict): the answer is about fixing the current issue and diagnosing the problem. The tip is policy the homeowner should follow
 
 ## 057: My outdoor garden hose spigot drips from the handle whenever I turn it on. How do I fix it?
 
@@ -182,7 +182,7 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The tip "Disconnect the garden hose before testing so pressure builds properly" is dubious and obvious. The frost-free upgrade tip is unrelated to this handle leak, and the valve-seat tip doesn't say how to tell the seat is damaged.
 
-**My call** (right / too strict, and why): 
+**My call** (right): The judge is correct but only because the pressure issue is a bit dubious not necessarilty obvious. I agree the frost-free option is a bit off-topic and how to determine the seat damage is not specified. Similar to other D1 adjacent issues.
 
 ## 060: One of the deck boards on my back deck has a long crack running along it and the surface is splintering badly. Can I fix this myself or do I need to replace the whole board?
 
@@ -194,4 +194,4 @@ shows what v6 must stop doing)?
 
 **Judge v5**: The tip "Use the same wood species and dimensions as the existing boards" repeats the tools list ("matched to existing boards") and is obvious to a first-timer.
 
-**My call** (right / too strict, and why): 
+**My call** (right ): The tip  is a bit obvious and superfluous since the same guidance is listed in the tools.
