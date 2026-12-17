@@ -3,7 +3,8 @@
 Joins Steps 1-4 into one trace record per item (traces.<judge version>.jsonl), then computes, per segment
 (all, each category, each generator prompt version): judge and human pass rates with the
 `metrics.pass_rates`, and human/judge agreement with `metrics.agreement`, reported
-for all human labels, the tune split and the holdout split. Writes step5_metrics.<judge version>.json.
+for all human labels, the tune split and the holdout split, with `metrics.catch_counts`
+(fails caught, passes kept) per split. Writes step5_metrics.<judge version>.json.
 Charts are in diyqa.charts.
 """
 
@@ -16,7 +17,7 @@ from typing import Any
 
 from diyqa import charts, jsonl
 from diyqa.config import SETTINGS, RunPaths, Settings
-from diyqa.metrics import agreement, pass_rates
+from diyqa.metrics import agreement, catch_counts, pass_rates
 from diyqa.schemas import DIMENSIONS, GateReport, GenerationRecord, LabelRecord, TraceRecord
 from diyqa.step1_generate import load_generated
 from diyqa.step2_gate import load_gate
@@ -103,11 +104,13 @@ def analyze(
         "holdout": [h for h in humans if h.split == "holdout"],
     }
     agree: dict[str, dict[str, float] | None] = {}
+    caught: dict[str, dict[str, dict[str, int]]] = {}
     for name, hs in splits.items():
         shared = [h for h in hs if h.trace_id in judged_ids]
         agree[name] = (
             _checked("agreement", agreement(shared, judged), set(DIMENSIONS)) if shared else None
         )
+        caught[name] = catch_counts(shared, judged)
 
     judge_seg = rates(_segments(judged, recs)) if judged else {}
     holdout = agree["holdout"]
@@ -130,6 +133,7 @@ def analyze(
         "agreement_counts": {
             k: sum(h.trace_id in judged_ids for h in v) for k, v in splits.items()
         },
+        "judge_vs_human": caught,
         "targets_met": targets,
     }
     paths.metrics(judge_version).write_text(json.dumps(metrics, indent=2), encoding="utf-8")
@@ -171,4 +175,25 @@ def summary_table(metrics: dict) -> str:
         lines.append(f"{row:<24}{cells}")
     counts = metrics["agreement_counts"]
     lines.append(f"agreement labels: tune {counts['tune']}, holdout {counts['holdout']}")
+    lines.append("")
+    lines.append(catch_table(metrics))
+    return "\n".join(lines)
+
+
+def catch_table(metrics: dict) -> str:
+    """Rows: the 6 dimensions. Columns, for tune then holdout: of the human's fails, how many
+    the judge also fails ("fails caught"); of the human's passes, how many it also passes
+    ("passes kept"). Shown as caught/total."""
+    columns = []
+    for split in ("tune", "holdout"):
+        counts = metrics["judge_vs_human"][split]
+        columns.append((f"{split} fails caught", counts, "caught", "fails"))
+        columns.append((f"{split} passes kept", counts, "kept", "passes"))
+    lines = [f"{'dimension':<24}" + "".join(f"{name:>22}" for name, *_ in columns)]
+    for dimension in DIMENSIONS:
+        cells = ""
+        for _, counts, hit, total in columns:
+            cell = counts[dimension]
+            cells += f"{f'{cell[hit]}/{cell[total]}':>22}"
+        lines.append(f"{dimension:<24}{cells}")
     return "\n".join(lines)

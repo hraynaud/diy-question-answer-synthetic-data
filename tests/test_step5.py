@@ -10,7 +10,7 @@ from diyqa.config import SETTINGS, RunPaths
 from diyqa.schemas import DIMENSIONS, DimScores, LabelRecord
 from diyqa.step3_label import split_for
 from diyqa.step4_judge import judge
-from diyqa.step5_analyze import analyze, build_traces
+from diyqa.step5_analyze import analyze, build_traces, summary_table
 
 S = replace(SETTINGS, request_delay_s=0.0, max_attempts=1)
 ALL = {d: 1 for d in DIMENSIONS}
@@ -118,3 +118,23 @@ def test_second_judge_version_keeps_first_versions_outputs(run10):
     assert RunPaths("r").traces("v1").read_text() == v1_traces
     assert RunPaths("r").metrics("v2").exists() and RunPaths("r").traces("v2").exists()
     assert m2["judge_by_segment"]["all"]["safety_specificity"] == 1.0
+
+
+def test_catch_counts_per_split(run10):
+    m = _analyze()
+    # Humans pass everything; the judge failed D2 on r-003 (tune), so one tune pass is not kept.
+    tune = m["judge_vs_human"]["tune"]["safety_specificity"]
+    assert tune == {"fails": 0, "caught": 0, "passes": 4, "kept": 3}
+    assert m["judge_vs_human"]["holdout"]["tool_realism"] == {
+        "fails": 0,
+        "caught": 0,
+        "passes": 2,
+        "kept": 2,
+    }
+
+
+def test_summary_table_shows_fails_caught_and_passes_kept(run10):
+    table = summary_table(_analyze())
+    assert "fails caught" in table and "passes kept" in table
+    rows = [line for line in table.splitlines() if line.startswith("safety_specificity")]
+    assert any("0/0" in row and "3/4" in row for row in rows)

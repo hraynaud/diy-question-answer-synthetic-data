@@ -1,4 +1,4 @@
-"""Step 5 metrics: pass rates per dimension and human/judge agreement."""
+"""Step 5 metrics: pass rates per dimension, human/judge agreement, and fails caught."""
 
 from __future__ import annotations
 
@@ -44,3 +44,30 @@ def pass_rates(labels: list[LabelRecord]) -> dict[str, float]:
         result["overall"] += label.overall_pass
 
     return {key: count / num_records for key, count in result.items()}
+
+
+def catch_counts(human: list[LabelRecord], judge: list[LabelRecord]) -> dict[str, dict[str, int]]:
+    """For items labelled by both, count per dimension how the judge handles each human label.
+
+    Returns {dimension: {"fails": human fails, "caught": of those, judge fails too,
+    "passes": human passes, "kept": of those, judge passes too}}. Agreement alone can look
+    good when the human passes most items: a judge that passes everything agrees on all of
+    them but catches none of the fails.
+    """
+    judge_by_id = {label.trace_id: label for label in judge}
+
+    counts = {d: {"fails": 0, "caught": 0, "passes": 0, "kept": 0} for d in DIMENSIONS}
+    for human_label in human:
+        judge_label = judge_by_id.get(human_label.trace_id)
+        if judge_label is None:
+            continue
+        for dimension in DIMENSIONS:
+            human_score = getattr(human_label, dimension)
+            same = human_score == getattr(judge_label, dimension)
+            if human_score == 0:
+                counts[dimension]["fails"] += 1
+                counts[dimension]["caught"] += same
+            else:
+                counts[dimension]["passes"] += 1
+                counts[dimension]["kept"] += same
+    return counts
