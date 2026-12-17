@@ -47,14 +47,19 @@ def test_gate_uses_the_package_checks(capsys):
     assert "passed 5 of 5" in capsys.readouterr().out
 
 
-def test_label_passes_the_target(monkeypatch):
+def test_label_passes_the_target_and_split(monkeypatch):
     calls = []
-    monkeypatch.setattr(step3_label, "label", lambda run, target: calls.append((run, target)))
+    monkeypatch.setattr(
+        step3_label,
+        "label",
+        lambda run, target, split=None: calls.append((run, target, split)),
+    )
 
     cli.main(["label", "--run", "r", "--target", "5"])
     cli.main(["label", "--run", "r"])
+    cli.main(["label", "--run", "r", "--target", "45", "--split", "holdout"])
 
-    assert calls == [("r", 5), ("r", None)]
+    assert calls == [("r", 5, None), ("r", None, None), ("r", 45, "holdout")]
 
 
 def test_judge_labels_the_gated_items(monkeypatch, capsys):

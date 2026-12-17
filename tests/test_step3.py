@@ -184,3 +184,15 @@ def test_review_clears_the_screen_by_default():
     assert inspect.signature(review).parameters["show"].default is show_on_clear_screen
     assert inspect.signature(review_dim).parameters["show"].default is show_on_clear_screen
     assert inspect.signature(label).parameters["show"].default is show_on_clear_screen
+
+
+def test_label_with_a_split_puts_every_new_label_in_it():
+    make_gated_run("r", 6, S)
+    label("r", scripted(*["y"] * 36), target=6, settings=S, show=lambda _: None, split="holdout")
+    assert [r.split for r in load_human("r")] == ["holdout"] * 6
+
+
+def test_label_without_a_split_uses_the_hash():
+    make_gated_run("r", 6, S)
+    label("r", scripted(*["y"] * 36), target=6, settings=S, show=lambda _: None)
+    assert [r.split for r in load_human("r")] == [split_for(r.trace_id, S) for r in load_human("r")]

@@ -85,11 +85,14 @@ def label(
     target: int | None = None,
     settings: Settings = SETTINGS,
     show: Callable[[str], None] = show_on_clear_screen,
+    split: Literal["tune", "holdout"] | None = None,
 ) -> int:
     """Label until the run has `target` human labels; returns how many were saved now.
 
     Each item goes to `show` with a `[n/target]` prefix. The notebook passes a function
     that clears the cell first, so only the item being labelled is on screen.
+    `split` puts every new label in that split (e.g. a fresh holdout set after the old one
+    has shaped the rubric); by default each label's split comes from `split_for`.
     """
     target = settings.human_label_target if target is None else target
     path = RunPaths(run).human
@@ -108,7 +111,7 @@ def label(
                 LabelRecord(
                     trace_id=rec.trace_id,
                     labeler="human",
-                    split=split_for(rec.trace_id, settings),
+                    split=split or split_for(rec.trace_id, settings),
                     **scores,
                 ),
             )
@@ -184,6 +187,11 @@ def review_dim(
     return review(run, (dim,), ask=ask, show=show, view=view)
 
 
-def run(run_name: str, target: int | None = None) -> None:
-    """Label until the run has `target` human labels (default: Settings.human_label_target)."""
-    label(run_name, target=target)
+def run(
+    run_name: str, target: int | None = None, split: Literal["tune", "holdout"] | None = None
+) -> None:
+    """Label until the run has `target` human labels (default: Settings.human_label_target).
+
+    `split` puts every new label in that split instead of the hashed one.
+    """
+    label(run_name, target=target, split=split)

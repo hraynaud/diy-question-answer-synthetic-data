@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> None:
         case "gate":
             step2_gate.run(args.run)
         case "label":
-            step3_label.run(args.run, args.target)
+            step3_label.run(args.run, args.target, args.split)
         case "judge":
             step4_judge.run(args.run, args.judge)
         case "analyze":
@@ -68,6 +68,11 @@ def step3_human_labeler(sub):
     label.add_argument("--run", required=True)
     label.add_argument(
         "--target", type=int, help="total human labels to reach (default: settings, 30)"
+    )
+    label.add_argument(
+        "--split",
+        choices=["tune", "holdout"],
+        help="put every new label in this split (default: hashed from the trace id)",
     )
 
 
