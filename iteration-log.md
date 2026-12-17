@@ -387,3 +387,26 @@
   right (relabel under D-016) or too strict (shapes v6). Dropping "You are a strict reviewer"
   is a separate iteration if tried.
 
+
+### Label correction: D6 under revised D-016, D1 on 045 and 013 (not a prompt change)
+- **Date**: 2026-12-17
+- **Change**: D-016 changed from "every tip" to "most tips useful" (at most one weak tip with
+  3 or 4 tips), with precise data (frequency, lifespan, material) counting as useful. Re-checked
+  D6 on all 30 items; re-checked D1 on 045 and 013 after reading v5's reasons.
+- **Labels changed (10)**:
+  - D6 fail -> pass: 001, 027, 043, 053 (tune); 022, 028 (holdout). One weak tip each.
+  - D6 pass -> fail: 047, 057 (tune).
+  - D1 pass -> fail: 045 (tune: the European concealed hinge tip names a fix without how);
+    013 (holdout).
+  - Still D6 fail: 008, 019 (tune); 009 (holdout).
+- **Agreement with v4 / v4-rerun on the corrected labels**:
+  | | D1 tune | D1 holdout | D2 tune | D2 holdout | D6 tune | D6 holdout |
+  |---|---|---|---|---|---|---|
+  | v4 | 95% | 75% | 100% | 88% | 82% | 62% |
+  | v4-rerun | 95% | 75% | 95% | 88% | 82% | 62% |
+- **Reading**: D6 tune is at target but only by one item (18 of 22). The judge is now more
+  lenient than me on D6 (008, 047, 057 in both runs; 019 in one) and stricter on 007 (one run).
+  D1 tune misses only 045, a tip that names a fix without how; v4's D1 text doesn't say tips
+  must be complete.
+- **Next step**: judge v6 from v4: D6 text carries the revised D-016 (most tips; precise data;
+  reason or ongoing practice is not a restatement; incomplete tips fail).
