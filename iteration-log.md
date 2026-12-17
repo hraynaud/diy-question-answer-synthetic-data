@@ -501,3 +501,14 @@
 - **Next step**: label fresh unlabelled items under D-013 to D-016 as a clean holdout, so D6
   has enough fails to measure; then freeze v7 for Phase B.
 
+
+### Fresh holdout set (not a prompt change)
+- **Date**: 2026-12-17
+- **Why**: the 8 holdout items were looked at every round, and some shaped the rules (D-014's
+  058 rule; 013, 022, 028, 031, 037 discussed item by item). They no longer test the judge on
+  unseen items.
+- **Change**: moved the 8 old holdout labels (009, 013, 017, 022, 028, 031, 037, 058) to tune;
+  tune is now all 30 labels. `diyqa label --split holdout` puts every new label in holdout
+  instead of the hashed split.
+- **Plan**: label 15 fresh items under D-013 to D-016 as the new holdout, then measure v7 on
+  them. If D6 has fewer than 3 fails among them, label more of the remaining 15.
