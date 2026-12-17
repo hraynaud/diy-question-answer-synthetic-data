@@ -6,7 +6,7 @@
 | 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | Keep |
 | 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
 | 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
-| 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | pending |
+| 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | Revert |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -382,6 +382,8 @@
 - **Reading**: the prediction held item by item, but "every tip ... one weak tip fails" under
   "You are a strict reviewer" reads overlap and partial weakness as failure. Some reasons may
   still be right under D-016 (generic maintenance reminders are named as fails there).
-- **Decision**: pending
-- **Next step**: pending
+- **Decision**: Revert v5; v4 stays the best judge so far. v6 will start from v4.
+- **Next step**: mark each of the 16 tune items in `docs/runs/judge-v5-d6-disagreements.md`
+  right (relabel under D-016) or too strict (shapes v6). Dropping "You are a strict reviewer"
+  is a separate iteration if tried.
 
