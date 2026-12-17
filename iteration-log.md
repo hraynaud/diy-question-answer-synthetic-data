@@ -8,6 +8,7 @@
 | 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
 | 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | Revert |
 | 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
+| 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -452,4 +453,24 @@
 - **Open on holdout** (seen every round, so not a clean check): D1 6/8, D6 5/8.
 - **Next step**: label 8 to 10 fresh unlabelled items under the current rules (D-013 to D-016)
   and measure v4 on them as a clean holdout. Then Phase B with v4 frozen.
+
+### Iteration 6: D6, overlap with the tools list or safety text is not a repeat
+- **Date**: 2026-12-17
+- **Change**: `prompts/judge/v7.yaml` = v6 with one sentence added to D6's "repeats" rule:
+  overlap with the tools list or the safety text is not by itself a repeat; a tip that adds how
+  to choose or buy the right part, or why a precaution matters, is useful.
+- **Why from v6**: `analyze` now reports fails caught and passes kept. On D6 tune, v4 catches
+  1 of my 4 fails (it agrees mostly by passing everything; "always pass" would also score 18/22);
+  v6 catches 4/4 but keeps only 10 of my 18 passes. v7 tries to keep v6's catches.
+- **Baseline (v6, D6 tune)**: fails caught 4/4, passes kept 10/18.
+- **Hypothesis**: some of v6's false fails come from counting tools-list or safety-text overlap
+  as a repeat. Its reasons cite that on 007 (tools list) and 012 (safety text), so those should
+  pass. The other six false fails (006, 015, 040, 043, 050, 053) cite generic, incomplete or
+  step-repeating tips, which this change doesn't touch, so expect passes kept around 12/18.
+- **Success**: fails caught >= 3/4 and passes kept >= 15/18 on tune. Not expected from this
+  change alone; if passes kept lands near 12, the next single change is the "strict reviewer"
+  opening or a "call a tip weak only when it clearly fits" line.
+- **Refuted if**: neither 007 nor 012 flips to pass, or fails caught drops below 3/4.
+- **Result**: pending
+- **Decision**: pending
 
