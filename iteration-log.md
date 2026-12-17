@@ -6,7 +6,7 @@
 | 1 | A | Judge `v2`: D1 no longer asks for safety or tips | 55% (D1, tune) | 83% judge | Keep |
 | 2 | A | Judge `v3`: reason for each failed dimension | 73% (D1, tune) | 82% judge | Keep |
 | 3 | A | Judge `v4`: D1/D2 rubric carry D-013, D-014, D-015 | 91% (D6 tune); holdout D6 75% | 87% judge / 80% human | Keep |
-| 4 | A | Judge `v5`: D6 rubric carries D-016 | pending | pending | pending |
+| 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -371,7 +371,17 @@
   and beyond the steps, read as "mostly". Predicted flips on tune: 001, 008, 019, 027, 043, 053
   pass → fail. 007 (judge fails, I pass) may stay a disagreement.
 - **Refuted if**: fewer than 4 of the 6 flip, or D1/D2 tune agreement drops by 3+ items.
-- **Result**: pending
+- **Result**: all 6 predicted flips happened, but the judge overshot: it fails D6 on all 60
+  items (v4: 3 of 60). D6 tune 16/22 → 6/22 (27%); holdout 3/8 → 3/8. D1 and D2 tune 22 → 20
+  each (within noise; not refuted on that count). 54 of 60 D6 scores flipped.
+  - The 16 tune items it now fails and I pass are in `docs/runs/judge-v5-d6-disagreements.md`
+    with their tips and the judge's reason. The reasons fall into: generic maintenance reminders
+    (006, 007, 024, 029, 056), maintenance unrelated to the problem (029, 057), any overlap with a
+    step or the tools list counted as a restatement (012, 036, 045, 050, 051, 053, 055, 060),
+    a check with no how-to (015, 040, 045, 057), and a tip it calls wrong (047).
+- **Reading**: the prediction held item by item, but "every tip ... one weak tip fails" under
+  "You are a strict reviewer" reads overlap and partial weakness as failure. Some reasons may
+  still be right under D-016 (generic maintenance reminders are named as fails there).
 - **Decision**: pending
 - **Next step**: pending
 
