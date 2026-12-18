@@ -344,6 +344,14 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     (already failed), 003 ("press RESET on any GFCI outlet on the same circuit", unlabelled).
     A tip that only describes a symptom ("if other lights on the same circuit flicker, call an
     electrician", 033) asks for no check and is judged as usual.
+  - **Optional steps** (added 2026-12-17): an optional step gets no exemption. If the answer
+    offers it, it must be doable as written; "if you are comfortable doing so; otherwise, skip
+    this step" doesn't excuse a missing where or how, because a first-timer can't judge their
+    comfort with something never explained. A step that is doable as written may be skipped
+    if the rest still gives a fix or a clear point to call a pro. Fails: 034 step 5 ("confirm
+    the thermostat's wiring has power at the furnace control terminals"): the terminals are
+    undescribed (D-014), and the only tester listed is a non-contact voltage tester, which
+    usually can't detect 24 V thermostat wiring, so the step contradicts the tools list.
   - **The whole item counts**: assume the homeowner reads everything, tips included, before
     starting. An instruction the repair needs counts wherever it appears (043: the photo-the-
     wiring tip supplies the rewiring step, passes). Weak tips or safety text don't fail D1 on
