@@ -259,7 +259,7 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   Two more limits on the stated hazard (clarified 2026-12-18, from the fresh holdout):
   - **State the harm, not only the substance or condition**: "the dust contains crystalline
     silica" names a substance and fails; "sawdust can irritate the lungs and eyes" names the harm
-    and passes (item 020 fails). Whether "lint is highly flammable" names fire is undecided (item 041).
+    and passes (item 020 fails). "Lint is highly flammable" counts as naming fire (item 041 passes).
   - **The hazard must be one the steps create**: a precaution for something the repair never does
     doesn't count. "Lift heavy parts with a helper to avoid back injury" when no step lifts
     anything heavy fails; the levelling step that tilts the machine is the real lifting risk and
