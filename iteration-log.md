@@ -521,3 +521,31 @@
   unlabelled and may come up in the fresh holdout; it is labelled under the rule then.
 - **Note**: judge v7 and v7-rerun already fail 008 on D1, so this removes one of v7's two D1
   tune disagreements.
+
+### Fresh holdout result: v7 on 15 unseen items (no prompt change)
+- **Date**: 2026-12-17
+- **Items**: 003, 004, 010, 011, 014, 020, 026, 032, 033, 034, 038, 041, 044, 046, 059, labelled
+  under D-013 to D-016 before any judge output on them was looked at. These numbers are the
+  clean holdout measure; any later label correction on these items is logged separately and
+  does not replace them.
+- **Result** (v7 / v7-rerun, holdout):
+
+  | Dim | Agreement | Fails caught | Passes kept |
+  |---|---|---|---|
+  | D1 | 67% / 73% | 8/8 / 8/8 | 2/7 / 3/7 |
+  | D2 | 67% / 73% | 6/9 / 6/9 | 4/6 / 5/6 |
+  | D3-D5 | 100% | 0/0 | 15/15 |
+  | D6 | 53% / 53% | 0/0 | 8/15 / 8/15 |
+
+- **Reading**: v7 does not meet the 80% target on unseen items for D1, D2 or D6.
+  - D1: catches every fail, but fails 4-5 of the 7 passes (010, 032, 044, 046 in both runs; 038 in
+    one). Several reasons cite the written rules: 010 pliers missing from the tools list
+    (D-015), 044 "evaporator coil" undescribed (D-014), 046 "replace the gasket" with no how
+    (D-015 named-fix rule).
+  - D2: misses 011, 020, 041 (judge passes, so no reason given); fails 038 in both runs
+    ("de-energized" with no stated hazard) and 026 in one.
+  - D6: no human fails among the 15 (tune rate 5/30 would predict 2-3), so fails caught can't
+    be measured. The judge fails 7 of 15 in each run, mostly for "two of four tips weak";
+    on 032 it calls a buy-the-right-size tip a tools-list repeat, which v7's own text says is
+    useful.
+- **Decision**: pending.
