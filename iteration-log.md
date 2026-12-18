@@ -512,3 +512,12 @@
   instead of the hashed split.
 - **Plan**: label 15 fresh items under D-013 to D-016 as the new holdout, then measure v7 on
   them. If D6 has fewer than 3 fails among them, label more of the remaining 15.
+
+### Label correction: D1 same-circuit rule (not a prompt change)
+- **Date**: 2026-12-17
+- **Change**: D-015 adds: a step that asks the homeowner to check outlets "on the same circuit"
+  or "downstream" of a GFCI must say how to tell which ones they are.
+- **Labels changed**: 008 D1 pass -> fail (tune). 013 already failed. 003 (same wording) is
+  unlabelled and may come up in the fresh holdout; it is labelled under the rule then.
+- **Note**: judge v7 and v7-rerun already fail 008 on D1, so this removes one of v7's two D1
+  tune disagreements.

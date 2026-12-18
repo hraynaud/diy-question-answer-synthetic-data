@@ -336,6 +336,14 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   - **Rewiring a replacement**: "note the wire positions" or "take a photo of the wiring" before
     disconnecting is enough to rewire the new part, unless the problem is that the wiring was
     wrong to begin with; then the correct wiring must be given.
+  - **Same circuit** (added 2026-12-17): a step that asks the homeowner to check or reset
+    outlets "on the same circuit" or "downstream" of a GFCI must say how to tell which ones they
+    are (e.g. switch off the breaker and see which outlets go dead, or look for a "GFCI
+    protected" sticker). A first-timer can't see how a house is wired, so without that the step
+    can't be done. Fails: 008 ("confirm ... other outlets on the same circuit have power"), 013
+    (already failed), 003 ("press RESET on any GFCI outlet on the same circuit", unlabelled).
+    A tip that only describes a symptom ("if other lights on the same circuit flicker, call an
+    electrician", 033) asks for no check and is judged as usual.
   - **The whole item counts**: assume the homeowner reads everything, tips included, before
     starting. An instruction the repair needs counts wherever it appears (043: the photo-the-
     wiring tip supplies the rewiring step, passes). Weak tips or safety text don't fail D1 on
