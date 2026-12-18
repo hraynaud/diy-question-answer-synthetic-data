@@ -558,3 +558,15 @@
   judge's reasons.
 - **Effect** (v7 / v7-rerun, holdout D1): agreement 87% / 93%, fails caught 11/11, passes kept
   2/4 / 3/4. The clean measure above (67% / 73%) stays the honest figure for unseen items.
+
+### Label correction: D2 clarifications from the fresh holdout (not a prompt change)
+- **Date**: 2026-12-18
+- **Change**: D-013 adds three limits on the stated hazard: state the harm, not only the
+  substance (020); the hazard must be one the steps create (011); "de-energized" is not a harm
+  (038).
+- **Labels changed**: 038 D2 pass -> fail (holdout). 011 and 020 stay fail, now with written
+  reasons. 041 stays fail; whether "highly flammable" names fire is undecided.
+- **Effect** (v7 / v7-rerun, holdout D2): agreement 73% / 80%, fails caught 7/10, passes kept
+  4/5 / 5/5. The judge still passes 011, 020 and 041, which the new limits explain.
+- **Still to do**: these limits are new, so tune D2 needs a re-check before they go into a
+  judge prompt (v8).

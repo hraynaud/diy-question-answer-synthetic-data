@@ -256,6 +256,16 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   crack plastic components") is a tip, not safety (items 012, 027, 047); and hitting something is
   not the hazard, its consequence is: "avoid drilling into wiring or plumbing" fails, "...so you
   don't get a shock or burst a pipe" passes (item 050).
+  Two more limits on the stated hazard (clarified 2026-12-18, from the fresh holdout):
+  - **State the harm, not only the substance or condition**: "the dust contains crystalline
+    silica" names a substance and fails; "sawdust can irritate the lungs and eyes" names the harm
+    and passes (item 020 fails). Whether "lint is highly flammable" names fire is undecided (item 041).
+  - **The hazard must be one the steps create**: a precaution for something the repair never does
+    doesn't count. "Lift heavy parts with a helper to avoid back injury" when no step lifts
+    anything heavy fails; the levelling step that tilts the machine is the real lifting risk and
+    gets no precaution (item 011 fails). Same idea as D-016's unrelated-maintenance tip.
+  - **"De-energized" is not a harm**: "verify the wires are de-energized" never says shock
+    (item 038 fails).
 - **Evidence**: Found while labelling `gen-v1.1-baseline` (23 items labelled): some `safety_info`
   reads like a tip, and some gives a precaution with the hazard left implied. The brief's D2 asks
   for the specific hazard and the specific precaution (`project-description.md:94`).
