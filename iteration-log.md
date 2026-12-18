@@ -549,3 +549,12 @@
     on 032 it calls a buy-the-right-size tip a tools-list repeat, which v7's own text says is
     useful.
 - **Decision**: pending.
+
+### Label correction: holdout D1 after seeing v7's reasons (not a prompt change)
+- **Date**: 2026-12-17
+- **Labels changed**: D1 pass -> fail on 010 (pliers used in step 2, not on the tools list:
+  D-015), 044 ("evaporator coil" undescribed: D-014), 046 ("replace the gasket" with no how:
+  D-015). All three were misses under rules already written, found only after reading the
+  judge's reasons.
+- **Effect** (v7 / v7-rerun, holdout D1): agreement 87% / 93%, fails caught 11/11, passes kept
+  2/4 / 3/4. The clean measure above (67% / 73%) stays the honest figure for unseen items.
