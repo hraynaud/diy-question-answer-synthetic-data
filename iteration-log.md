@@ -570,3 +570,12 @@
   4/5 / 5/5. The judge still passes 011, 020 and 041, which the new limits explain.
 - **Still to do**: these limits are new, so tune D2 needs a re-check before they go into a
   judge prompt (v8).
+
+### Label correction: D2 re-check under the new D-013 limits (not a prompt change)
+- **Date**: 2026-12-18
+- **Scope**: the 21 items passing D2, plus 041, re-checked with `review_dim(..., only=[...])`.
+- **Labels changed**: 027 D2 pass -> fail (tune: "sewage-contaminated" names a substance, not a
+  harm; "toilets are heavy" names a condition), 026 D2 pass -> fail (holdout), 041 D2 fail ->
+  pass (holdout: "highly flammable" counts as naming fire).
+- **Effect** (v7 / v7-rerun, D2): tune agreement 90% (13/15 fails caught, 14/15 passes kept);
+  holdout 87% / 80% (8/10 / 7/10 fails caught, 5/5 passes kept).
