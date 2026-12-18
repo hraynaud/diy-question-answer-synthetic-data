@@ -196,3 +196,17 @@ def test_label_without_a_split_uses_the_hash():
     make_gated_run("r", 6, S)
     label("r", scripted(*["y"] * 36), target=6, settings=S, show=lambda _: None)
     assert [r.split for r in load_human("r")] == [split_for(r.trace_id, S) for r in load_human("r")]
+
+
+def test_review_only_shows_the_listed_items():
+    make_gated_run("r", 3, S)
+    label("r", scripted(*["y"] * 18), target=3, settings=S)
+    before = load_human("r")
+    last = before[2].trace_id.rsplit("-", 1)[1]
+    shown = []
+    changed = review_dim("r", "safety_specificity", scripted("n"), show=shown.append, only=[last])
+    after = load_human("r")
+    assert changed == 1
+    assert len(shown) == 1 and shown[0].startswith("[3/3]")
+    assert after[2].safety_specificity == 0
+    assert after[:2] == before[:2]

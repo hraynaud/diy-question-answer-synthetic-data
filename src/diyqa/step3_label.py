@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import random
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from typing import Literal
 
 from diyqa import jsonl
@@ -132,14 +132,16 @@ def review(
     show: Callable[[str], None] = show_on_clear_screen,
     view: Callable[[GenerationRecord], str] = format_item,
     start: int = 1,
+    only: Collection[str] | None = None,
 ) -> int:
     """Re-check items already labelled, on `dims`; returns how many scores changed.
 
     For a second, more careful pass or after a rubric rule changes. Each item is shown
     through `view` with its current scores, then each dim is asked in turn: y/n sets it,
     Enter keeps it, q stops. An item's changes are saved when its last dim is answered,
-    so q discards only the item in progress. `start` resumes at item n (1-based). Splits
-    and dims not reviewed are left as they were.
+    so q discards only the item in progress. `start` resumes at item n (1-based). `only`
+    limits the review to items whose number ("041", the end of the trace ID) is listed.
+    Splits and dims not reviewed are left as they were.
     """
     unknown = [d for d in dims if d not in DIMENSIONS]
     if unknown:
@@ -152,6 +154,8 @@ def review(
     try:
         for n, lab in enumerate(labels, 1):
             if n < start:
+                continue
+            if only is not None and lab.trace_id.rsplit("-", 1)[1] not in only:
                 continue
             word = {d: "pass" if getattr(lab, d) == 1 else "fail" for d in dims}
             current = ", ".join(f"D{number[d]} {word[d]}" for d in dims)
@@ -182,9 +186,10 @@ def review_dim(
     ask: Callable[[str], str] = input,
     show: Callable[[str], None] = show_on_clear_screen,
     view: Callable[[GenerationRecord], str] = format_item,
+    only: Collection[str] | None = None,
 ) -> int:
     """`review` on one dimension, e.g. after a rule for that dimension changes."""
-    return review(run, (dim,), ask=ask, show=show, view=view)
+    return review(run, (dim,), ask=ask, show=show, view=view, only=only)
 
 
 def run(
