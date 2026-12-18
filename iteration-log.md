@@ -9,6 +9,7 @@
 | 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | Revert |
 | 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
 | 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | 77% (D6, tune; rerun 77%) | 88% judge / 83% human | Keep |
+| 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -579,3 +580,26 @@
   pass (holdout: "highly flammable" counts as naming fire).
 - **Effect** (v7 / v7-rerun, D2): tune agreement 90% (13/15 fails caught, 14/15 passes kept);
   holdout 87% / 80% (8/10 / 7/10 fails caught, 5/5 passes kept).
+
+### Second fresh holdout (not a prompt change)
+- **Date**: 2026-12-18
+- **Why**: most of the first fresh holdout was read item by item (003, 010, 011, 020, 026, 032,
+  034, 038, 041, 044, 046), and the D-013 limits came from 011, 020 and 038. It can no longer
+  test whether the judge applies the rules to unseen items.
+- **Change**: moved those 15 labels to tune (tune is now 45). The last 15 unlabelled items
+  become the second holdout, labelled with `label --target 60 --split holdout` under D-013 to
+  D-016, without seeing any judge score or reason on them.
+- **Rule for reading it**: v8's text is fixed before the labels are compared. The first v8
+  numbers on these 15 go in the log as the unbiased result, before any label correction.
+
+### Iteration 7: judge v8 carries the new D-013 limits into D2
+- **Date**: 2026-12-18
+- **Change**: `prompts/judge/v8.yaml` is v7 plus the three D2 limits: state the harm, not only
+  the substance or condition; the hazard must be one the steps create; "de-energized" is not a
+  harm. Nothing else changes.
+- **Hypothesis**: on tune, D2 fails caught rises: 027, 011 and 020 (judge pass, human fail in
+  both v7 runs) flip to fail.
+- **Refuted if**: fewer than 2 of those 3 flip, or tune D2 passes kept drops by 3 or more
+  (overshoot, as v5 and v6 did on D6).
+- **Unbiased check**: D1, D2 and D6 on the second holdout, read once, before any correction.
+
