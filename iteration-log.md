@@ -719,6 +719,10 @@
   for v10 is not fully clean.
 - **Before v10 runs**: I re-check D6 on 012, 015 and 043 (v9 fails them, I pass), which under
   the strict "new" each look to have two weak tips.
+- **Re-check done**: 012 pass to fail (tips 2 and 3 repeat the safety text and step 5); 015
+  pass to fail (tip 2 doesn't say how to tell the house has settled, tip 3's "big changes" is
+  vague; tip 1 counts as new because "check the fit often" adds an action, not just a reason);
+  043 stays pass (only tip 2 weak).
 - **Hypothesis**: v10 fails most of the 14 items I fail and v9 passes, so D6 agreement reaches
   >= 80% on tune and holdout, with D1-D5 within noise of v9.
 - **Refuted if**: D6 stays below 80% on either split, or v10 fails 3 or more tune items I pass
