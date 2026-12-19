@@ -425,7 +425,8 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     from the manufacturer's (024: "replace the air filter every 1 to 3 months"; 006: "clean the
     filter monthly"; 007: "flappers last 5 to 7 years"; 047: "a faucet over 15 years old";
     040: silicone, not oil, on the tracks).
-  - **Not a restatement** (added 2026-12-16): a tip that adds the reason for a step, or the
+  - **Not a restatement** (added 2026-12-16; the first sentence is superseded by the
+    2026-12-19 amendment below): a tip that adds the reason for a step, or the
     difference between two materials, adds clarity (015, 050, 055). A tip that sets an ongoing
     practice is not a repeat of a step that makes a one-time fix (036: "use rinse aid
     consistently" vs a step that changes the setting; 056: a monthly cleaning cycle; 029).
@@ -446,6 +447,18 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   3. **Complete**: if it raises a check or a concern, it says how to check or what to do.
   4. **On this problem**: it ties to a cause the answer named, or says why it matters here.
      Upkeep unrelated to the cause fails.
+
+  **Amendment (2026-12-19, from tune items 040 and 050; holdout 052 confirms it)**:
+  - **New** is strict: a tip that repeats an instruction, part, tool or cause already anywhere
+    in the item is not new, even if it adds a reason or rewords it (050: "3-inch structural
+    screws… can snap" when the tools list and step 2 already call for them; 052: "check the
+    supply valve is fully open" when the answer names a partly closed valve as a cause). This
+    replaces "the reason for a step counts as new". An ongoing habit after a one-time step still
+    counts; buying advice counts only if the tools list doesn't already say it (052: "match your
+    tank brand and type" repeats the tools list).
+  - **Complete** covers "match / choose the right X": the tip must say how (what to match on, or
+    where to find it). "Take the old cartridge to the store" passes; "match the balance to the
+    sash weight" (040) fails unless it says where to find the weight rating.
 
   **D6 passes if at most one tip is weak**, whatever the number of tips (this tightens "more
   than half" only for 5 or more tips). Whether a first-timer would have thought of the tip no

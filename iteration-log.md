@@ -10,7 +10,8 @@
 | 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
 | 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | 77% (D6, tune; rerun 77%) | 88% judge / 83% human | Keep |
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
-| 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Pending: refuted, D6 below target |
+| 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Superseded by v10 |
+| 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -702,4 +703,25 @@
     D3-D5 unchanged.
   - Prediction refuted on D6: the four tests are literal on paper, but I apply them more
     strictly than the judge. Which test I fail those 14 items on is not yet recorded.
+- **Decision**: don't adopt v9. My reasons on tune items 040 and 050 (and holdout 052) show the
+  gap is in v9's wording: it called a repeated instruction with an added reason "new", and let a
+  "match the part" tip pass without saying how. Fixed in iteration 9.
+
+### Iteration 9: judge v10 makes D6 "new" and "complete" strict
+- **Date**: 2026-12-19
+- **Change**: D-016 amendment (2026-12-19). `prompts/judge/v10.yaml` is v9 with D6 tests 1 and
+  3 rewritten: a tip that repeats an instruction, part, tool or cause already in the item is not
+  new even with an added reason; buying advice is new only if the tools list doesn't say it; a
+  match-the-part tip must say how. Nothing else changes. Examples come from tune item 050, 040
+  and one made-up case; no holdout text is in the prompt.
+- **Holdout note**: I gave my reason for holdout item 052, and saw that v9 passed holdout items
+  002, 030, 035, 049 and 052 on D6. The rule comes from tune items 040 and 050, so holdout D6
+  for v10 is not fully clean.
+- **Before v10 runs**: I re-check D6 on 012, 015 and 043 (v9 fails them, I pass), which under
+  the strict "new" each look to have two weak tips.
+- **Hypothesis**: v10 fails most of the 14 items I fail and v9 passes, so D6 agreement reaches
+  >= 80% on tune and holdout, with D1-D5 within noise of v9.
+- **Refuted if**: D6 stays below 80% on either split, or v10 fails 3 or more tune items I pass
+  on D6, or any other dimension drops by 3 or more items on tune.
+- **If it holds**: v10 replaces v8 as `TRUSTED_JUDGE` and D-017's D6 exception is withdrawn.
 
