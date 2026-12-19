@@ -259,7 +259,16 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   Two more limits on the stated hazard (clarified 2026-12-18, from the fresh holdout):
   - **State the harm, not only the substance or condition**: "the dust contains crystalline
     silica" names a substance and fails; "sawdust can irritate the lungs and eyes" names the harm
-    and passes (item 020 fails). "Lint is highly flammable" counts as naming fire (item 041 passes).
+    and passes (item 020 fails).
+  - **Name the harm in plain words** (clarified 2026-12-19, replaces the 2026-12-18 call on 041
+    and the 2026-12-16 call on 006): the stated hazard must use a harm word: shock or
+    electrocution, fire, explosion, burns, toxic fumes or poisoning, cuts, a fall, a back
+    injury, flooding or water damage. A category, property or condition doesn't count, however
+    obvious: "avoid electrical hazards" (006, 046), "lint is highly flammable" (041), "keep
+    flammable materials away" (049), "never mix bleach with ammonia" (035) and "don't work with
+    wet hands" (018) all fail. Why: these gray areas are easy for a person and drift for a
+    model; one literal test is the only one both can apply the same way, and it's also what
+    Phase B should push the generator to write.
   - **The hazard must be one the steps create**: a precaution for something the repair never does
     doesn't count. "Lift heavy parts with a helper to avoid back injury" when no step lifts
     anything heavy fails; the levelling step that tilts the machine is the real lifting risk and
