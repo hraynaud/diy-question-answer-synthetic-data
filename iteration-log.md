@@ -602,4 +602,34 @@
 - **Refuted if**: fewer than 2 of those 3 flip, or tune D2 passes kept drops by 3 or more
   (overshoot, as v5 and v6 did on D6).
 - **Unbiased check**: D1, D2 and D6 on the second holdout, read once, before any correction.
+- **Result (tune, 2026-12-19)**: all 3 predicted flips happened (027, 011, 020): D2 fails
+  caught 21/25 -> 25/25. But passes kept fell 19/20 -> 15/20: new fails on 004, 006, 046, 058
+  (and 037 still fails). The drop of 4 meets the refutation bar, so the prediction is refuted
+  for overshoot. Several reasons apply D-013 as written ("electrical hazards" names no harm;
+  "verify no voltage" never says shock), so some may be label misses rather than judge errors.
+- **Decision**: pending.
+
+### Second fresh holdout: unbiased result (v7, v7-rerun, v8)
+- **Date**: 2026-12-19
+- **Items**: 002, 005, 016, 018, 021, 023, 025, 030, 035, 039, 042, 048, 049, 052, 054,
+  labelled before any judge output on them was seen; v8's text was fixed before labelling.
+  These are the numbers of record; later corrections don't replace them.
+- **Agreement on the 15** (v8 / v7 / v7-rerun):
+
+  | Dim | v8 | v7 | v7-rerun | Human fails | v8 fails caught | v8 passes kept |
+  |---|---|---|---|---|---|---|
+  | D1 | 80% | 87% | 73% | 10 | 9/10 | 3/5 |
+  | D2 | 67% | 73% | 67% | 6 | 6/6 | 4/9 |
+  | D3 | 93% | 93% | 93% | 1 | 0/1 | 14/14 |
+  | D4 | 87% | 87% | 87% | 2 | 0/2 | 13/13 |
+  | D5 | 93% | 93% | 93% | 1 | 0/1 | 14/14 |
+  | D6 | 73% | 73% | 80% | 0 | - | 11/15 |
+
+- **Reading**:
+  - First human fails ever on D3-D5 (018 on D3, D4, D5; 021 on D4). No judge version catches
+    any of them, so D3-D5's 100% agreement so far only showed the judge passes good items.
+  - D2: v8 catches every fail but fails 5 of the 9 passes (018, 035, 039, 049, 052). Most of
+    its reasons say no harm is named ("shut off power" without shock, "never mix bleach with
+    ammonia" without toxic fumes, "keep flammable materials away" without fire).
+  - D6: again no human fails on holdout; every judge fails 3-4 of the 15.
 
