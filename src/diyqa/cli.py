@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 
 from diyqa import (
+    config,
     step1_generate,
     step2_gate,
     step3_label,
@@ -79,13 +80,13 @@ def step3_human_labeler(sub):
 def step4_llm_judge(sub):
     judge = sub.add_parser("judge", help="Step 4")
     judge.add_argument("--run", required=True)
-    judge.add_argument("--judge", default="v1", help="judge prompt version")
+    judge.add_argument("--judge", default=config.TRUSTED_JUDGE, help="judge prompt version")
 
 
 def step4_analyzer(sub):
     analyze = sub.add_parser("analyze", help="Step 5")
     analyze.add_argument("--run", required=True)
-    analyze.add_argument("--judge", default="v1")
+    analyze.add_argument("--judge", default=config.TRUSTED_JUDGE)
     analyze.add_argument("--compare-to", help="baseline run for before/after charts")
 
 
@@ -93,4 +94,4 @@ def step6_iterator(sub):
     iterate = sub.add_parser("iterate", help="Step 6")
     iterate.add_argument("phase", choices=["a", "b"])
     iterate.add_argument("--run", required=True)
-    iterate.add_argument("--judge", default="v1")
+    iterate.add_argument("--judge", default=config.TRUSTED_JUDGE)

@@ -645,3 +645,32 @@
 - **Effect** (v8): D2 tune 96%, holdout 93%. Remaining disagreements: 046 and 058 (tune), 039
   (holdout), all with a named harm where the judge doubts the steps create it.
 
+## Phase A summary (2026-12-19)
+- **Judge frozen**: v8 (D-017). 8 judge versions and 4 identical reruns over 7 iterations; the
+  labels grew from 30 to 60, and rules D-013 to D-016 were written along the way.
+- **What moved agreement**: writing the rules down (D-013 to D-016) and correcting my own labels
+  against them did more than any single prompt change. Prompt changes that carried a written
+  rule worked (v4, v8); changes that tried to tune a judgement call (D6 in v5, v6) overshot.
+- **Final agreement (v8)**: D1 89% tune / 80% holdout; D2 96% / 93%; D3–D5 98–100% / 87–93%
+  (but 0 of 4 holdout fails caught); D6 58% / 73%. D6 misses the brief's 80%: see D-017.
+- **Baseline measured by v8**: judge failure rate 92% (overall pass 8%); human 87% (pass 13%).
+  Judge pass rates: D1 20%, D2 32%, D3 100%, D4 100%, D5 98%, D6 63%.
+
+## Phase B plan
+- **Targets** (brief): overall pass rate ≥ 80% on the judge, and failure rate down > 80% from
+  the baseline's 92%, so ≤ 18%. The final run gets ≥ 20 hand labels.
+- **Where it fails** (`iterate b --run gen-v1.1-baseline`): every category is at 0-25% overall.
+  The lowest is electrical (0%), worst on D2 (0%); general, hvac, plumbing and appliance are
+  worst on D1 (8-25%). D1 and D2 fail across all categories, so each fix goes in the shared
+  template and the worst segment is the one each round is judged on first.
+- **Order of changes, one per round**, each in a new generator prompt file from the last kept:
+  1. D2 (worst segment: electrical × D2): require each precaution to name its harm in plain
+     words (D-013's harm list).
+  2. D1: explain any part or term the homeowner must act on (D-014), and list every tool a step
+     uses (D-015).
+  3. D1: steps must work in order, give a fix or a pro hand-off for every cause named (D-015).
+  4. D6: tips must add something the steps don't, with precise data where it helps (D-016).
+- **Each round**: `generate` a new run (60 items) with the new prompt, `gate`, `judge` (v8),
+  `analyze --compare-to gen-v1.1-baseline`, `iterate b`; hand-check D3–D5 on 10 items; log the
+  hypothesis, before/after per dimension, and keep or revert. About 120 paid calls a round.
+

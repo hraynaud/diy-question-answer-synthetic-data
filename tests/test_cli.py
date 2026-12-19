@@ -6,7 +6,7 @@ import pytest
 from fakes import FakeClient
 from helpers import item, make_gated_run
 
-from diyqa import cli, config, jsonl, step3_label, step4_judge
+from diyqa import cli, config, jsonl, step3_label, step4_judge, step5_analyze, step6_iterate
 from diyqa.config import SETTINGS, RunPaths
 from diyqa.schemas import DIMENSIONS, DimScores, LabelRecord
 from diyqa.step1_generate import GenerationJob, generate
@@ -75,7 +75,7 @@ def test_judge_labels_the_gated_items(monkeypatch, capsys):
 def test_analyze_writes_metrics_and_charts(capsys):
     _judged_run("r")
 
-    cli.main(["analyze", "--run", "r"])
+    cli.main(["analyze", "--run", "r", "--judge", "v1"])
 
     assert RunPaths("r").metrics("v1").exists()
     charts = sorted(p.name for p in config.VIZ_DIR.iterdir())
@@ -111,7 +111,7 @@ def test_analyze_compare_to_reports_before_and_after(capsys):
     _judged_run("base")
     _judged_run("fix")
 
-    cli.main(["analyze", "--run", "fix", "--compare-to", "base"])
+    cli.main(["analyze", "--run", "fix", "--judge", "v1", "--compare-to", "base"])
 
     assert (config.VIZ_DIR / "fix-v1-before-after.png").exists()
     assert "failure 20% -> 20%" in capsys.readouterr().out
@@ -120,7 +120,7 @@ def test_analyze_compare_to_reports_before_and_after(capsys):
 def test_iterate_a_lists_worst_agreement_first(capsys):
     _judged_run("r")
 
-    cli.main(["iterate", "a", "--run", "r"])
+    cli.main(["iterate", "a", "--run", "r", "--judge", "v1"])
 
     out = capsys.readouterr().out
     worst_line = out.splitlines()[-len(DIMENSIONS)]
@@ -130,8 +130,21 @@ def test_iterate_a_lists_worst_agreement_first(capsys):
 def test_iterate_b_lists_worst_segment_first(capsys):
     _judged_run("r")
 
-    cli.main(["iterate", "b", "--run", "r"])
+    cli.main(["iterate", "b", "--run", "r", "--judge", "v1"])
 
     out = capsys.readouterr().out
     worst_line = out.splitlines()[-5]
     assert "category:" in worst_line and "safety_specificity" in worst_line
+
+
+def test_judge_analyze_and_iterate_default_to_the_trusted_judge(monkeypatch):
+    calls = []
+    monkeypatch.setattr(step4_judge, "run", lambda run, version: calls.append(version))
+    monkeypatch.setattr(step5_analyze, "run", lambda run, version: calls.append(version) or {})
+    monkeypatch.setattr(step6_iterate, "phase_b", lambda run, version: calls.append(version))
+
+    cli.main(["judge", "--run", "r"])
+    cli.main(["analyze", "--run", "r"])
+    cli.main(["iterate", "b", "--run", "r"])
+
+    assert calls == [config.TRUSTED_JUDGE] * 3

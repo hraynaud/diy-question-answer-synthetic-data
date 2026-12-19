@@ -48,15 +48,14 @@ Goal: at least 80% agreement with my labels on every dimension.
 - [x] **Judge**: judge `v1` labelled all 60 items (`step4_judge_labels.v1.jsonl`)
 - [x] **Compare**:
   - [x] run `analyze` and note agreement per dimension on the `tune` labels (`iteration-log.md`, iteration 0)
-- [ ] **Read the disagreements**: for each item where the judge and I differ, write down why
-      (vague rubric, missing example, edge case)
-- [ ] **Fix the judge prompt by hand**, one change per round:
-  - [ ] copy `prompts/judge/v1.yaml` to `v2.yaml` and make one change (e.g. the D-012 rule
-        as a rubric line)
-  - [ ] re-run the judge with the new version on the same items
-  - [ ] log the change and its effect in `iteration-log.md`
-- [ ] **Repeat** until every dimension is at least 80% on `tune`
-- [ ] **Confirm on holdout**: every dimension is at least 80% on the `holdout` labels too
+- [x] **Read the disagreements**: written up per round (`docs/runs/`, `iteration-log.md`);
+      the causes became rules D-013 to D-016
+- [x] **Fix the judge prompt by hand**, one change per round: v2 to v8, each in its own file,
+      run on the same items and logged in `iteration-log.md`
+- [x] **Repeat** until every dimension is at least 80% on `tune`: D1–D5 yes; D6 58% (D-017)
+- [x] **Confirm on holdout**: two fresh holdouts; the second gives the unbiased numbers.
+      D1–D5 at or above 80%, D6 73% (D-017)
+- [x] **Freeze the judge**: v8 is `config.TRUSTED_JUDGE` (D-017)
 
 ## Phase B: improve the generator
 
