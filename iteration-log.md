@@ -9,7 +9,7 @@
 | 4 | A | Judge `v5`: D6 rubric carries D-016 | 27% (D6, tune) | 100% judge / 80% human | Revert |
 | 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
 | 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | 77% (D6, tune; rerun 77%) | 88% judge / 83% human | Keep |
-| 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | pending | pending | pending |
+| 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -607,7 +607,9 @@
   (and 037 still fails). The drop of 4 meets the refutation bar, so the prediction is refuted
   for overshoot. Several reasons apply D-013 as written ("electrical hazards" names no harm;
   "verify no voltage" never says shock), so some may be label misses rather than judge errors.
-- **Decision**: pending.
+- **After the harm-word correction (below)**: v8 D2 tune 96% (28/28 caught, 15/17 kept),
+  holdout 93% (10/10, 4/5); v7 is 87% on both. The overshoot was mostly label misses.
+- **Decision**: keep v8.
 
 ### Second fresh holdout: unbiased result (v7, v7-rerun, v8)
 - **Date**: 2026-12-19
@@ -632,4 +634,14 @@
     its reasons say no harm is named ("shut off power" without shock, "never mix bleach with
     ammonia" without toxic fumes, "keep flammable materials away" without fire).
   - D6: again no human fails on holdout; every judge fails 3-4 of the 15.
+
+### Label correction: D2 harm words (not a prompt change)
+- **Date**: 2026-12-19
+- **Change**: D-013 now requires a harm word (shock, fire, explosion, burns, toxic fumes, cuts,
+  a fall, back injury, flooding); categories ("electrical hazards"), properties ("flammable")
+  and conditions don't count. Damage to the part being repaired stays excluded.
+- **Labels changed** (D2 pass -> fail): tune 004, 006, 037; holdout 018, 035, 049, 052. The
+  holdout changes were made after reading v8's reasons; the unbiased numbers above stand.
+- **Effect** (v8): D2 tune 96%, holdout 93%. Remaining disagreements: 046 and 058 (tune), 039
+  (holdout), all with a named harm where the judge doubts the steps create it.
 

@@ -268,7 +268,10 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     flammable materials away" (049), "never mix bleach with ammonia" (035) and "don't work with
     wet hands" (018) all fail. Why: these gray areas are easy for a person and drift for a
     model; one literal test is the only one both can apply the same way, and it's also what
-    Phase B should push the generator to write.
+    Phase B should push the generator to write. Re-checked 2026-12-19: damage to the part
+    being repaired stays excluded (004, 035, 052 fail); a specific precaution with a named harm
+    passes even if it opens with "be careful" ("be careful with screwdrivers near the door edges
+    to avoid pinching fingers", 046).
   - **The hazard must be one the steps create**: a precaution for something the repair never does
     doesn't count. "Lift heavy parts with a helper to avoid back injury" when no step lifts
     anything heavy fails; the levelling step that tilts the machine is the real lifting risk and
