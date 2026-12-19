@@ -10,7 +10,7 @@
 | 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
 | 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | 77% (D6, tune; rerun 77%) | 88% judge / 83% human | Keep |
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
-| 8 | A | Judge `v9`: literal D6 tip test (D-016) | pending | pending | pending |
+| 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Pending: refuted, D6 below target |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -691,4 +691,15 @@
 - **Refuted if**: D6 stays below 80% on either split, or any other dimension drops by 3 or more
   items on tune.
 - **If it holds**: v9 replaces v8 as `TRUSTED_JUDGE` and D-017's D6 exception is withdrawn.
+- **Result** (labels re-checked before v9 ran; v9 output not seen before labelling):
+  - My D6 labels moved a lot under the literal test: 32 changed (31 pass to fail, 009 fail to
+    pass). I now fail D6 on 35 of 60 (was 5). The judge barely moved: D6 pass 60% (v8 63%).
+  - D6 agreement: tune 73% (fails caught 16/25, passes kept 17/20); holdout 67% (5/10, 5/5).
+  - The judge is now the lenient side: 14 of the 17 disagreements are items I fail and v9
+    passes (002, 004, 011, 013, 029, 030, 035, 040, 041, 049, 050, 051, 052, 058). The other 3
+    it fails and I pass (012, 015, 043).
+  - Other dimensions within noise of v8: D1 tune 89% (31/34, 9/11), D2 tune 93%, holdout 100%,
+    D3-D5 unchanged.
+  - Prediction refuted on D6: the four tests are literal on paper, but I apply them more
+    strictly than the judge. Which test I fail those 14 items on is not yet recorded.
 
