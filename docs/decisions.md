@@ -434,6 +434,22 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     under D1 (D-015, which counts tips), not only D6.
   - **Borderline pass**: "order a replacement gasket using your oven's model number" (051): a
     first-timer might think all gaskets are the same.
+- **Literal test** (2026-12-19, replaces "might not think of" and "obvious to a first-timer";
+  the examples above still apply where they fit it): those two judgements split the judge and
+  me in every round (v4 to v8 never reached 80% on D6), the same drift D-013 fixed for D2 by
+  going literal. A tip is **useful** only if all four hold:
+  1. **New**: it says something found nowhere else in the item (answer, steps, tools, safety).
+     The reason for a step, an ongoing habit after a one-time step, and how to choose or buy the
+     right part all count as new.
+  2. **Specific**: it names a part, product, material, measurement, frequency, lifespan or
+     symptom of this problem. "Work slowly", "take your time" or "keep the area clean" are not.
+  3. **Complete**: if it raises a check or a concern, it says how to check or what to do.
+  4. **On this problem**: it ties to a cause the answer named, or says why it matters here.
+     Upkeep unrelated to the cause fails.
+
+  **D6 passes if at most one tip is weak**, whatever the number of tips (this tightens "more
+  than half" only for 5 or more tips). Whether a first-timer would have thought of the tip no
+  longer counts: "buy a plate that matches the outlet count and style" (053) now passes.
 - **Evidence**: judge v4 and its rerun fail D6 on holdout items 031 and 037 ("tips mostly restate
   the steps or are generic"); I passed D6 on all 30 items with no written standard.
 - **Why most tips**: one weak tip costs the homeowner a little attention but doesn't undo the
@@ -441,7 +457,8 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   fail all 60 items (iteration 4).
 - **How it's applied**: re-check D6 on all 30 labelled items with `review_dim`, then re-run
   `analyze`. The rule goes into the judge prompt only if tune disagreements call for it.
-- **Revisit if**: "might not think of" splits similar tips inconsistently.
+- **Revisit if**: "might not think of" splits similar tips inconsistently. (It did: see the
+  literal test.)
 
 ## D-017: Freeze judge v8 for Phase B, with D6 and D3–D5 limits written down
 - **Date**: 2026-12-19

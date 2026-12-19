@@ -10,6 +10,7 @@
 | 5 | A | Judge `v6`: D6 carries revised D-016; D1 holds fix-tips to step standard | 64% (D6, tune) | 87% judge / 83% human | Revert |
 | 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | 77% (D6, tune; rerun 77%) | 88% judge / 83% human | Keep |
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
+| 8 | A | Judge `v9`: literal D6 tip test (D-016) | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -673,4 +674,21 @@
 - **Each round**: `generate` a new run (60 items) with the new prompt, `gate`, `judge` (v8),
   `analyze --compare-to gen-v1.1-baseline`, `iterate b`; hand-check D3–D5 on 10 items; log the
   hypothesis, before/after per dimension, and keep or revert. About 120 paid calls a round.
+
+### Iteration 8: judge v9 makes D6 literal (reopens Phase A for D6)
+- **Date**: 2026-12-19
+- **Why**: D-017 froze v8 with D6 below the brief's 80% (58% tune, 73% holdout). D6's two
+  judgement calls ("might not think of", "obvious to a first-timer") split the judge and me in
+  every round; D2 reached its target only after it went literal.
+- **Change**: D-016 gains a literal tip test (new, specific, complete, on this problem; D6
+  passes if at most one tip is weak). `prompts/judge/v9.yaml` is v8 with D6 rewritten to that
+  test; nothing else changes.
+- **Order**: I re-check D6 on all 60 labels under the literal test first, then v9 runs, so no
+  v9 output is seen before labelling. I had already read v8's D6 reasons on holdout items 018,
+  023, 048 and 054; accepted as a small bias.
+- **Hypothesis**: with both of us applying the same four tests, D6 agreement reaches >= 80% on
+  tune and holdout, with D1-D5 within noise of v8.
+- **Refuted if**: D6 stays below 80% on either split, or any other dimension drops by 3 or more
+  items on tune.
+- **If it holds**: v9 replaces v8 as `TRUSTED_JUDGE` and D-017's D6 exception is withdrawn.
 
