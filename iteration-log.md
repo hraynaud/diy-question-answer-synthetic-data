@@ -11,7 +11,7 @@
 | 6 | A | Judge `v7`: v6 + tools/safety overlap is not a repeat (D6) | 77% (D6, tune; rerun 77%) | 88% judge / 83% human | Keep |
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
 | 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Superseded by v10 |
-| 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | pending | pending | pending |
+| 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout) | 95% judge / 93% human | Pending: refuted on holdout D6 and tune overshoot |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -728,4 +728,17 @@
 - **Refuted if**: D6 stays below 80% on either split, or v10 fails 3 or more tune items I pass
   on D6, or any other dimension drops by 3 or more items on tune.
 - **If it holds**: v10 replaces v8 as `TRUSTED_JUDGE` and D-017's D6 exception is withdrawn.
+- **Result** (before any label correction):
+  - D6 agreement: tune 84% (fails caught 23/27, passes kept 15/18; v9 78%); holdout 73% (9/10,
+    2/5; v9 67%).
+  - Of the 14 items v9 missed, v10 fails 9 (029, 030, 035, 040, 049, 050, 051, 052, 058). It
+    still passes 002, 004, 011, 013, 041.
+  - It now fails 6 items I pass: tune 024, 028, 043; holdout 021, 025, 039. Its reasons apply
+    the new "repeat with a reason is not new" rule (025: the trim-head screw tip repeats the
+    tools list, the same pattern as 050).
+  - Other dimensions within noise: D1 tune 91%, holdout 87%; D2 tune 96%, holdout 93%; D3-D5
+    unchanged.
+  - Prediction refuted as stated: holdout D6 is below 80%, and v10 fails exactly 3 tune items I
+    pass. My holdout labels were made before the amendment, so some of the 6 may be label
+    misses under it rather than judge errors; that needs a re-check, logged separately.
 
