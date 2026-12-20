@@ -29,7 +29,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 002 (plumbing)
 
@@ -57,7 +57,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 003 (electrical)
 
@@ -85,7 +85,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | N | Y |
 
 ## 004 (hvac)
 
@@ -111,7 +111,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 005 (general)
 
@@ -140,7 +140,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 006 (appliance)
 
@@ -166,7 +166,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 007 (plumbing)
 
@@ -194,7 +194,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 008 (electrical)
 
@@ -222,7 +222,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | N | Y |
 
 ## 009 (hvac)
 
@@ -252,7 +252,7 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 010 (general)
 
@@ -278,4 +278,4 @@ D3 tool realism, D4 scope appropriateness, D5 context clarity as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
