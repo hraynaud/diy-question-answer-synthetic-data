@@ -12,7 +12,7 @@
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
 | 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Superseded by v10 |
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
-| B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | pending | pending |
+| B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%) | Keep (D3–D5 hand-check pending) |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -780,5 +780,16 @@
   within noise of the baseline. The overall failure rate falls only a little, because D1 (27%)
   and D6 (37%) still fail most items.
 - **Refuted if**: D2 stays below 80%, or another dimension's pass rate drops by 10 points or
-  more.
+  more.- **Result** (`gen-v2-safety-harm`, 60 items, gate passed all 60, 12 per category; judge v10):
+  - D2 pass 32% -> 100%; electrical D2 0% -> 100%. Sampled electrical safety texts name shock,
+    electrocution, fire, arc burns and falls.
+  - Other dimensions: D1 27% -> 20% (-7 points), D3 100%, D4 98%, D5 100%, D6 37% -> 33%.
+  - Failure rate 95% -> 90% (overall pass 5% -> 10%). Target (<= 18%) not met.
+  - `iterate b`: every category now 8-17% overall; four are worst on D1 (17%), electrical on
+    D6 (25%).
+  - Prediction held: D2 >= 80% everywhere, no dimension down 10 points or more, small overall
+    gain.
+- **Hand-check**: D3-D5 on 10 items (two per category) in
+  `docs/runs/gen-v2-safety-harm-d3d5-check.md`.
+- **Decision**: keep v2-safety-harm, subject to the hand-check. Next: B2 (D1 terms and tools).
 
