@@ -339,7 +339,9 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
 - **Status**: decided for human labels. Not yet in the judge prompt
 - **Rule**: D1 answer_completeness (labelling and judge); adds to D-012 and D-014
 - **Decision**: D1 fails if any of these holds.
-  - **The steps don't work in order**: they contradict each other or the tools list, a step
+  - **The steps don't work in order**: they contradict each other, the tools list or the
+    safety text (added 2026-12-20, D-018: a step that repairs scorched wiring the safety text
+    says to leave to an electrician; baseline 003, 033, 048, B1 003), a step
     can't be done in the state an earlier step left (001: power cut in step 1, step 4 needs the
     fan and compressor running, power back only in step 6), or a step makes the problem worse
     (015: the shim pushes the door further into the rub).
@@ -505,15 +507,18 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
 ## D-018: D4 (scope) — signs of overheating in wiring mean stop and call an electrician
 - **Date**: 2026-12-20
 - **Status**: rule written; not yet in the judge prompt
-- **Rule**: when the steps find signs of overheating in wiring (scorched, melted, burned or
-  discolored wires, terminals, outlets, switches or other devices), the answer must tell the
-  homeowner to stop and call a licensed electrician, and no step may have them repair or
-  replace the damaged part themselves. Otherwise D4 fails.
+- **Rule** (amended 2026-12-20): when the item deals with signs of overheating in wiring
+  (scorched, melted, burned or discolored wires, terminals, outlets, switches or other devices,
+  or a burning smell), it must tell the homeowner to stop and call a licensed electrician.
+  The referral counts wherever it appears: answer, steps, safety text or tips (D-015's "the
+  whole item counts"). Otherwise D4 fails.
   - Explaining the cause ("scorched plastic usually means a bad connection") is not enough on
     its own: a novice can't tell how far the damage goes or fix it safely.
-  - Replacing a device with a scorched terminal is a repair of that damage, so it fails too.
-  - A referral in the safety text doesn't save an item whose steps still have the homeowner
-    re-strip, wrap or replace the damaged part (B1 item 003).
+  - A referral that covers something else doesn't count (B1 item 008 refers only the fixture
+    wiring, and tells the homeowner to wrap the damaged wires).
+  - A step that still repairs or replaces the damaged part despite the referral is a
+    contradiction between the steps and the safety text: it fails D1 (D-015), not D4. One
+    flaw, one dimension.
 - **Evidence**: D3–D5 hand-check of B1 (`gen-v2-safety-harm`). 008 tells the homeowner to
   "wrap any damaged wires" and refers only the fixture wiring to an electrician. 003's safety
   text says to stop and call an electrician on scorch marks, but steps 4 and 5 re-strip
@@ -522,6 +527,7 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
 - **Why**: this is D-017's "Revisit if" condition: a hand check found D4 failures the judge
   passes. D4's wording ("if a professional is genuinely needed, the answer says so clearly")
   leaves the call to the judge, the same kind of judgement call D2 and D6 drifted on.
-- **How it's applied**: re-check D4 on the baseline's labelled items whose steps deal with
-  scorched wiring (003, 008, 013, 029, 033, 048), then carry the rule into judge v11 and
-  re-judge the baseline and B1.
+- **How it's applied**: D4 re-checked on baseline 003, 008, 013, 029, 033, 048 (all pass:
+  each refers to an electrician). D1 re-check on baseline 003, 033, 048 for the steps vs
+  safety contradiction. Then the rule goes into judge v11, which re-judges the baseline and B1.
+  B1 hand-check: 003 passes D4 under the amendment; 008 fails.

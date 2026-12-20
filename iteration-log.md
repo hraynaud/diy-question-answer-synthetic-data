@@ -12,7 +12,7 @@
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
 | 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Superseded by v10 |
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
-| B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%) | Keep; hand-check found 2 D4 fails the judge passed (D-018) |
+| B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -790,9 +790,11 @@
   - Prediction held: D2 >= 80% everywhere, no dimension down 10 points or more, small overall
     gain.
 - **Hand-check**: D3-D5 on 10 items (two per category) in
-  `docs/runs/gen-v2-safety-harm-d3d5-check.md`. Result: 003 and 008 fail D4 (scorched wiring
-  handled as DIY, no stop-and-call-an-electrician); the other 8 pass D3-D5. Judge v10 passed
-  both on D4, which meets D-017's "Revisit if": rule D-018 written; judge v11 to follow.
+  `docs/runs/gen-v2-safety-harm-d3d5-check.md`. Result: 008 fails D4 (scorched wiring handled as
+  DIY; the only referral is for the fixture wiring); the other 9 pass D3-D5. 003 first failed
+  D4, then passed under D-018's amendment (its safety text refers; its repair steps are a D1
+  contradiction under D-015). Judge v10 passed
+  it on D4, which meets D-017's "Revisit if": rule D-018 written; judge v11 to follow.
   Wording note on 003 ("nothing plugs in" for a dead outlet): passed D5, no rule yet.
 - **Decision**: keep v2-safety-harm, subject to the hand-check. Next: B2 (D1 terms and tools).
 
