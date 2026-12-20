@@ -807,7 +807,9 @@
   electrician referral, anywhere in the item, when it deals with overheated wiring; D1 counts a
   step that contradicts the safety text. Nothing else changes.
 - **Labels**: D4 re-checked on baseline 003, 008, 013, 029, 033, 048 (all pass). D1 re-check
-  on 033 (003 and 048 already fail D1).
+  on 033 (003 and 048 already fail D1): 033 pass to fail. The answer says to call an
+  electrician on burn marks, step 4 trims burned wire and installs a new switch, and the
+  safety text says not to use the switch and to call an electrician.
 - **Hypothesis**: on the baseline, v11 agrees with my D1 and D4 labels at least as well as v10
   (D4 100% tune / 87% holdout), with D2, D3, D5, D6 within noise. On B1, v11 fails 008 on D4.
 - **Refuted if**: D4 or D1 agreement on the baseline drops below 80% on either split, or v11
