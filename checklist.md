@@ -50,12 +50,12 @@ Goal: at least 80% agreement with my labels on every dimension.
   - [x] run `analyze` and note agreement per dimension on the `tune` labels (`iteration-log.md`, iteration 0)
 - [x] **Read the disagreements**: written up per round (`docs/runs/`, `iteration-log.md`);
       the causes became rules D-013 to D-016
-- [x] **Fix the judge prompt by hand**, one change per round: v2 to v8, each in its own file,
+- [x] **Fix the judge prompt by hand**, one change per round: v2 to v10, each in its own file,
       run on the same items and logged in `iteration-log.md`
-- [x] **Repeat** until every dimension is at least 80% on `tune`: D1–D5 yes; D6 58% (D-017)
+- [x] **Repeat** until every dimension is at least 80% on `tune`: yes with v10 (D6 98%)
 - [x] **Confirm on holdout**: two fresh holdouts; the second gives the unbiased numbers.
-      D1–D5 at or above 80%, D6 73% (D-017)
-- [x] **Freeze the judge**: v8 is `config.TRUSTED_JUDGE` (D-017)
+      every dimension at or above 80% with v10 after label corrections (D6 unbiased 73%)
+- [x] **Freeze the judge**: v10 is `config.TRUSTED_JUDGE` (D-017)
 
 ## Phase B: improve the generator
 

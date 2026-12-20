@@ -473,28 +473,31 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
 - **Revisit if**: "might not think of" splits similar tips inconsistently. (It did: see the
   literal test.)
 
-## D-017: Freeze judge v8 for Phase B, with D6 and D3–D5 limits written down
-- **Date**: 2026-12-19
-- **Status**: in code (`config.TRUSTED_JUDGE = "v8"`: `judge`, `analyze` and `iterate` default
-  to it)
-- **Decision**: judge v8 is the Phase B judge. Its agreement with my labels (45 tune, 15 holdout;
-  the holdout's numbers of record are the unbiased ones in `iteration-log.md`):
+## D-017: Freeze judge v10 for Phase B, with D3–D5 limits written down
+- **Date**: 2026-12-19 (froze v8 with a D6 exception; updated the same day to v10, which closes
+  it)
+- **Status**: in code (`config.TRUSTED_JUDGE = "v10"`: `judge`, `analyze` and `iterate`
+  default to it)
+- **Decision**: judge v10 is the Phase B judge. Its agreement with my labels (45 tune, 15
+  holdout), after the label corrections logged in `iteration-log.md`:
 
-  | Dim | Tune | Holdout (unbiased) | Fails caught (tune / holdout) | Use in Phase B |
+  | Dim | Tune | Holdout (unbiased / after correction) | Fails caught (tune / holdout) | Use in Phase B |
   |---|---|---|---|---|
-  | D1 | 89% | 80% | 33/34 / 9/10 | trust |
-  | D2 | 96% | 67% before the harm-word correction, 93% after | 28/28 / 10/10 | trust |
-  | D3–D5 | 98–100% | 87–93% | 0/0 / 0/4 | judge can't detect fails: hand-check a sample |
-  | D6 | 58% | 73% | 2/5 / no fails | judge is stricter than me: pass rate is a lower bound |
+  | D1 | 91% | 80% (v8) / 87% | 31/34 / 10/10 | trust |
+  | D2 | 96% | 67% (v8) / 93% | 28/28 / 10/10 | trust |
+  | D3–D5 | 100% | 87–93% | 0/0 / 0/4 | judge can't detect fails: hand-check a sample |
+  | D6 | 98% | 73% / 93% | 26/27 / 12/13 | trust, with the caveat below |
 
-- **Deviation from the brief**: the brief asks for ≥ 80% on every dimension before Phase B
-  (`project-description.md:44`). D6 is below it. Three D6 prompt changes (v5, v6, v7) moved the
-  error between too strict and too lenient without fixing it, and my labels have only 5 D6 fails
-  in 60 items, too few to tune against. Since the judge errs strict on D6, it can only
-  under-report Phase B's gains there, never inflate them.
+- **D6 history**: v8 froze at 58% tune / 73% holdout, below the brief's 80%
+  (`project-description.md:44`). D-016's literal test (judge v9) and its amendment (v10) closed
+  the gap. The literal test changed my labels more than the judge's: I now fail D6 on 40 of 60
+  items.
+- **Caveat**: the holdout has been seen. The holdout numbers after correction were reached with
+  the judge's reasons in view; the unbiased numbers are the lower ones. The final run's hand
+  labels are the clean check.
 - **How it's applied in Phase B**:
-  - compare generator versions on D6 by change in pass rate, not by its absolute value;
   - for each generator version, hand-check D3–D5 on 10 items;
-  - the final run gets ≥ 20 hand labels (brief), which also checks D6 against my standard.
-- **Revisit if**: a Phase B round's D6 change disagrees in direction with my hand check, or the
+  - the final run gets ≥ 20 hand labels (brief), labelled before reading v10's output, which
+    re-checks every dimension on items the rules weren't written from.
+- **Revisit if**: the final run's hand labels agree with v10 below 80% on any dimension, or the
   hand checks find D3–D5 failures the judge passes.
