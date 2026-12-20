@@ -12,6 +12,7 @@
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
 | 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Superseded by v10 |
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
+| B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -763,4 +764,21 @@
 - **Decision**: keep v10. Every dimension meets 80% on tune and holdout after correction;
   `config.TRUSTED_JUDGE` is now v10 and D-017's D6 exception is withdrawn. Caveat: the holdout
   D6 figure of record is 73% unbiased; 93% is after corrections made with v10's reasons in view.
+
+### Iteration B1: generator names the harm in every precaution
+- **Date**: 2026-12-19
+- **Baseline** (`gen-v1.1-baseline`, judge v10): failure rate 95% (overall pass 5%). D2 pass
+  32%. `iterate b`: electrical 0% overall, worst on D2 (0%); general 0%, hvac 0%, plumbing 8%,
+  appliance 17%, all worst on D1.
+- **Change**: `prompts/generator/v2-safety-harm.yaml` is v1.1-baseline plus one instruction:
+  pair each precaution in safety_info with its harm in plain words (D-013's harm list), name the
+  harm not the substance, cover hazards the steps create, keep part damage in tips. Nothing
+  else changes.
+- **Run**: `gen-v2-safety-harm`: `generate` (60 items), `gate`, `judge` (v10), `analyze
+  --compare-to gen-v1.1-baseline`, `iterate b`; hand-check D3-D5 on 10 items.
+- **Hypothesis**: D2 pass rate rises from 32% to >= 80%, electrical D2 included, with D1, D3-D6
+  within noise of the baseline. The overall failure rate falls only a little, because D1 (27%)
+  and D6 (37%) still fail most items.
+- **Refuted if**: D2 stays below 80%, or another dimension's pass rate drops by 10 points or
+  more.
 

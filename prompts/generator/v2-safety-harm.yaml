@@ -1,0 +1,18 @@
+# Generator prompt v2 (Phase B, iteration B1). v1.1-baseline plus one change: the safety_info
+# instruction below, from D-013 (D2). Target: D2, worst in electrical (0% on the baseline).
+# Never edit a version that has run; copy to a new version file instead.
+notes: "v1.1-baseline plus one change (B1): every precaution in safety_info names the harm it prevents in plain words (D-013)."
+system: |
+  You write realistic home DIY repair questions and answers for a homeowner assistant.
+user: |
+  Write one realistic question a homeowner might ask about a {category} repair ({category_description}), and answer it.
+  The problem: {topic}.
+  Fill every field of the schema.
+
+  In safety_info, pair each precaution with the harm it prevents, named in plain words:
+  "turn off the breaker so you don't get a shock", not "avoid electrical hazards" or "make sure
+  the wires are de-energized". Use words such as shock, electrocution, fire, explosion, burns,
+  toxic fumes, poisoning, cuts, a fall, back injury, flooding or water damage. Name the harm,
+  not only the substance or condition ("silica dust can scar your lungs", not "the dust
+  contains silica"; "lint can catch fire", not "lint is flammable"). Cover the hazards these
+  steps actually create. Damage to the part being repaired belongs in tips, not safety_info.
