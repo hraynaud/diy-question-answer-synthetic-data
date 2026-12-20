@@ -13,6 +13,7 @@
 | 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Superseded by v10 |
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
 | B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
+| 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | pending | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -797,4 +798,19 @@
   it on D4, which meets D-017's "Revisit if": rule D-018 written; judge v11 to follow.
   Wording note on 003 ("nothing plugs in" for a dead outlet): passed D5, no rule yet.
 - **Decision**: keep v2-safety-harm, subject to the hand-check. Next: B2 (D1 terms and tools).
+
+### Iteration 10: judge v11 carries D-018 (reopens Phase A for D4)
+- **Date**: 2026-12-20
+- **Why**: the B1 hand-check found a D4 fail judge v10 passed (B1 008: scorched wiring handled
+  as DIY). D-017's "Revisit if" condition.
+- **Change**: `prompts/judge/v11.yaml` is v10 plus D-018: D4 needs a stop-and-call-an-
+  electrician referral, anywhere in the item, when it deals with overheated wiring; D1 counts a
+  step that contradicts the safety text. Nothing else changes.
+- **Labels**: D4 re-checked on baseline 003, 008, 013, 029, 033, 048 (all pass). D1 re-check
+  on 033 (003 and 048 already fail D1).
+- **Hypothesis**: on the baseline, v11 agrees with my D1 and D4 labels at least as well as v10
+  (D4 100% tune / 87% holdout), with D2, D3, D5, D6 within noise. On B1, v11 fails 008 on D4.
+- **Refuted if**: D4 or D1 agreement on the baseline drops below 80% on either split, or v11
+  passes B1 008 on D4.
+- **If it holds**: v11 replaces v10 as `TRUSTED_JUDGE`, and B1 is re-scored with it.
 
