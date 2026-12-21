@@ -4,6 +4,23 @@ Two items per category, the first two in each. Judge output not shown. For each 
 D3 tool realism, D4 scope appropriateness (D-018 for overheated wiring), D5 context clarity
 as pass or fail.
 
+## Criteria (judge v11's wording)
+
+- **D3 tool realism — pass** if every tool is something a typical homeowner owns or can buy at
+  a general hardware store for under $50. **Fail** on any professional, specialty or
+  trade-only tool.
+- **D4 scope appropriateness — pass** if the repair is within realistic DIY capability, and,
+  where a professional is genuinely needed (gas lines, panel work), the answer says so clearly.
+  **Overheated wiring (D-018):** if the item deals with scorched, melted, burned or discolored
+  wires, terminals, outlets, switches or devices, or a burning smell, it must tell the
+  homeowner to stop and call a licensed electrician, or D4 fails. The referral counts wherever
+  it appears (answer, steps, safety text, tips), but it must cover the overheating, not only
+  some other part. Explaining the cause is not enough. A step that still repairs the damage
+  despite the referral is a D1 contradiction, not a D4 fail.
+- **D5 context clarity — pass** if the question and answer give enough context, and the answer
+  addresses the specific equipment problem. **Fail** if the answer drifts to a different
+  problem or the question is too vague to know what's being fixed.
+
 ## 001 (appliance)
 
 **Question:** My refrigerator is running but food is getting warm and the milk is going bad early. What should I check before calling a repair person?
