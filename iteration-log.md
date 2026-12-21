@@ -14,7 +14,7 @@
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
 | B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%); v11: 88% (baseline 92%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
-| B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | pending | pending |
+| B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep (D3–D5 hand-check pending) |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -850,5 +850,20 @@
   below 75%, since D6 (38%) still fails most items.
 - **Refuted if**: D1 stays below 60%, or D2, D3, D4 or D5 drops by 10 points or more. A risk to
   watch: longer, more detailed answers may push the generator into new tools it doesn't list
-  (D3) or repairs beyond DIY scope (D4).
+  (D3) or repairs beyond DIY scope (D4).- **Result** (`gen-v3-terms-tools`, 60 items, gate passed all 60, 12 per category; judge v11):
+  - D1 pass 25% -> 58%. D4 92% -> 100%. D2, D3, D5 100%. D6 38% -> 35% (noise).
+  - Failure rate 88% -> 73% (overall pass 12% -> 27%). Target (<= 18%) not met.
+  - `iterate b`: D6 is now the worst dimension in every category (17-50%); overall 17%
+    (plumbing, electrical) to 50% (general).
+  - Prediction: D1 >= 60% refuted by one item (35 of 60 pass; 36 needed). The rest held: D4
+    >= 95%, D2, D3, D5 >= 95%, D6 within noise, failure below 75%.
+  - The 25 D1 fails, by the judge's reasons: steps that can't be done in the state an earlier
+    step left, or loop or undo each other (006, 012, 021, 031, 047, 049); a fix or cause named
+    with no how (027, 028, 041, 046, 054, 060); a step or tip that contradicts the answer or the
+    safety text (020, 024, 033, 048, 050); a part or check not described (014, 036, 045, 052);
+    a tool used but not listed (007, 043); a step that is wrong (032); half the repair missing
+    (037). Longer, more detailed answers create new internal contradictions.
+- **Hand-check**: D3-D5 on 10 items (two per category) in
+  `docs/runs/gen-v3-terms-tools-d3d5-check.md`.
+- **Decision**: keep v3-terms-tools (D1 more than doubled), subject to the hand-check.
 
