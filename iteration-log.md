@@ -15,6 +15,7 @@
 | B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%); v11: 88% (baseline 92%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep (D3–D5 hand-check pending) |
+| B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -866,4 +867,20 @@
 - **Hand-check**: D3-D5 on 10 items (two per category) in
   `docs/runs/gen-v3-terms-tools-d3d5-check.md`.
 - **Decision**: keep v3-terms-tools (D1 more than doubled), subject to the hand-check.
+
+### Iteration B3: generator writes tips that pass D-016's literal test (D6)
+- **Date**: 2026-12-21
+- **Starting point** (`gen-v3-terms-tools`, judge v11): failure 73%, overall pass 27%. D1 58%,
+  D2-D5 100%, D6 35% (worst in every category, 17-50%).
+- **Change**: `prompts/generator/v4-tips.yaml` is v3-terms-tools plus one tips block: each tip
+  must be new (no repeat with a reason added), specific, complete (checks and match-the-part
+  tips say how) and on the problem; drop tips that fail; three or four good tips beat more.
+  Nothing else changes.
+- **Run**: `gen-v4-tips`: `generate`, `gate`, `judge` (v11), `analyze --compare-to
+  gen-v3-terms-tools`, `iterate b`; hand-check D3-D5 on 10 items.
+- **Hypothesis**: D6 rises from 35% to >= 70%, well beyond its noise (about 12 points). D1 stays
+  within 10 points of 58% (tips count toward D1 under D-015). D2-D5 stay >= 95%. Failure rate
+  falls below 55%, since D1 (58%) becomes the main cause of failure.
+- **Refuted if**: D6 stays below 70%, or D1 drops more than 10 points, or D2-D5 drop 10 points
+  or more.
 

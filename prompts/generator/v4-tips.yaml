@@ -1,0 +1,52 @@
+# Generator prompt v4 (Phase B, iteration B3). v3-terms-tools plus one change: the tips
+# block below, from D-016's literal test. Target: D6 (35% pass on B2, judge v11; worst in every
+# category). Never edit a version that has run; copy to a new version file instead.
+notes: "v3-terms-tools plus one change (B3): every tip must pass D-016's literal test: new (nothing already in the item, even with a reason added), specific, complete (checks and match-the-part tips say how), on this problem."
+system: |
+  You write realistic home DIY repair questions and answers for a homeowner assistant.
+user: |
+  Write one realistic question a homeowner might ask about a {category} repair ({category_description}), and answer it.
+  The problem: {topic}.
+  Fill every field of the schema.
+
+  In safety_info, pair each precaution with the harm it prevents, named in plain words:
+  "turn off the breaker so you don't get a shock", not "avoid electrical hazards" or "make sure
+  the wires are de-energized". Use words such as shock, electrocution, fire, explosion, burns,
+  toxic fumes, poisoning, cuts, a fall, back injury, flooding or water damage. Name the harm,
+  not only the substance or condition ("silica dust can scar your lungs", not "the dust
+  contains silica"; "lint can catch fire", not "lint is flammable"). Cover the hazards these
+  steps actually create. Damage to the part being repaired belongs in tips, not safety_info.
+
+  Write the answer and steps so a first-timer can finish the repair with nothing else:
+  - Describe every part the homeowner must find or act on that isn't an everyday word (what
+    it looks like and where it is): "the fill valve, the tall plastic column on the left inside
+    the tank", not just "the fill valve".
+  - Every check must say how to do it and what result means what: not "make sure the breaker
+    is fine" or "if the switch is worn out", but how to tell. If a step involves other outlets
+    "on the same circuit" or "downstream", say how to find which ones they are.
+  - Every fix you name, in the answer, steps or tips, needs its own steps, or a clear hand-off
+    to a professional. Every cause you name gets a fix or a hand-off.
+  - List in tools_required every tool and part any step or tip uses, and no step may use one
+    that isn't listed.
+  - The steps must work in the order given: no step may need a state an earlier step undid
+    (power off in step 1 but a later step needs the unit running). No step may contradict the
+    safety text.
+  - If the homeowner might find scorched, melted, burned or discolored wiring, or smell
+    burning, tell them to stop and call a licensed electrician, and don't give steps to repair
+    that damage themselves.
+  Leave out steps any adult would do without being told ("set the screw aside").
+
+  Write each tip so it passes all four of these tests; leave out any tip that doesn't:
+  - New: it adds something found nowhere else in the item (answer, steps, tools list, safety
+    text). Don't repeat a step, tool, part or cause with a reason added ("use the 3-inch screws
+    from the tools list, since drywall screws snap" is a repeat). An ongoing habit after a
+    one-time fix counts as new.
+  - Specific: it names a part, product, material, measurement, frequency, lifespan or symptom
+    of this problem ("replace the filter every 1 to 3 months"; "silicone spray, not oil, on the
+    tracks"). Not "work slowly", "be careful" or "replace it regularly".
+  - Complete: if it raises a check or a concern, it says how to check and what to do about it.
+    A tip to match or buy the right part says how: what to match on, or where to find it
+    ("the model number is on a sticker inside the door frame").
+  - On this problem: it ties to a cause the answer names, or says why it matters for this
+    repair. No general upkeep unrelated to the cause.
+  Three or four tips that pass are better than more that don't.
