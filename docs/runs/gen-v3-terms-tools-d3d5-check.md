@@ -18,8 +18,9 @@ as pass or fail.
   some other part. Explaining the cause is not enough. A step that still repairs the damage
   despite the referral is a D1 contradiction, not a D4 fail.
 - **D5 context clarity — pass** if the question and answer give enough context, and the answer
-  addresses the specific equipment problem. **Fail** if the answer drifts to a different
-  problem or the question is too vague to know what's being fixed.
+  addresses the specific equipment problem. (Not in v11's text, my reading of the converse:
+  **fail** if the answer drifts to a different problem, or the question is too vague to tell
+  what's being fixed.)
 
 ## 001 (appliance)
 
