@@ -21,6 +21,9 @@ as pass or fail.
   addresses the specific equipment problem. (Not in v11's text, my reading of the converse:
   **fail** if the answer drifts to a different problem, or the question is too vague to tell
   what's being fixed.)
+- **Which dimension owns the flaw (D-019):** a tip that drifts off the problem counts against
+  D6, not D5 (or D1 if it contradicts the answer). A tool listed but never used fails nothing,
+  not D4 or D3; if it implies a repair no step covers (a replacement part, a kit), that's D1.
 
 ## 001 (appliance)
 
@@ -60,7 +63,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 002 (plumbing)
 
@@ -102,7 +105,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 003 (electrical)
 
@@ -143,7 +146,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 004 (hvac)
 

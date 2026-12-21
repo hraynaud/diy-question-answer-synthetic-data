@@ -538,3 +538,22 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   (agreement 98% -> 82%). Treat a D6 change of about 7 items (12 points) between runs as noise:
   in Phase B, a D6 change smaller than that doesn't count as an effect.
 
+
+## D-019: Off-topic tips and unused tools don't fail D5 or D4
+- **Date**: 2026-12-21
+- **Status**: hand-labelling rule for the Phase B hand-checks; judge v11 is unchanged (its D5
+  and D4 text doesn't mention tips or unused tools, and it passes D3–D5 on every Phase B item)
+- **Rule**: D5 (context clarity), D4 (scope appropriateness)
+- **Decision**:
+  - **A tip that drifts off the problem** counts against D6 (D-016's "on this problem" test), not
+    D5. D5 fails only if the answer and steps drift from the stated problem, or the question is
+    too vague to tell what's being fixed. If the tip contradicts the answer (another cause, a fix
+    the steps rule out), it fails D1 (D-015).
+  - **A tool listed but never used** (in the answer, steps, safety text or tips, with no "only
+    if" note) fails nothing by itself: a stray flashlight doesn't make the repair out of scope,
+    the tool unrealistic or the answer incomplete. If the tool implies a repair no step covers
+    (a replacement part, a kit), it's D-015's "fix with no how" and fails D1.
+  - Both follow D-018's "one flaw, one dimension".
+- **Evidence**: questions raised while preparing the B2 and B3 D3–D5 hand-checks. B3's D1 fails
+  include tools-list entries for parts no step installs (019, 027, 040, 056).
+- **Revisit if**: the final run's hand labels disagree with the judge on D5 because of tips.
