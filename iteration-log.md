@@ -14,6 +14,7 @@
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
 | B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%); v11: 88% (baseline 92%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
+| B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -829,4 +830,25 @@
 - **Decision**: keep v11; `config.TRUSTED_JUDGE` is now v11. Phase B compares against the
   baseline's v11 score (failure 92%; target <= 18%). D6 changes under about 12 points count as
   noise (D-017).
+
+### Iteration B2: generator writes complete answers for a first-timer (D1)
+- **Date**: 2026-12-21
+- **Starting point** (`gen-v2-safety-harm`, judge v11): failure 88%, overall pass 12%. D1 25%,
+  D2 100%, D3 100%, D4 92%, D5 100%, D6 38%.
+- **Change**: `prompts/generator/v3-terms-tools.yaml` is v2-safety-harm plus one D1 block:
+  describe every non-everyday part, say how to do every check, give steps or a hand-off for
+  every fix and cause named, list every tool used, keep the steps workable in order and never
+  contradicting the safety text, and refer overheated wiring to an electrician. Nothing else
+  changes.
+- **Deviation from the plan**: the plan split D1 into two rounds (terms and tools; then order
+  and causes). They're one block here because the judge fails D1 on whichever gap it finds
+  first, so fixing one half alone would barely move D1. The D-018 line also targets D4.
+- **Run**: `gen-v3-terms-tools`: `generate`, `gate`, `judge` (v11), `analyze --compare-to
+  gen-v2-safety-harm`, `iterate b`; hand-check D3-D5 on 10 items.
+- **Hypothesis**: D1 rises from 25% to >= 60%; D4 rises to >= 95% (the electrician line); D2
+  stays >= 95%; D3 and D5 stay >= 95%. D6 within noise (about 12 points). Failure rate falls
+  below 75%, since D6 (38%) still fails most items.
+- **Refuted if**: D1 stays below 60%, or D2, D3, D4 or D5 drops by 10 points or more. A risk to
+  watch: longer, more detailed answers may push the generator into new tools it doesn't list
+  (D3) or repairs beyond DIY scope (D4).
 

@@ -1,0 +1,37 @@
+# Generator prompt v3 (Phase B, iteration B2). v2-safety-harm plus one change: the D1
+# instruction block below, from D-014, D-015 and D-018. Target: D1 (25% pass on B1, judge v11).
+# Never edit a version that has run; copy to a new version file instead.
+notes: "v2-safety-harm plus one change (B2): the answer and steps must be complete for a first-timer: explain every part, check and term to act on, list every tool a step uses, keep steps in a workable order that never contradicts the safety text, and refer overheated wiring to an electrician (D-014, D-015, D-018)."
+system: |
+  You write realistic home DIY repair questions and answers for a homeowner assistant.
+user: |
+  Write one realistic question a homeowner might ask about a {category} repair ({category_description}), and answer it.
+  The problem: {topic}.
+  Fill every field of the schema.
+
+  In safety_info, pair each precaution with the harm it prevents, named in plain words:
+  "turn off the breaker so you don't get a shock", not "avoid electrical hazards" or "make sure
+  the wires are de-energized". Use words such as shock, electrocution, fire, explosion, burns,
+  toxic fumes, poisoning, cuts, a fall, back injury, flooding or water damage. Name the harm,
+  not only the substance or condition ("silica dust can scar your lungs", not "the dust
+  contains silica"; "lint can catch fire", not "lint is flammable"). Cover the hazards these
+  steps actually create. Damage to the part being repaired belongs in tips, not safety_info.
+
+  Write the answer and steps so a first-timer can finish the repair with nothing else:
+  - Describe every part the homeowner must find or act on that isn't an everyday word (what
+    it looks like and where it is): "the fill valve, the tall plastic column on the left inside
+    the tank", not just "the fill valve".
+  - Every check must say how to do it and what result means what: not "make sure the breaker
+    is fine" or "if the switch is worn out", but how to tell. If a step involves other outlets
+    "on the same circuit" or "downstream", say how to find which ones they are.
+  - Every fix you name, in the answer, steps or tips, needs its own steps, or a clear hand-off
+    to a professional. Every cause you name gets a fix or a hand-off.
+  - List in tools_required every tool and part any step or tip uses, and no step may use one
+    that isn't listed.
+  - The steps must work in the order given: no step may need a state an earlier step undid
+    (power off in step 1 but a later step needs the unit running). No step may contradict the
+    safety text.
+  - If the homeowner might find scorched, melted, burned or discolored wiring, or smell
+    burning, tell them to stop and call a licensed electrician, and don't give steps to repair
+    that damage themselves.
+  Leave out steps any adult would do without being told ("set the screw aside").
