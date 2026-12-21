@@ -15,7 +15,7 @@
 | B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%); v11: 88% (baseline 92%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep (D3–D5 hand-check pending) |
-| B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | pending | pending |
+| B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep (D3–D5 hand-check pending) |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -883,4 +883,19 @@
   falls below 55%, since D1 (58%) becomes the main cause of failure.
 - **Refuted if**: D6 stays below 70%, or D1 drops more than 10 points, or D2-D5 drop 10 points
   or more.
+- **Result** (judge v11): hypothesis holds. D6 35% -> 85% (+50, about four times its noise).
+  D1 58% -> 52% (-6, inside the 10-point allowance). D2-D5 100%. Failure rate 73% -> 53%,
+  overall pass 47%. Electrical is the worst category (25% overall); D1 is now the worst
+  dimension in every category.
+- **D1 fail reasons** (29 items, from v11's reasons):
+  - Steps don't work in the state earlier steps left (11): 004, 006, 008, 015, 017, 018, 021,
+    029, 031, 037, 057. Typical: an unplugged appliance is run, a breaker is found by watching a
+    fan that an earlier step switched off, a door is "closed" after it was removed.
+  - A fix is named with no steps (11): 003, 007, 017, 026, 030, 032, 038, 045, 052, 056, 027.
+    Several come from the new tips or from "buy only if" tools-list entries (003, 019, 040, 056):
+    a tip or tool suggests a replacement that no step covers.
+  - Parts of the item contradict each other (7): 013, 019, 023, 025, 033, 040, plus 027.
+  - A part named without saying what or where it is (3): 027, 028, 052.
+- **Hand-check**: `docs/runs/gen-v4-tips-d3d5-check.md` (items 001-010), pending.
+- **Next**: B4 targets D1 step state and order, the largest group.
 
