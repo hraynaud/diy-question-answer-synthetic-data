@@ -894,7 +894,8 @@
   - A fix is named with no steps (11): 003, 007, 017, 026, 030, 032, 038, 045, 052, 056, 027.
     Several come from the new tips or from "buy only if" tools-list entries (003, 019, 040, 056):
     a tip or tool suggests a replacement that no step covers.
-  - Parts of the item contradict each other (7): 013, 019, 023, 025, 033, 040, plus 027.
+  - Parts of the item contradict each other (7): 010, 013, 019, 023, 025, 033, 040. Some items
+    fall in two groups (017, 027).
   - A part named without saying what or where it is (3): 027, 028, 052.
 - **Hand-check**: `docs/runs/gen-v4-tips-d3d5-check.md` (items 001-010), pending.
 - **Next**: B4 targets D1 step state and order, the largest group.
