@@ -539,11 +539,11 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   in Phase B, a D6 change smaller than that doesn't count as an effect.
 
 
-## D-019: Off-topic tips and unused tools don't fail D5 or D4
+## D-019: Off-topic tips don't fail D5; unused tools don't fail D3 or D4
 - **Date**: 2026-12-21
 - **Status**: hand-labelling rule for the Phase B hand-checks; judge v11 is unchanged (its D5
   and D4 text doesn't mention tips or unused tools, and it passes D3–D5 on every Phase B item)
-- **Rule**: D5 (context clarity), D4 (scope appropriateness)
+- **Rule**: D5 (context clarity), D3 (tool realism), D4 (scope appropriateness)
 - **Decision**:
   - **A tip that drifts off the problem** counts against D6 (D-016's "on this problem" test), not
     D5. D5 fails only if the answer and steps drift from the stated problem, or the question is
