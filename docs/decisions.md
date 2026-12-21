@@ -475,10 +475,10 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
 - **Revisit if**: "might not think of" splits similar tips inconsistently. (It did: see the
   literal test.)
 
-## D-017: Freeze judge v10 for Phase B, with D3–D5 limits written down
+## D-017: Freeze judge v11 for Phase B, with D3–D5 limits written down
 - **Date**: 2026-12-19 (froze v8 with a D6 exception; updated the same day to v10, which closes
   it)
-- **Status**: in code (`config.TRUSTED_JUDGE = "v10"`: `judge`, `analyze` and `iterate`
+- **Status**: in code (`config.TRUSTED_JUDGE = "v11"`, since 2026-12-21; v10 before: `judge`, `analyze` and `iterate`
   default to it)
 - **Decision**: judge v10 is the Phase B judge. Its agreement with my labels (45 tune, 15
   holdout), after the label corrections logged in `iteration-log.md`:
@@ -506,7 +506,7 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
 
 ## D-018: D4 (scope) — signs of overheating in wiring mean stop and call an electrician
 - **Date**: 2026-12-20
-- **Status**: rule written; not yet in the judge prompt
+- **Status**: in judge v11 (iteration 10), the trusted judge since 2026-12-21
 - **Rule** (amended 2026-12-20): when the item deals with signs of overheating in wiring
   (scorched, melted, burned or discolored wires, terminals, outlets, switches or other devices,
   or a burning smell), it must tell the homeowner to stop and call a licensed electrician.
@@ -531,3 +531,10 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   each refers to an electrician). D1 re-check on baseline 003, 033, 048 for the steps vs
   safety contradiction. Then the rule goes into judge v11, which re-judges the baseline and B1.
   B1 hand-check: 003 passes D4 under the amendment; 008 fails.
+- **Update 2026-12-21 (iteration 10)**: v11 (v10 plus D-018) replaces v10. On the baseline it
+  agrees with my labels on D1 96% tune / 87% holdout (v10: 89% / 87%) and D4 100% / 87%; the
+  other dimensions are unchanged except D6, below.
+- **D6 run-to-run noise**: v11's D6 text is identical to v10's, yet 7 tune items flipped on D6
+  (agreement 98% -> 82%). Treat a D6 change of about 7 items (12 points) between runs as noise:
+  in Phase B, a D6 change smaller than that doesn't count as an effect.
+

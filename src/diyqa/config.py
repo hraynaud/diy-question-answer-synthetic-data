@@ -12,7 +12,7 @@ VIZ_DIR = ROOT / "visualizations"
 ITERATION_LOG = ROOT / "iteration-log.md"
 _CATEGORIES = ("appliance", "plumbing", "electrical", "hvac", "general")  # = schemas.Category
 # The judge prompt frozen at the end of Phase A (D-017); judge, analyze and iterate default to it.
-TRUSTED_JUDGE = "v10"
+TRUSTED_JUDGE = "v11"
 
 
 @dataclass(frozen=True)

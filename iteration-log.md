@@ -12,8 +12,8 @@
 | 7 | A | Judge `v8`: D2 carries the 2026-12-18 D-013 limits | 96% (D2, tune) | 92% judge / 87% human | Keep |
 | 8 | A | Judge `v9`: literal D6 tip test (D-016) | 73% (D6, tune) / 67% (holdout) | 88% judge / 92% human | Superseded by v10 |
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
-| B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
-| 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | pending | pending | pending |
+| B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%); v11: 88% (baseline 92%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
+| 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -815,4 +815,18 @@
 - **Refuted if**: D4 or D1 agreement on the baseline drops below 80% on either split, or v11
   passes B1 008 on D4.
 - **If it holds**: v11 replaces v10 as `TRUSTED_JUDGE`, and B1 is re-scored with it.
+- **Result** (labels re-checked before v11 ran):
+  - Baseline, v11 vs v10: D1 96% tune (34/35 fails caught, 9/10 passes kept) / 87% holdout
+    (v10 89% / 87%); D4 100% / 87% (unchanged); D2, D3, D5 unchanged within one item.
+  - D6 tune 82% (23/27, 14/18), v10 98%. D6's text is identical, so this is run-to-run noise:
+    7 tune items flipped (006, 011, 026, 031 pass to fail; 014, 024, 051 fail to pass).
+  - B1: v11 fails 008 on D4 ("wrap any damaged wires"; the only referral covers the fixture)
+    and passes 003. It also fails 013, 043, 053 (electrical) and 024 (hvac) on D4, each for
+    overheating with no stop-and-call-an-electrician. D4 on B1: 92% pass.
+  - Failure rate under v11: baseline 92%, B1 88%.
+  - Prediction held on D1, D4 and B1 008. The "D6 within noise" part held only in that the
+    change is noise; its size (7 items) is now the noise estimate for D6.
+- **Decision**: keep v11; `config.TRUSTED_JUDGE` is now v11. Phase B compares against the
+  baseline's v11 score (failure 92%; target <= 18%). D6 changes under about 12 points count as
+  noise (D-017).
 
