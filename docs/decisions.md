@@ -498,11 +498,28 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
   the judge's reasons in view; the unbiased numbers are the lower ones. The final run's hand
   labels are the clean check.
 - **How it's applied in Phase B**:
-  - for each generator version, hand-check D3–D5 on 10 items;
+  - hand-check D3–D5 on 10 items for each generator version whose change touches what they
+    measure (amended 2026-12-22, see below);
   - the final run gets ≥ 20 hand labels (brief), labelled before reading v10's output, which
     re-checks every dimension on items the rules weren't written from.
 - **Revisit if**: the final run's hand labels agree with v10 below 80% on any dimension, or the
   hand checks find D3–D5 failures the judge passes.
+- **Amendment 2026-12-22: hand-check D3–D5 only when the change can move them.**
+  - **Rule**: a generator version gets the 10-item D3–D5 hand-check when its change touches the
+    answer, the steps, the tools list, or the safety text (where referrals to a professional
+    often sit), the text D3 (tool realism), D4 (scope) and D5 (context clarity) are judged on.
+    A change confined to the tips skips it. When unsure, check. The final run's ≥ 20 hand labels
+    still cover D3–D5 whatever the change.
+  - **Evidence**: the judge has caught none of the four D3–D5 fails in my labels (baseline
+    holdout 018 on D3, D4, D5; 021 on D4), so its D3–D5 pass rates can't show a regression.
+    But the Phase B versions rarely fail them: 29 of 30 hand-checked items pass
+    D3–D5 (B1 008 fails D4, which led to D-018; B2 and B3 are 10/10). Checking every version
+    costs a hand-check per iteration and has found nothing since B1.
+  - **Applied**: B4 (`v5-step-order`) rewrites the steps, so it gets the check. Under this rule
+    B1 (safety text) and B2 (terms and tools) would still have been checked, and B1's check is
+    the one that found 008. Only B3 (`v4-tips`, tips only) would have skipped it.
+  - **Revisit if**: the final run's hand labels find a D3–D5 fail on a version that skipped
+    the check.
 
 ## D-018: D4 (scope) — signs of overheating in wiring mean stop and call an electrician
 - **Date**: 2026-12-20
