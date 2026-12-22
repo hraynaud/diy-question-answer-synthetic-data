@@ -553,7 +553,13 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     if" note) fails nothing by itself: a stray flashlight doesn't make the repair out of scope,
     the tool unrealistic or the answer incomplete. If the tool implies a repair no step covers
     (a replacement part, a kit), it's D-015's "fix with no how" and fails D1.
-  - Both follow D-018's "one flaw, one dimension".
-- **Evidence**: questions raised while preparing the B2 and B3 D3–D5 hand-checks. B3's D1 fails
+  - **A tool used but not listed**, in a step or a tip, fails D1 (D-015: the whole item counts,
+    tips included), however common the tool (a ruler, a tape measure, pliers). It doesn't fail
+    D3, which asks only whether the listed tools are realistic, and the tip itself is judged on
+    D6 as usual.
+  - All three follow D-018's "one flaw, one dimension".
+- **Evidence**: questions raised while preparing the B2 and B3 D3–D5 hand-checks. The
+  unlisted-tool rule writes down labels already given: baseline 010 (pliers not listed) and 003
+  (a tip names a tool not listed) fail D1, and judge v11 fails B2 items 007 and 043 for it. B3's D1 fails
   include tools-list entries for parts no step installs (019, 027, 040, 056).
 - **Revisit if**: the final run's hand labels disagree with the judge on D5 because of tips.

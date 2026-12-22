@@ -24,6 +24,8 @@ as pass or fail.
 - **Which dimension owns the flaw (D-019):** a tip that drifts off the problem counts against
   D6, not D5 (or D1 if it contradicts the answer). A tool listed but never used fails nothing,
   not D4 or D3; if it implies a repair no step covers (a replacement part, a kit), that's D1.
+  A tool a step or tip uses but the tools list leaves out (even a ruler or tape measure) fails
+  D1, not D3.
 
 ## 001 (appliance)
 
