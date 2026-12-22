@@ -16,7 +16,7 @@
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
-| B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | pending | pending |
+| B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep (D3–D5 hand-check pending) |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -928,3 +928,23 @@
   Failure rate falls below 45%.
 - **Refuted if**: the state-and-order group stays at 8 or more, or D1 stays below 60%, or D6
   drops below 73%, or D2-D5 drop 10 points or more.
+- **Result** (judge v11): hypothesis holds. D1 52% -> 75% (+23). D6 85% -> 80% (inside its
+  noise). D2-D5 100%. Failure rate 53% -> 42%, overall pass 58%. Plumbing is the worst category
+  (33% overall, worst on D6).
+- **D1 fail reasons** (15 items, from v11's reasons):
+  - A step needs a state earlier steps undid (4, from 11): 018 (bulb removed, then "confirm the
+    light stays dark"), 027 (rag left in the drain), 048 (wires tested before the box is
+    opened), 060 (joists reached before the board is removed). Three more are about step flow
+    rather than state: 013 (finds a breaker by a lamp the tripped GFCI already killed), 030
+    (points to the wrong step number), 039 (a retry loop that never sends you back to find the
+    right breaker).
+  - A fix or integral step with no how (6): 032, 040, 042 (no route to the P-trap), 043 (no
+    note of wire positions before disconnecting), 046, 052. This is B5's group.
+  - A step that is wrong or contradicts itself (2): 010 (pin in from the bottom), 044 (level
+    bubble read backwards).
+- **D6 fail reasons** (12 items; 10 pass D1): mostly tips that repeat the tools list. The tools
+  list now carries "matched to your model", "only if the wires are aluminum" and size notes, so a
+  buying or matching tip is no longer new. Most items have 2-3 tips, so two weak tips fail D6.
+- **Hand-check**: `docs/runs/gen-v5-step-order-d3d5-check.md` (items 001-010), pending.
+- **Next**: B5 (named fixes with no steps), then the tips that repeat the tools list, then the
+  exaggerated safety text. 25 items fail; the 18% target allows 11.
