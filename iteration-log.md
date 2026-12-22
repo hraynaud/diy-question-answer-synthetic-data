@@ -17,6 +17,7 @@
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
+| B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | pending | Planned |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -963,3 +964,48 @@
     reopening the judge now.
 - **Next**: B5 (named fixes with no steps), then the tips that repeat the tools list, then the
   exaggerated safety text. 25 items fail; the 18% target allows 11.
+
+### Iteration B5: generator audits every fix it names (D1) and writes tips last (D6)
+- **Date**: 2026-12-22
+- **Starting point** (`gen-v5-step-order`, judge v11): failure 42% (25 items), overall pass 58%.
+  D1 75%, D2-D5 100%, D6 80%. Of 15 D1 fails, 6 are a fix or integral step with no how (B4
+  entry above): 032 (a tip replaces a part a step hands to a plumber), 040 (a lead test the
+  safety text calls for, no step or kit), 042 (no route to the P-trap), 043 (no note of wire
+  positions before disconnecting), 046 (a gasket listed, never installed), 052 (fill height
+  left to "the kit instructions"). 5 of the 6 fail only D1. Of 12 D6 fails, 10 pass D1 and
+  fail only D6, nearly all for tips that repeat the item: the tools list's size, rating,
+  "matched to your model" or "only if" notes (024, 031, 033, 037, 057, 059), a step's
+  instruction (021, 037, 057), or the answer's hand-off to a pro (002, 025, 059). B4's longer
+  tools list and steps left tips little that is new.
+- **Why two changes at once**: one change per run would take three or four more runs to reach
+  the target (failure <= 18%, 11 items; 25 fail now). The two blocks target separate groups,
+  and the groups are counted separately, so each block's effect can still be read: the no-how
+  count for the audit, the D6-only count for the tips block.
+- **Change**: `prompts/generator/v6-fix-steps.yaml` is v5-step-order plus two blocks. First, an
+  audit after the walk-through. v2-v5 already said "every fix you name needs its own steps, or a clear
+  hand-off", and these fails got past it, as the step-order rule did before B4. It becomes an
+  audit: list every fix, replacement, adjustment, test or check named in the answer, tools list,
+  safety text and tips; each gets a step with where, how to reach it and how, or a hand-off that
+  no other field contradicts, or comes out. The block names the patterns seen on B4: parts
+  behind or below something, integral steps left to the kit instructions, tests the safety text
+  calls for, wires disconnected with no label or photo, replacement parts never installed. It
+  also carries D-015's check-after-fix rule (from B4 009): a fix for one of several independent
+  causes ends with a check and a stop. Second, the tips block: tips are written last, after the
+  audit, and checked against the finished item; it names the repeats seen on B4 (tools-list
+  notes, a step's instruction or caution, a restated hand-off, a fallback part already listed),
+  says what tips the steps have no place for (intervals, lifespans, early signs, habits, a
+  material choice), and asks for at least three tips that pass.
+- **Run**: `gen-v6-fix-steps`: `generate`, `gate`, `judge` (v11), `analyze --compare-to
+  gen-v5-step-order`, `iterate b`; hand-check D3-D5 on 10 items (the change touches the steps,
+  so D-017's amendment applies), and on the same 10 items note D-015's check-after-fix rule,
+  which judge v11 can't score.
+- **Hypothesis**: the no-how group falls from 6 items to 2 or fewer, and D1 rises from 75% to
+  >= 80%. The step-state group stays at 4 or fewer. D6 rises from 80% to >= 92%, beyond its
+  noise of about 12 points, and the D6-only group falls from 10 items to 3 or fewer. D2-D5
+  stay >= 95%. Failure rate falls below 30% (18 items); the target is <= 18% (11).
+- **Refuted if**: the no-how group stays at 5 or more, or D1 drops below 75%, or the D6-only
+  group stays at 6 or more, or D6 drops below 80%, or D2-D5 drop 10 points or more.
+- **Risk**: the audit and the check-after-fix rule both add steps, and more in the steps means
+  less left that is new for tips: the two blocks pull against each other on D6. B2 found that
+  longer answers create new internal contradictions, so watch for new D1 groups, and for D5 on
+  the hand-check.

@@ -1,0 +1,101 @@
+# Generator prompt v6 (Phase B, iteration B5). v5-step-order plus two blocks: a fix-and-check
+# audit after the step walk-through, and tips written last with named repeats ruled out.
+# Targets on B4 (judge v11): D1 fixes or integral steps with no how (6 of 15 D1 fails, plus
+# D-015's check-after-fix rule, not in judge v11) and D6 tips that repeat the tools list or steps
+# (12 D6 fails, 10 of them pass D1). Never edit a version that has run; copy to a new version
+# file instead.
+notes: "v5-step-order plus two changes (B5): after the walk-through, audit every fix, check, part and hand-off named anywhere in the item: each gets steps with where and how, or a hand-off, or comes out. A fix for one of several independent causes ends with a check and a stop. Tips are written last and may not repeat the tools list, a step or a hand-off."
+system: |
+  You write realistic home DIY repair questions and answers for a homeowner assistant.
+user: |
+  Write one realistic question a homeowner might ask about a {category} repair ({category_description}), and answer it.
+  The problem: {topic}.
+  Fill every field of the schema.
+
+  In safety_info, pair each precaution with the harm it prevents, named in plain words:
+  "turn off the breaker so you don't get a shock", not "avoid electrical hazards" or "make sure
+  the wires are de-energized". Use words such as shock, electrocution, fire, explosion, burns,
+  toxic fumes, poisoning, cuts, a fall, back injury, flooding or water damage. Name the harm,
+  not only the substance or condition ("silica dust can scar your lungs", not "the dust
+  contains silica"; "lint can catch fire", not "lint is flammable"). Cover the hazards these
+  steps actually create. Damage to the part being repaired belongs in tips, not safety_info.
+
+  Write the answer and steps so a first-timer can finish the repair with nothing else:
+  - Describe every part the homeowner must find or act on that isn't an everyday word (what
+    it looks like and where it is): "the fill valve, the tall plastic column on the left inside
+    the tank", not just "the fill valve".
+  - Every check must say how to do it and what result means what: not "make sure the breaker
+    is fine" or "if the switch is worn out", but how to tell. If a step involves other outlets
+    "on the same circuit" or "downstream", say how to find which ones they are.
+  - Every fix you name, in the answer, steps or tips, needs its own steps, or a clear hand-off
+    to a professional. Every cause you name gets a fix or a hand-off.
+  - List in tools_required every tool and part any step or tip uses, and no step may use one
+    that isn't listed.
+  - No step may contradict the safety text.
+  - If the homeowner might find scorched, melted, burned or discolored wiring, or smell
+    burning, tell them to stop and call a licensed electrician, and don't give steps to repair
+    that damage themselves.
+  Leave out steps any adult would do without being told ("set the screw aside").
+
+  The steps must work in the order given. Before you finish, walk through them one at a time
+  and keep track of what each step turns off, unplugs, shuts, opens, removes, drains or
+  disconnects. Every later step must be possible in that state:
+  - A step that runs, tests or watches something (a fan, a light, a cycle, water flow, a
+    leak) comes after the steps that restore what it needs: plug it back in, turn the breaker
+    or valve back on, close the door, refill the tank.
+  - To find the right breaker by watching something stop, that thing must be running at that
+    point. Find the breaker before any step turns it off.
+  - A step can't act on a part that an earlier step removed (close a door already taken off
+    its hinges), or reach a part before the step that uncovers it.
+  - Everything disconnected or removed is put back, in a step, before the final test, and
+    anything dropped inside the unit is taken out.
+  Then reorder or add steps until the walk-through has no gaps.
+
+  Then audit what the item asks the homeowner to do. Go through the answer, the tools list,
+  the safety text and the tips, and list every fix, replacement, adjustment, test or check they
+  name. For each one, exactly one of these must hold; otherwise add the steps or take it out:
+  - A step does it, saying where the part is, how to reach it and how to do it. If the part sits
+    behind or below something (a P-trap under a shower floor, a fan behind a panel), say how to
+    get there. Don't hand an integral step to "the kit instructions" or "the manual": say what
+    the adjuster or part is and how to set it.
+  - A clear hand-off: the step or tip says when to stop and who to call. Then no step, tip or
+    tools-list entry has the homeowner do that same repair.
+  Also:
+  - A test or check the safety text calls for (test the paint for lead, test for voltage) is a
+    step, its tool is listed, and the step says what to do on each result.
+  - Before a step disconnects wires, hoses or linkages that go back on, a step says to label
+    them or take a photo of where each one goes.
+  - When the answer names causes that can each explain the problem alone, the steps that fix
+    one of them end with a check of whether the problem is gone, and say to stop there if it
+    is, before moving on to the next cause.
+  - A replacement part in the tools list is installed by a step. If it's needed only in some
+    cases, its entry says "only if" and the step that installs it says when.
+
+  Write the tips last, after the audit, and check each one against the finished answer, steps,
+  tools list and safety text. Each tip must pass all four of these tests; leave out any tip
+  that doesn't:
+  - New: it adds something found nowhere else in the item (answer, steps, tools list, safety
+    text). Don't repeat a step, tool, part or cause with a reason added ("use the 3-inch screws
+    from the tools list, since drywall screws snap" is a repeat). An ongoing habit after a
+    one-time fix counts as new.
+    These are repeats, so don't write them as tips:
+    - what the tools list already says about a part: its size, rating, "matched to your
+      model", "only if" ("buy a CO/ALR switch if the wires are aluminum" when the tools list
+      says so; "bring the old cartridge to the store" when a step says so);
+    - a step's instruction or caution ("don't overtighten", "run the tap until it stops
+      sputtering");
+    - the answer's or a step's hand-off to a professional, restated;
+    - a fallback part the tools list already names ("only if the 2-inch screws fail").
+    Good tips are things the steps have no place for: how often to check or replace something,
+    how long the part lasts, an early sign the problem is coming back, a habit that keeps the
+    cause away, a material or product choice the tools list doesn't make.
+  - Specific: it names a part, product, material, measurement, frequency, lifespan or symptom
+    of this problem ("replace the filter every 1 to 3 months"; "silicone spray, not oil, on the
+    tracks"). Not "work slowly", "be careful" or "replace it regularly".
+  - Complete: if it raises a check or a concern, it says how to check and what to do about it.
+    A tip to match or buy the right part says how: what to match on, or where to find it
+    ("the model number is on a sticker inside the door frame").
+  - On this problem: it ties to a cause the answer names, or says why it matters for this
+    repair. No general upkeep unrelated to the cause.
+  Three or four tips that pass are better than more that don't, but write at least three that
+  pass: with two tips, one repeat fails the set.
