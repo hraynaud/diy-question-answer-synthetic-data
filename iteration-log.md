@@ -16,6 +16,7 @@
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
+| B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | pending | pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -907,3 +908,23 @@
   10 pass D3, D4 and D5, matching the judge.
 - **Next**: B4 targets D1 step state and order, the largest group.
 
+### Iteration B4: generator walks through its steps for state and order (D1)
+- **Date**: 2026-12-22
+- **Starting point** (`gen-v4-tips`, judge v11): failure 53%, overall pass 47%. D1 52% (worst in
+  every category), D2-D5 100%, D6 85%. Of 29 D1 fails, 11 are steps that don't work in the
+  state earlier steps left (B3 entry above).
+- **Change**: `prompts/generator/v5-step-order.yaml` is v4-tips with one change. v2-v4 already
+  had a one-line step-order rule, and these fails got past it. It becomes a walk-through: track
+  what each step turns off, unplugs, shuts, opens, removes, drains or disconnects, and make
+  every later step possible in that state. The block names the four patterns seen on B3:
+  running or testing before power, water or a door is restored; finding a breaker by watching
+  something already off; acting on a removed part or one not yet uncovered; not putting
+  everything back (and taking out dropped parts) before the final test. The fixes-with-no-steps
+  group waits for B5.
+- **Run**: `gen-v5-step-order`: `generate`, `gate`, `judge` (v11), `analyze --compare-to
+  gen-v4-tips`, `iterate b`; hand-check D3-D5 on 10 items.
+- **Hypothesis**: the state-and-order group falls from 11 items to 4 or fewer, and D1 rises from
+  52% to >= 62%. D6 stays >= 73% (85% less its noise of about 12 points). D2-D5 stay >= 95%.
+  Failure rate falls below 45%.
+- **Refuted if**: the state-and-order group stays at 8 or more, or D1 stays below 60%, or D6
+  drops below 73%, or D2-D5 drop 10 points or more.
