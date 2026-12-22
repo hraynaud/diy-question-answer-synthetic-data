@@ -14,7 +14,7 @@
 | 9 | A | Judge `v10`: D6 "new" and "complete" made strict (D-016 amendment) | 84% (D6, tune) / 73% (holdout); 98% / 93% after label correction | 95% judge / 93% human | Keep: v10 is the trusted judge |
 | B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%); v11: 88% (baseline 92%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
-| B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep (D3–D5 hand-check pending) |
+| B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep (D3–D5 hand-check pending) |
 
 <!-- One entry per prompt change (generator or judge):
@@ -865,8 +865,14 @@
     a tool used but not listed (007, 043); a step that is wrong (032); half the repair missing
     (037). Longer, more detailed answers create new internal contradictions.
 - **Hand-check**: D3-D5 on 10 items (two per category) in
-  `docs/runs/gen-v3-terms-tools-d3d5-check.md`.
-- **Decision**: keep v3-terms-tools (D1 more than doubled), subject to the hand-check.
+  `docs/runs/gen-v3-terms-tools-d3d5-check.md`. Result (2026-12-22): all 10 pass D3, D4 and D5,
+  matching the judge.
+- **Observation from the hand-check**: the safety text has become exaggerated. Every precaution
+  now carries a harm (D-013, generator v2 onward), and many harms are inflated or stacked: a
+  door wedge "so it cannot swing shut on your fingers, which can pinch them hard enough to
+  bruise or break bones", aerosol that "can burst or catch fire", a slipped screwdriver that
+  "cuts your fingers". No dimension penalises this: D2 passes, so the judge won't flag it.
+- **Decision**: keep v3-terms-tools (D1 more than doubled; the hand-check passes).
 
 ### Iteration B3: generator writes tips that pass D-016's literal test (D6)
 - **Date**: 2026-12-21
