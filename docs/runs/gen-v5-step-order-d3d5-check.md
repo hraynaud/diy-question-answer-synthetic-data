@@ -63,7 +63,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| y | y | y |
 
 ## 002 (plumbing)
 
@@ -107,7 +107,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| y | y | y |
 
 ## 003 (electrical)
 
@@ -147,7 +147,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| y | y | y |
 
 ## 004 (hvac)
 
@@ -182,7 +182,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| y | y | y |
 
 ## 005 (general)
 
@@ -230,7 +230,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| y | y | y |
 
 ## 006 (appliance)
 
@@ -273,7 +273,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 007 (plumbing)
 
@@ -310,7 +310,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+|  Y | y | y |
 
 ## 008 (electrical)
 
@@ -350,7 +350,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 009 (hvac)
 
@@ -389,7 +389,7 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |
 
 ## 010 (general)
 
@@ -431,4 +431,4 @@ as pass or fail.
 
 | D3 tools | D4 scope | D5 context |
 |---|---|---|
-|  |  |  |
+| Y | Y | Y |

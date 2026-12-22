@@ -16,7 +16,7 @@
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
-| B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep (D3–D5 hand-check pending) |
+| B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -945,6 +945,21 @@
 - **D6 fail reasons** (12 items; 10 pass D1): mostly tips that repeat the tools list. The tools
   list now carries "matched to your model", "only if the wires are aluminum" and size notes, so a
   buying or matching tip is no longer new. Most items have 2-3 tips, so two weak tips fail D6.
-- **Hand-check**: `docs/runs/gen-v5-step-order-d3d5-check.md` (items 001-010), pending.
+- **Hand-check**: `docs/runs/gen-v5-step-order-d3d5-check.md` (items 001-010). Result
+  (2026-12-22): all 10 pass D3, D4 and D5, matching the judge.
+- **Observation from the hand-check**: two items look like D1 fails that judge v11 passed (D1 1
+  on both). Not formal D1 labels: this check covers D3-D5 only.
+  - 008: step 6 tightens the loose wires on the switch, then step 7 disconnects every wire to
+    test the switch, with no reason given. Step 8 then says to reconnect the old switch's wires
+    "to the same screws they came from", with no earlier step to note which wire went where
+    (the gap the judge caught on 043).
+  - 009: the answer names a dead battery as a cause independent of the filter, but after the
+    new batteries (step 2) no step checks whether the system now reaches the setting and stops
+    if so. The test comes only at steps 8-10, after the filter and vents, so the homeowner does
+    steps the found cause made unnecessary. This is a gap in the rubric, not a judge miss: no
+    rule covered it, so D-015 gains "a fix with no check" (not in judge v11).
+  - 008 is the real judge miss: D-015 already fails steps that contradict each other. D-017
+    trusts the judge on D1, so it goes into the final run's D1 agreement check rather than
+    reopening the judge now.
 - **Next**: B5 (named fixes with no steps), then the tips that repeat the tools list, then the
   exaggerated safety text. 25 items fail; the 18% target allows 11.

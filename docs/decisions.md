@@ -376,6 +376,12 @@ Status: **in code** (implemented), **planned** (decided, not yet implemented), *
     the thermostat's wiring has power at the furnace control terminals"): the terminals are
     undescribed (D-014), and the only tester listed is a non-contact voltage tester, which
     usually can't detect 24 V thermostat wiring, so the step contradicts the tools list.
+  - **A fix with no check** (added 2026-12-22): when the answer names causes that can each
+    explain the problem alone, the steps that fix one of them must end with a check of whether
+    the problem is gone, and say to stop there if it is. Without that check, the homeowner does
+    steps the found cause made unnecessary and can't tell which fix worked. Fails: B4 009 (new
+    batteries in step 2, no check until steps 8-10, after the filter and vents). Passes: B4 008
+    steps 1-3 (each ends "if the light works, the repair is finished"). Not in judge v11.
   - **The whole item counts**: assume the homeowner reads everything, tips included, before
     starting. An instruction the repair needs counts wherever it appears (043: the photo-the-
     wiring tip supplies the rewiring step, passes). Weak tips or safety text don't fail D1 on
