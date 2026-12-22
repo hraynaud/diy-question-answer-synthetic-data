@@ -15,7 +15,7 @@
 | B1 | B | Generator `v2-safety-harm`: precautions name their harm (D-013) | - | 90% judge (baseline 95%); v11: 88% (baseline 92%) | Keep; hand-check found a D4 fail the judge passed (D-018) |
 | 10 | A | Judge `v11`: D-018 in D4, steps vs safety contradiction in D1 | 82% (D6, tune: noise, text unchanged); D1 96% / 87%, D4 100% / 87% | 92% judge / 93% human | Keep: v11 is the trusted judge |
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
-| B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep (D3–D5 hand-check pending) |
+| B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -903,6 +903,7 @@
   - Parts of the item contradict each other (7): 010, 013, 019, 023, 025, 033, 040. Some items
     fall in two groups (017, 027).
   - A part named without saying what or where it is (3): 027, 028, 052.
-- **Hand-check**: `docs/runs/gen-v4-tips-d3d5-check.md` (items 001-010), pending.
+- **Hand-check**: `docs/runs/gen-v4-tips-d3d5-check.md` (items 001-010). Result (2026-12-22): all
+  10 pass D3, D4 and D5, matching the judge.
 - **Next**: B4 targets D1 step state and order, the largest group.
 
