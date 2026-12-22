@@ -17,7 +17,7 @@
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
-| B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | pending | Planned |
+| B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep (D3–D5 hand-check pending) |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1009,3 +1009,34 @@
   less left that is new for tips: the two blocks pull against each other on D6. B2 found that
   longer answers create new internal contradictions, so watch for new D1 groups, and for D5 on
   the hand-check.
+- **Result** (judge v11, 57 items): hypothesis holds except D1 >= 80%. Failure rate 42% -> 25%
+  (14 items), overall pass 75%. D1 75% -> 77% (+2). D6 80% -> 96% (+16). D2-D5 100%. Plumbing is
+  the worst category (67% overall); D1 is the worst dimension in every category. Against the
+  baseline (92%), failure is down 73%; the brief's target is > 80% (<= 18%, about 10 of 57).
+  - 3 of 60 items (014, 021, 038) hit the 16,000-token output limit and were dropped at the
+    gate, so rates are out of 57. v6 makes the generator think longer.
+  - No-how group: 6 -> 2 (012: the photo can't show the cartridge notch, and no way to match
+    the cartridge; 057: no grip or tool for turning the stem). D6-only group: 10 -> 1 (009).
+    Step-state group: 4 (003, 008, 018, 032). None of the refuted-if conditions is met.
+  - D1 missed 80% because a new group took the places freed: broken step cross-references.
+- **D1 fail reasons** (13 items, from v11's reasons):
+  - A "go to step N" that points to the wrong step, to itself, or past the end (6, from 1 on
+    B4): 015 ("repeat steps 8 and 9" from step 9), 024 (a skip passes the door check step 10
+    relies on), 034 (references off by one), 040 ("go to step 5" from step 5), 051 ("go to
+    step 13" from step 13), 052 ("go to step 19" in an 18-step list). Most are the branches
+    the check-after-fix rule asks for ("if it fills silently, the cleaning fixed it; go to
+    step ..."): the generator numbers the jump, then the audit adds or moves steps.
+  - A step that doesn't work in the state or order given (4): 003 (finds the breaker by a
+    working outlet, not the dead one), 008 (a live reading gives no way to find the right
+    breaker), 018 (a bulb "cools" while lit and is tightened energized), 032 (washer on the
+    pipe before the nut).
+  - A fix or integral step with no how (2): 012, 057 (above).
+  - A step that contradicts a tip (1): 001 (push the fridge back to the wall; the tip says
+    leave 3 inches).
+- **D6 fails** (2): 009 (tips repeat a step and the answer's hand-off), 018 (also fails D1).
+- **Hand-check**: `docs/runs/gen-v6-fix-steps-d3d5-check.md` (items 001-010, with a column for
+  D-015's check-after-fix rule), pending.
+- **Next**: B6 targets the step cross-references (6 items): branches say "the repair is
+  finished" or "go on to the next step" instead of a step number, and steps are ordered so a
+  branch never has to jump. If that group falls to 1, failure falls to about 9 of 57 (16%),
+  inside the target.
