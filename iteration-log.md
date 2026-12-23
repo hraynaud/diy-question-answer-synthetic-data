@@ -17,7 +17,7 @@
 | B2 | B | Generator `v3-terms-tools`: D1 completeness (D-014, D-015, D-018) | - | 73% judge (B1 88%) | Keep; D3–D5 hand-check 10/10 pass; safety text exaggerated |
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
-| B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep (D3–D5 hand-check pending) |
+| B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1035,7 +1035,29 @@
     leave 3 inches).
 - **D6 fails** (2): 009 (tips repeat a step and the answer's hand-off), 018 (also fails D1).
 - **Hand-check**: `docs/runs/gen-v6-fix-steps-d3d5-check.md` (items 001-010, with a column for
-  D-015's check-after-fix rule), pending.
+  D-015's check-after-fix rule). Result (2026-12-22): all 10 pass D3, D4 and D5, matching the
+  judge. Check-after-fix fails 2 of 10:
+  - 001: the temperature control is reset in step 2 with no check before the gasket steps;
+    step 6's 24-hour reading is the first check, and it credits the gasket even on the path
+    that skipped it (step 3 "skip to step 6").
+  - 009: no check after new batteries, the same flaw as B4 009 on the same topic, though v6
+    carries the rule.
+  - So the rule is in the prompt but not always followed; B6 rewrites the branches anyway.
+- **Other notes from the hand-check** (no label changes):
+  - 003: step 7 replaces an outlet with "a loose or burned contact", against the answer's stop
+    and call an electrician for burned parts. A D1 contradiction (D-015, D-018); judge v11
+    already fails 003 on D1 for other reasons, so no count changes.
+  - 010: worn hinges and a stripped hole go to a carpenter, where other items give the DIY
+    fix. An over-referral, which passes D4 (D4 only fails a missing referral).
+- **Observation: referrals grow with each "steps or a hand-off" rule.** Items with a
+  professional referral in the answer, steps or tips (rough pattern count): baseline and B1 16
+  of 60 (0.3 per item), B2 53 of 60 (2.3), B3 47 (1.6), B4 50 (1.9), B5 54 of 57 (3.0). The
+  jumps come with v3 and v6, the versions that say every fix needs steps or a clear hand-off: a
+  hand-off is the cheap way to pass. Fridge gasket replacement is DIY steps in B3 046 (passes
+  D1 and D4) and a technician job in B4 and B5. No dimension scores over-referral, so the
+  falling failure rate partly reflects answers doing less. Not changed in Phase B (it would
+  need a D4 rule and judge v12); a generator line limiting hand-offs to what a homeowner can't
+  safely do is an option once the target is met.
 - **Next**: B6 targets the step cross-references (6 items): branches say "the repair is
   finished" or "go on to the next step" instead of a step number, and steps are ordered so a
   branch never has to jump. If that group falls to 1, failure falls to about 9 of 57 (16%),

@@ -74,7 +74,9 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | N |
+
+* No check after the setting the temperature control  in the fridge after step 2 unless steps 2 -5 are considered one extended fix. 
 
 ## 002 (plumbing)
 
@@ -121,7 +123,7 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | y | y |
 
 ## 003 (electrical)
 
@@ -159,8 +161,9 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
+* This will be a D1 violation as it step 7 contradicts the advice against replacing the outlet if anything has burned,.
 ## 004 (hvac)
 
 **Question:** My HVAC air filter is gray and clogged with dust. How do I replace it myself without calling a technician?
@@ -194,7 +197,7 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 005 (general)
 
@@ -247,7 +250,7 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 006 (appliance)
 
@@ -290,7 +293,7 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 007 (plumbing)
 
@@ -328,7 +331,7 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 008 (electrical)
 
@@ -371,7 +374,7 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 009 (hvac)
 
@@ -406,8 +409,9 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | y | y | n |
 
+* fails because no check after replacing batteries successfully
 ## 010 (general)
 
 **Question:** My interior door squeaks every time I open or close it. What's causing it and how do I stop it?
@@ -439,4 +443,6 @@ Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
+
+* Other examples don't call for a pro to fix a stripped hole.
