@@ -21,6 +21,7 @@
 | B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check 10/10 pass |
 | B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | 14% judge (B6 27%; baseline 92%, 85% reduction) | Keep: meets the <= 18% target; D3–D5 hand-check 10/10 pass |
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
+| Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | pending | pending | Planned |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1229,6 +1230,23 @@
   the judge; check-after-fix passes on all 10.
 - **Next**: Phase B ends on Haiku 5.5 with prompting alone; B8 (Opus) is not needed. Next is
   the final run with >= 20 blind human labels.
+
+### Final run: fresh `v8-category-notes` run, hand-labelled blind
+- **Date**: 2026-12-23
+- **Why a fresh run, not B7's**: B7's judge results are no longer blind. The B7 summary named
+  its 8 failing items and their flaws, and 001-010 were hand-checked. D-017 asks for the final
+  labels to be made before reading the judge's output. Labelling B7 while leaving those out
+  would drop most of its fails and skew agreement. A fresh run also gives a second measure of
+  the failure rate on the same prompt (B7: 14%).
+- **Run**: `gen-v8-final`: `generate --prompt v8-category-notes`, `gate`, `label --target 20
+  --split holdout` (all 20 in one split, so agreement is read on 20 items, not two halves
+  of 10), then `judge` (v11), `analyze --compare-to gen-v1.1-baseline`.
+- **Pass if**: judge failure <= 18% (overall pass >= 82%, and > 80% below the baseline's 92%);
+  human failure on the 20 labelled items well below the baseline's human 43%, and <= 20%;
+  human/judge agreement >= 80% on every dimension (D-017's revisit trigger); no D3-D5 fail
+  in the hand labels that the judge passes.
+- **If it misses**: a judge failure of 19-22% is within the run-to-run noise B7's control
+  showed; report both runs. Above 22%, or agreement below 80%, reopens Phase B (B8) or Phase A.
 
 ### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
 - **Date**: 2026-12-22
