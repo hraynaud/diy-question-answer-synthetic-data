@@ -18,6 +18,7 @@
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 | B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
+| B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | pending | Planned |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1062,3 +1063,34 @@
   finished" or "go on to the next step" instead of a step number, and steps are ordered so a
   branch never has to jump. If that group falls to 1, failure falls to about 9 of 57 (16%),
   inside the target.
+
+### Iteration B6: generator writes branches without step numbers (D1)
+- **Date**: 2026-12-22
+- **Starting point** (`gen-v6-fix-steps`, judge v11, 57 items): failure 25% (14 items),
+  overall pass 75%. D1 77% (13 fails), D2-D5 100%, D6 96%. The largest D1 group is broken step
+  cross-references (6: 015, 024, 034, 040, 051, 052), up from 1 on B4; most are the
+  check-after-fix branches B5 asked for, numbered and then shifted by the audit. The hand-check
+  fails D-015's check-after-fix rule on 2 of 10 (001, 009), and 001's stop credits the gasket
+  on a path that skipped it.
+- **Change**: `prompts/generator/v7-branches.yaml` is v6-fix-steps with one change: a branches
+  block after the audit, which takes in v6's check-after-fix bullet. Branches never cite a step
+  number; each one ends the repair, hands off, or goes on to the next step, and steps are
+  ordered so the continuing path is always the next step. A step only some homeowners need
+  starts with its condition and says what to do otherwise. A fix for one of several
+  independent causes is followed by a check of the original symptom and a stop, before any fix
+  for the next cause; a fix that takes time to show says how long to wait, and quick checks
+  that change nothing may run meanwhile. A stop names only the fix made on that path. Then
+  every path is followed to its end.
+- **Run**: `gen-v7-branches`: `generate`, `gate`, `judge` (v11), `analyze --compare-to
+  gen-v6-fix-steps`, `iterate b`; hand-check D3-D5 and check-after-fix on 10 items (the change
+  touches the steps).
+- **Hypothesis**: the cross-reference group falls from 6 items to 1 or fewer, and D1 rises
+  from 77% to >= 85%. Check-after-fix fails 1 or fewer of 10 hand-checked items. D6 stays >=
+  84% (96% less its noise of about 12 points). D2-D5 stay >= 95%. Failure rate falls to <= 18%,
+  the brief's target (> 80% below the baseline's 92%).
+- **Refuted if**: the cross-reference group stays at 4 or more, or D1 drops below 77%, or D6
+  drops below 84%, or D2-D5 drop 10 points or more.
+- **Risk**: B5 had 3 of 60 items cut off at the 16,000-token limit, and v7 is longer again.
+  Dropped items are likely the longest, multi-cause ones, the items most likely to fail, so a
+  rise in truncations would flatter the failure rate. Count them, and report the rate both out
+  of the items judged and with truncations counted as fails.
