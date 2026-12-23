@@ -18,7 +18,7 @@
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 | B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
-| B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check pending |
+| B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check 10/10 pass |
 | B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | pending | Planned |
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | On hold: runs only if B7 misses the target |
 
@@ -1142,7 +1142,14 @@
   removed every named group so far (state and order, no-how, tip repeats, cross-references),
   and the failure rate has stalled at 25-27% for two runs.
 - **Hand-check**: `docs/runs/gen-v7-branches-d3d5-check.md` (items 001-010, with the
-  check-after-fix column), pending.
+  check-after-fix column). Result: D3-D5 10/10 pass, matching the judge. Check-after-fix
+  passes on all 8 items with more than one cause (004 and 005 have one, n/a); 009, which failed
+  it in B4 and B5, now checks the room right after new batteries. The user reviewed all 10 and
+  confirmed them as passes; Claude wrote the labels into the file at the user's request.
+  Notes: 003 step 5 tests the dead outlet's slots rather than the wires, so a live feed could
+  be missed if step 4 marked the wrong breaker (rare: judged a note, not a fail). 008's
+  "brown, black, melted" means burn signs, but reads literally as the color of a normal hot
+  wire; the judge's D1 fail on it rests on that wording.
 
 ### Iteration B7: generator notes for the two worst categories (D1)
 - **Date**: 2026-12-22

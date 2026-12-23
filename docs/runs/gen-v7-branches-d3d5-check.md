@@ -69,7 +69,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 002 (plumbing)
 
@@ -109,7 +109,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 003 (electrical)
 
@@ -147,7 +147,9 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
+
+Note: step 5 tests the dead outlet's slots, not the wires; a live feed could be missed only if step 4 marked the wrong breaker (rare).
 
 ## 004 (hvac)
 
@@ -190,7 +192,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | n/a |
 
 ## 005 (general)
 
@@ -236,7 +238,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | n/a |
 
 ## 006 (appliance)
 
@@ -283,7 +285,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 007 (plumbing)
 
@@ -329,7 +331,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 008 (electrical)
 
@@ -371,7 +373,9 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
+
+Note: "brown, black, melted" reads as burn signs (black = soot); "blackened or sooty" would remove the ambiguity with black hot wires.
 
 ## 009 (hvac)
 
@@ -404,7 +408,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 010 (general)
 
@@ -440,4 +444,4 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
