@@ -19,7 +19,8 @@
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 | B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
 | B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check pending |
-| B7 | B | Generator model Haiku 5.5 -> Opus 5.5, prompt `v7-branches` unchanged | - | pending | Planned |
+| B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | pending | Planned |
+| B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | On hold: runs only if B7 misses the target |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1143,8 +1144,45 @@
 - **Hand-check**: `docs/runs/gen-v7-branches-d3d5-check.md` (items 001-010, with the
   check-after-fix column), pending.
 
-### Iteration B7: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
+### Iteration B7: generator notes for the two worst categories (D1)
 - **Date**: 2026-12-22
+- **Starting point** (`gen-v7-branches`, judge v11, 59 items): failure 27% (16 items). By
+  category: plumbing 50% overall (6 of 12 fail), general 58% (5 of 12), appliance 83%,
+  electrical 83%, HVAC 91%. B4-B6 were general changes; none targeted a category.
+- **Change**: `prompts/generator/v8-category-notes.yaml` is v7-branches plus a
+  `{category_notes}` slot, filled for plumbing and general only (`prompts.py` and
+  `step1_generate.py` gain `category_notes`; tested in `tests/test_step1.py`).
+  - Plumbing names the integral steps B4-B6 left out: where the shutoff is and the leak check
+    after; seal order and direction (nut, then washer, taper toward the joint); where a new
+    part's tube connects (refill tube to the overflow tube); a level's adjuster and target
+    (water 1 inch below the top of the overflow tube); reaching hidden pipes; which tool holds
+    and which turns on a stuck part; taking out a rag. Then one worked example, steps only, on
+    a plumbing topic the runs never generate (bathtub faucet washer).
+  - General: parts that come apart (the order back, freeing them, holding a spring balance);
+    compounds (bed coat under paper tape, dry times, sanding); a step for every loose fastener
+    and a stripped-hole fix; finding a hidden fastener or handing off; a final check of the
+    original problem.
+  - Appliance, electrical and HVAC prompts are the same as v7 (whitespace aside). They are the
+    control: any change there is run-to-run noise, the first measure of it for D1.
+- **Caveat**: the plumbing and general notes name fixes for topics in the test rotation (fill
+  valve, slip joint, drywall tape). That is targeted correction, as the brief asks, but it
+  narrows what the result shows: a fix for the failures seen, not that the generator handles
+  new repairs. The worked example is on an unused topic for that reason.
+- **Run**: `gen-v8-category-notes`: `generate`, `gate`, `judge` (v11), `analyze --compare-to
+  gen-v7-branches`, `iterate b`; hand-check D3-D5 and check-after-fix on 10 items.
+- **Hypothesis**: plumbing overall rises from 50% to >= 75% (3 or fewer fails), general from
+  58% to >= 75%. The control categories stay within 2 fails of B6 (4 fails combined). Failure
+  rate falls to <= 18%, the brief's target.
+- **Refuted if**: plumbing or general stays below 67% (4 or more fails), or the control
+  categories gain 3 or more fails.
+- **Then**: if failure is <= 18%, Phase B ends on Haiku with prompting alone. If not, B8.
+
+### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
+- **Date**: 2026-12-22
+- **Status**: on hold. Planned first as B7, then moved behind a category-targeted Haiku round
+  (B7 below), the brief's own method, not yet tried. Runs only if B7 misses the target, and
+  then with the v1.1 baseline prompt on Opus too (`gen-v1.1-opus`), so the write-up can give
+  a 2x2 of prompt (v1.1, v7) by model (Haiku, Opus) instead of a before/after that mixes them.
 - **Starting point** (`gen-v7-branches`, judge v11, 59 items): failure 27% (16 items; 28%
   counting the cut-off item), D1 78% (13 fails), D6 95%, D2-D5 100%. Two prompt rounds (B5, B6)
   removed their target groups but left the failure rate at 25-27%: the remaining D1 fails are
@@ -1159,7 +1197,7 @@
 - **Cost**: B6 used about 191K input and 605K output tokens. At Opus 5.5's $4 / $20 per
   million that is about $13 for generation, against about $0.32 on Haiku 5.5, if Opus thinks
   about as long. The judge's cost doesn't change.
-- **Run**: `gen-v7-opus`: `generate --prompt v7-branches`, `gate`, `judge` (v11), `analyze
+- **Run**: `gen-v7-opus` and `gen-v1.1-opus`: `generate --prompt v7-branches` (and `v1.1-baseline`), `gate`, `judge` (v11), `analyze
   --compare-to gen-v7-branches`, `iterate b`; hand-check D3-D5 and check-after-fix on 10 items.
 - **Hypothesis**: D1 rises from 78% to >= 88%, and the no-how group falls from 8 to 3 or
   fewer. D6 stays >= 83%, D2-D5 >= 95%. Failure rate falls to <= 18% (the brief's target).

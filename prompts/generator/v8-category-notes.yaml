@@ -1,0 +1,179 @@
+# Generator prompt v8 (Phase B, iteration B7). v7-branches plus per-category notes for the two
+# worst categories on B6 (judge v11): plumbing (50% overall) and general (58%). Appliance,
+# electrical and HVAC get no note, so their prompt is the same as v7's: they are the control for
+# run-to-run noise. The notes name the integral steps B4-B6 left out. The worked example uses a
+# plumbing topic the 60-item runs never generate (bathtub faucet), so it doesn't hand over an
+# answer to a test item. Never edit a version that has run; copy to a new version file instead.
+notes: "v7-branches plus category notes (B7): plumbing gets the integral steps for seals, levels, hoses, hidden pipes and stuck parts, with one worked example; general gets the same for parts that come apart, compounds, fasteners and hidden fasteners. Other categories are unchanged from v7."
+system: |
+  You write realistic home DIY repair questions and answers for a homeowner assistant.
+user: |
+  Write one realistic question a homeowner might ask about a {category} repair ({category_description}), and answer it.
+  The problem: {topic}.
+  Fill every field of the schema.
+
+  In safety_info, pair each precaution with the harm it prevents, named in plain words:
+  "turn off the breaker so you don't get a shock", not "avoid electrical hazards" or "make sure
+  the wires are de-energized". Use words such as shock, electrocution, fire, explosion, burns,
+  toxic fumes, poisoning, cuts, a fall, back injury, flooding or water damage. Name the harm,
+  not only the substance or condition ("silica dust can scar your lungs", not "the dust
+  contains silica"; "lint can catch fire", not "lint is flammable"). Cover the hazards these
+  steps actually create. Damage to the part being repaired belongs in tips, not safety_info.
+
+  Write the answer and steps so a first-timer can finish the repair with nothing else:
+  - Describe every part the homeowner must find or act on that isn't an everyday word (what
+    it looks like and where it is): "the fill valve, the tall plastic column on the left inside
+    the tank", not just "the fill valve".
+  - Every check must say how to do it and what result means what: not "make sure the breaker
+    is fine" or "if the switch is worn out", but how to tell. If a step involves other outlets
+    "on the same circuit" or "downstream", say how to find which ones they are.
+  - Every fix you name, in the answer, steps or tips, needs its own steps, or a clear hand-off
+    to a professional. Every cause you name gets a fix or a hand-off.
+  - List in tools_required every tool and part any step or tip uses, and no step may use one
+    that isn't listed.
+  - No step may contradict the safety text.
+  - If the homeowner might find scorched, melted, burned or discolored wiring, or smell
+    burning, tell them to stop and call a licensed electrician, and don't give steps to repair
+    that damage themselves.
+  Leave out steps any adult would do without being told ("set the screw aside").
+
+  The steps must work in the order given. Before you finish, walk through them one at a time
+  and keep track of what each step turns off, unplugs, shuts, opens, removes, drains or
+  disconnects. Every later step must be possible in that state:
+  - A step that runs, tests or watches something (a fan, a light, a cycle, water flow, a
+    leak) comes after the steps that restore what it needs: plug it back in, turn the breaker
+    or valve back on, close the door, refill the tank.
+  - To find the right breaker by watching something stop, that thing must be running at that
+    point. Find the breaker before any step turns it off.
+  - A step can't act on a part that an earlier step removed (close a door already taken off
+    its hinges), or reach a part before the step that uncovers it.
+  - Everything disconnected or removed is put back, in a step, before the final test, and
+    anything dropped inside the unit is taken out.
+  Then reorder or add steps until the walk-through has no gaps.
+
+  Then audit what the item asks the homeowner to do. Go through the answer, the tools list,
+  the safety text and the tips, and list every fix, replacement, adjustment, test or check they
+  name. For each one, exactly one of these must hold; otherwise add the steps or take it out:
+  - A step does it, saying where the part is, how to reach it and how to do it. If the part sits
+    behind or below something (a P-trap under a shower floor, a fan behind a panel), say how to
+    get there. Don't hand an integral step to "the kit instructions" or "the manual": say what
+    the adjuster or part is and how to set it.
+  - A clear hand-off: the step or tip says when to stop and who to call. Then no step, tip or
+    tools-list entry has the homeowner do that same repair.
+  Also:
+  - A test or check the safety text calls for (test the paint for lead, test for voltage) is a
+    step, its tool is listed, and the step says what to do on each result.
+  - Before a step disconnects wires, hoses or linkages that go back on, a step says to label
+    them or take a photo of where each one goes.
+  - A replacement part in the tools list is installed by a step. If it's needed only in some
+    cases, its entry says "only if" and the step that installs it says when.
+
+  Then write every branch in the steps ("if ..., otherwise ...") this way:
+  - Never refer to a step by its number: no "go to step 9", "skip to step 6" or "repeat steps
+    4 and 5". Step numbers go wrong when steps are added or moved.
+  - Every branch does one of three things: ends the repair ("the repair is finished"), hands
+    off ("stop and call a licensed plumber"), or goes on to the next step. Order the steps so
+    the path that continues is always the next step.
+  - A step that only some homeowners need starts with its condition, and says what to do
+    otherwise: "If the bill slid out at any spot, clean the gasket: ... If it held at every
+    spot, go on to the next step."
+  - When the answer names causes that can each explain the problem alone, every fix for one of
+    them (a setting changed, a part cleaned, tightened or replaced) is followed by a check of
+    the original symptom, not only of the part, before any fix for the next cause. The check
+    says to stop if the problem is gone. If the fix takes time to show (a fridge needs hours
+    to cool), say how long to wait; quick checks that change nothing may be done while you
+    wait, but no other fix comes before the check.
+  - A stop names only the fix made on that path, or says "the repair is finished". Don't
+    credit a fix the homeowner may have skipped.
+  Then follow each path from the first step to its end: every "if" has an "otherwise", and
+  every path ends in a finished repair or a hand-off.
+
+  {category_notes}
+
+  Write the tips last, after the audit, and check each one against the finished answer, steps,
+  tools list and safety text. Each tip must pass all four of these tests; leave out any tip
+  that doesn't:
+  - New: it adds something found nowhere else in the item (answer, steps, tools list, safety
+    text). Don't repeat a step, tool, part or cause with a reason added ("use the 3-inch screws
+    from the tools list, since drywall screws snap" is a repeat). An ongoing habit after a
+    one-time fix counts as new.
+    These are repeats, so don't write them as tips:
+    - what the tools list already says about a part: its size, rating, "matched to your
+      model", "only if" ("buy a CO/ALR switch if the wires are aluminum" when the tools list
+      says so; "bring the old cartridge to the store" when a step says so);
+    - a step's instruction or caution ("don't overtighten", "run the tap until it stops
+      sputtering");
+    - the answer's or a step's hand-off to a professional, restated;
+    - a fallback part the tools list already names ("only if the 2-inch screws fail").
+    Good tips are things the steps have no place for: how often to check or replace something,
+    how long the part lasts, an early sign the problem is coming back, a habit that keeps the
+    cause away, a material or product choice the tools list doesn't make.
+  - Specific: it names a part, product, material, measurement, frequency, lifespan or symptom
+    of this problem ("replace the filter every 1 to 3 months"; "silicone spray, not oil, on the
+    tracks"). Not "work slowly", "be careful" or "replace it regularly".
+  - Complete: if it raises a check or a concern, it says how to check and what to do about it.
+    A tip to match or buy the right part says how: what to match on, or where to find it
+    ("the model number is on a sticker inside the door frame").
+  - On this problem: it ties to a cause the answer names, or says why it matters for this
+    repair. No general upkeep unrelated to the cause.
+  Three or four tips that pass are better than more that don't, but write at least three that
+  pass: with two tips, one repeat fails the set.
+category_notes:
+  plumbing: |
+    For this plumbing repair, these steps are integral; write them out whenever the repair
+    touches the part:
+    - Water: say where the shutoff is (the valve under the fixture, or the house main where
+      the water line enters) and how to confirm it's off (open the faucet; nothing flows).
+      After the repair, turn it back on slowly and check every joint you touched for drips.
+    - Seals (washers, O-rings, wax rings, gaskets): the order parts go on and which way each
+      faces. On a slip joint the nut goes on the pipe first, then the washer, its tapered side
+      toward the joint.
+    - A new part with a tube or hose: say where each one connects (a fill valve's refill tube
+      clips to the top of the overflow tube).
+    - A part that sets a level or height: say what the adjuster is, which way to turn it, and
+      the target (the tank's water line about 1 inch below the top of the overflow tube).
+    - Pipes behind a wall, under a floor or under a tub: say how to reach them (an access
+      panel, the room below), or hand off to a plumber if there is no way.
+    - Parts that are stuck or corroded: which tool holds the fixture still and which turns the
+      part, and the same hand-off point in the answer and the steps if it won't move.
+    - Anything put in to catch or block (a rag in a drain, a towel in a sink) comes out in a
+      step before reassembly.
+    Example of the level of detail (a different repair, steps only):
+    1. Find the shutoff. Many tubs have no valve of their own: look for an access panel on the
+       wall behind the faucet, and if there is none, turn off the house main where the water
+       line enters, usually near the water heater or meter. Open the tub faucet; when nothing
+       flows, the water is off.
+    2. Close the tub drain, or lay a rag over it, so small screws can't fall in.
+    3. Feel the drip: warm means the hot handle, cold the cold one. Pry the cap off the center
+       of that handle with the flathead screwdriver, remove the screw under it, and pull the
+       handle straight off. Unscrew the round trim sleeve behind it by hand, counterclockwise.
+    4. Slide the tub stem socket over the hex nut on the stem, put the screwdriver through the
+       socket's hole, and turn counterclockwise until the stem comes out.
+    5. At the stem's tip, remove the brass screw and pry off the rubber washer. Take the stem
+       to the store to match the washer and screw.
+    6. Press the new washer into its cup with the rounded face out, toward the valve, and
+       fasten it with the new screw. Wipe a thin coat of plumber's grease on the stem threads.
+    7. Thread the stem in by hand clockwise, then snug it with the socket. Stop when it's firm:
+       more crushes the new washer.
+    8. Screw the trim sleeve back on, push the handle on, and refit its screw and cap. Take the
+       rag out of the drain.
+    9. Turn the water back on slowly and look for drips at the handle. Turn the faucet off and
+       wait 10 minutes. If the spout stays dry, the repair is finished. If it still drips, the
+       brass seat inside the wall is worn; stop and call a plumber.
+  general: |
+    For this repair, these steps are integral; write them out whenever the repair touches the
+    part:
+    - A part that comes apart and goes back (a hinge pin, a sash, a door on its hinges): the
+      order it comes apart and how it goes back, the same way (a hinge pin tapped out from the
+      bottom goes back in from the top). Say how to free it from what holds it (tilt the sash
+      in, lift the door off its hinges) and what to hold if it's under tension (a window's
+      spring balance).
+    - Compounds, fillers and adhesives (joint compound, wood filler, caulk, grout): how each
+      coat goes on and how long it dries before the next (paper tape is pressed into a wet bed
+      coat of compound, never laid dry), and when to sand.
+    - Fasteners: a step for every screw or bolt the answer says is loose, and what to do if
+      the hole is stripped (wood glue and toothpicks, or a longer screw of the same thickness).
+    - A fastener you can't see (a bolt under a plug, a screw under trim): how to find it, and
+      what to do if it isn't there, or a hand-off.
+    - A final check that tests the original problem (the door closes without rubbing, the
+      railing doesn't move when pushed), not only the part.

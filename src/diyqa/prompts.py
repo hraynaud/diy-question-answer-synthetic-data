@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import yaml
 
@@ -17,6 +17,9 @@ class PromptTemplate:
     user: str
     notes: str = ""
     ask_reasons: bool = False  # judge only: also return a reason for each failed dimension
+    # generator only: extra text for one category, filled in where the user prompt has
+    # {category_notes} (empty for categories without a note)
+    category_notes: dict[str, str] = field(default_factory=dict)
 
     def render_user(self, **params: str) -> str:
         return self.user.format(**params)

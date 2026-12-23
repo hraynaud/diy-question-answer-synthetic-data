@@ -120,3 +120,32 @@ def test_reasks_recorded_per_item():
     recs = _gen(FakeClient([item(), item()], reasks=[0, 3]), 2)
     assert [r.reasks for r in recs] == [0, 3]
     assert [r.reasks for r in load_generated("r")] == [0, 3]
+
+
+# ---------- category notes (v8-category-notes onward) ----------
+
+
+def test_category_notes_reach_only_their_category(tmp_path, monkeypatch):
+    from diyqa import prompts
+
+    gen_dir = tmp_path / "prompts" / "generator"
+    gen_dir.mkdir(parents=True)
+    (gen_dir / "notes.yaml").write_text(
+        "system: SYS\n"
+        "user: |\n"
+        "  Repair: {category}.\n"
+        "  {category_notes}\n"
+        "category_notes:\n"
+        "  plumbing: PLUMBING NOTE\n"
+    )
+    monkeypatch.setattr(prompts, "PROMPTS_DIR", tmp_path / "prompts")
+    client = FakeClient([item()] * 2)
+    generate(_job(client, "notes"), 2, [Category.PLUMBING, Category.HVAC])
+    assert "PLUMBING NOTE" in _user_prompt(client, 0)
+    assert "PLUMBING NOTE" not in _user_prompt(client, 1)
+
+
+def test_prompt_without_category_notes_renders_unchanged():
+    client = FakeClient([item()])
+    generate(_job(client, TOPIC_PROMPT), 1, [Category.PLUMBING])
+    assert "{category_notes}" not in _user_prompt(client, 0)

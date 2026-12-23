@@ -18,9 +18,9 @@ TRUSTED_JUDGE = "v11"
 @dataclass(frozen=True)
 class Settings:
     # instructor.from_provider strings, e.g. "anthropic/claude-sonnet-5-5"
-    # Haiku 5.5 through B6; Opus 5.5 from B7, after two prompt rounds stalled at 25-27%
-    # failure. The generator must stay a different model from the judge (Sonnet 5.5).
-    generator_model: str = "anthropic/claude-opus-5-5"
+    # Haiku 5.5. B8 (planned, only if B7 misses the target) switches to Opus 5.5. The
+    # generator must stay a different model from the judge (Sonnet 5.5).
+    generator_model: str = "anthropic/claude-haiku-5-5"
     judge_model: str = "anthropic/claude-sonnet-5-5"
     # These models reject a non-default temperature, so the brief's "judge at a lower
     # temperature" can't be set. Effort (low|medium|high|xhigh|max) is the knob they take:

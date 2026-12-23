@@ -226,6 +226,7 @@ def _generate_one(
         category=category.value,
         category_description=CATEGORY_DESCRIPTIONS[category],
         topic=topic or "",
+        category_notes=job.template.category_notes.get(category, ""),
     )
     fields = {
         "trace_id": trace_id,
