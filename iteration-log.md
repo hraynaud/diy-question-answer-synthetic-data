@@ -18,7 +18,7 @@
 | B3 | B | Generator `v4-tips`: tips pass D-016's literal test | - | 53% judge (B2 73%) | Keep; D3–D5 hand-check 10/10 pass |
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 | B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
-| B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | pending | Planned |
+| B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1110,3 +1110,34 @@
   itself is about 800 words, roughly 1,100 tokens: most of B5's 7,900 output tokens are
   thinking, which grows with each walk-through and audit. The cut-off items ran out while
   thinking. No length limit in B6 (it would be a second change, and nothing scores length).
+- **Result** (judge v11, 59 items): the targeted group is gone, but the failure rate didn't
+  move. Failure 25% -> 27% (16 items; 17 of 60, 28%, counting the cut-off item as a fail).
+  D1 77% -> 78%, D6 96% -> 95%, D2-D5 100%. Plumbing is the worst category (50% overall). 1 of
+  60 items hit the 21,000-token limit (049), down from 3 at 16,000.
+  - Cross-reference group: 6 -> 0. Only 1 item still cites a step number, and it doesn't fail
+    for it.
+  - Hypothesis refuted on its predictions (D1 >= 85%, failure <= 18%), though none of the
+    refuted-if conditions is met.
+- **D1 fail reasons** (13 items, from v11's reasons):
+  - A fix or integral step with no how (8, from 2 on B5): 006 (no step frees the dishwasher's
+    mounting brackets), 007 and 052 (fill valve swap: refill tube never clipped to the overflow
+    tube, valve height never set), 032 (slip-joint washer's bevel not oriented), 040 (sash not
+    freed from the shoe, spring balance not held), 045 (loose cup screws named, never
+    tightened), 055 (tape laid dry, never bedded in compound), 059 (new grille never screwed
+    down; "duct boot" undescribed).
+  - A step that doesn't work in the state given (2): 017 (outlet slots tested live after
+    "skip finding the breaker"), 050 (no plug over the bolt; a still-wobbling rail ends "the
+    repair is finished").
+  - A contradiction (2): 051 (a tip tests a hot oven door; the safety text says wait an hour),
+    057 (the answer sends a stuck nut to a plumber; a step sends it to the washer steps).
+  - A wrong fact (1): 008 (stop on black wire, the normal hot-wire color).
+- **D6 fails** (3): 013, 020, 037 (repeats, and symptom tips with no action).
+- **Reading: the same hard topics keep failing, each time on the next flaw.** 032 (P-trap
+  washers), 040 (window sash) and 052 (toilet fill valve) fail D1 in B4, B5 and B6; 008, 051 and
+  057 in B5 and B6. Each run fixes the flaw the judge named, and the judge names the next one.
+  The new no-how fails are repair knowledge a first-timer's guide needs (the refill tube, the
+  washer bevel, bedding the tape), not a pattern a prompt rule names. Prompt rules have
+  removed every named group so far (state and order, no-how, tip repeats, cross-references),
+  and the failure rate has stalled at 25-27% for two runs.
+- **Hand-check**: `docs/runs/gen-v7-branches-d3d5-check.md` (items 001-010, with the
+  check-after-fix column), pending.
