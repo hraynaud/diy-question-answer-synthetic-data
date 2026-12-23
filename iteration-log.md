@@ -19,8 +19,8 @@
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 | B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
 | B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check 10/10 pass |
-| B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | pending | Planned |
-| B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | On hold: runs only if B7 misses the target |
+| B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | 14% judge (B6 27%; baseline 92%, 85% reduction) | Keep: meets the <= 18% target; D3–D5 hand-check pending |
+| B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1183,6 +1183,51 @@
 - **Refuted if**: plumbing or general stays below 67% (4 or more fails), or the control
   categories gain 3 or more fails.
 - **Then**: if failure is <= 18%, Phase B ends on Haiku with prompting alone. If not, B8.
+- **Result** (judge v11, 59 items; 2026-12-23): failure 27% -> 14% (8 items; 9 of 60, 15%,
+  counting the cut-off item as a fail). Against the v1.1 baseline (92% on v11) that is an 85%
+  reduction (84% counting the cut-off), past the brief's 80%. D1 78% -> 92% (13 -> 5 fails),
+  D6 95% -> 95% (3 fails), D2-D5 100%. Hypothesis holds; no refuted-if condition is met.
+  1 of 60 items hit the 21,000-token limit (013), as in B6 (049). Median output tokens
+  9,735 -> 10,984 (max 18,813 -> 17,114).
+
+  | Category | B6 fails | B7 fails | B7 overall |
+  |---|---|---|---|
+  | Plumbing (notes) | 6 of 12 | 1 of 12 | 92% |
+  | General (notes) | 5 of 12 | 3 of 12 | 75% |
+  | Appliance (control) | 2 of 12 | 1 of 12 | 92% |
+  | Electrical (control) | 2 of 12 | 1 of 11 | 91% |
+  | HVAC (control) | 1 of 11 | 2 of 12 | 83% |
+  | **Notes total** | 11 of 24 | 4 of 24 | 83% |
+  | **Control total** | 5 of 35 | 4 of 35 | 89% |
+
+  - The drop is in the noted categories: 11 -> 4 fails there, 5 -> 4 in the control. (The
+    starting point above says 4 control fails in B6; the count is 5: 006, 051, 008, 013, 059.)
+  - The control is the first measure of noise: same prompt, and the fail count barely moves
+    (5 -> 4), but the items do: of B6's 5 control fails only 008 fails again, on D6 this time
+    rather than D1. Per item, a run-to-run flip is common; per category, a change of 1-2
+    fails is noise.
+  - With 12 items per category the targeted effect is suggestive, not proven: plumbing 6 -> 1
+    is the clearest; general 5 -> 3 is within the noise the control shows.
+- **D1 fail reasons** (5 items, from v11's reasons):
+  - A contradiction (3): 016 (step 1 keeps the dryer unplugged until the final test; steps 3
+    and 8 plug it in), 024 (reach a duct damper lever vs safety "not beyond your fingertips";
+    grille never removed again), 032 (a tip says always replace the trap washers; step 5 keeps
+    good ones).
+  - A step that doesn't work as written (2): 005 (no mesh patch for a hole of about 2 inches;
+    a 4-inch patch can't leave a 1-inch margin on a 3-inch hole), 049 (millivolt test probes
+    the valve body with the thermocouple unscrewed).
+  - The no-how group, B6's largest (8), is gone: no D1 fail is a missing step.
+- **D6 fails** (3): 008, 010, 055, each "two of three tips weak", mostly a tip repeating a
+  step or the tools list.
+- **Reading**: the hard plumbing topics now pass (007, 052 fill valve; 017, 057) except 032,
+  which fails again on its next flaw, a tip that contradicts a step. The remaining fails are
+  small and scattered (contradictions, one wrong technique each), not a group a rule names.
+  The caveat above stands: the notes name fixes for topics in the rotation, so B7 shows the
+  seen failures corrected, not that the generator handles new repairs.
+- **Hand-check**: `docs/runs/gen-v8-category-notes-d3d5-check.md` (items 001-010, with the
+  check-after-fix column), pending.
+- **Next**: Phase B ends on Haiku 5.5 with prompting alone; B8 (Opus) is not needed. Next is
+  the final run with >= 20 blind human labels.
 
 ### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
 - **Date**: 2026-12-22
