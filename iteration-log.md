@@ -19,6 +19,7 @@
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 | B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
 | B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check pending |
+| B7 | B | Generator model Haiku 5.5 -> Opus 5.5, prompt `v7-branches` unchanged | - | pending | Planned |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1141,3 +1142,29 @@
   and the failure rate has stalled at 25-27% for two runs.
 - **Hand-check**: `docs/runs/gen-v7-branches-d3d5-check.md` (items 001-010, with the
   check-after-fix column), pending.
+
+### Iteration B7: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
+- **Date**: 2026-12-22
+- **Starting point** (`gen-v7-branches`, judge v11, 59 items): failure 27% (16 items; 28%
+  counting the cut-off item), D1 78% (13 fails), D6 95%, D2-D5 100%. Two prompt rounds (B5, B6)
+  removed their target groups but left the failure rate at 25-27%: the remaining D1 fails are
+  repair knowledge (refill tube, washer bevel, bedding drywall tape, black hot wires), and the
+  same hard topics (032, 040, 052) fail on the next flaw each run.
+- **Change**: `generator_model` in `config.py` goes from `claude-haiku-5-5` to
+  `claude-opus-5-5`. The prompt stays `v7-branches`, effort stays `medium`, max_tokens 21,000.
+  The judge stays Sonnet 5.5, so generator and judge remain different models.
+- **Why a model change, not a prompt change**: the brief allows switching the model
+  (Step 2's "improve the prompt or switch model"). The remaining fails need knowledge of each
+  repair, which no rule names; a stronger model has more of it.
+- **Cost**: B6 used about 191K input and 605K output tokens. At Opus 5.5's $4 / $20 per
+  million that is about $13 for generation, against about $0.32 on Haiku 5.5, if Opus thinks
+  about as long. The judge's cost doesn't change.
+- **Run**: `gen-v7-opus`: `generate --prompt v7-branches`, `gate`, `judge` (v11), `analyze
+  --compare-to gen-v7-branches`, `iterate b`; hand-check D3-D5 and check-after-fix on 10 items.
+- **Hypothesis**: D1 rises from 78% to >= 88%, and the no-how group falls from 8 to 3 or
+  fewer. D6 stays >= 83%, D2-D5 >= 95%. Failure rate falls to <= 18% (the brief's target).
+  Truncations stay at 1 or fewer.
+- **Refuted if**: D1 stays below 83%, or the failure rate stays above 22%, or D2-D5 drop 10
+  points or more.
+- **Reporting**: the before/after against the baseline then mixes a prompt change and a model
+  change. The write-up gives B6 (Haiku, v7) next to B7 (Opus, v7) so the model's share shows.
