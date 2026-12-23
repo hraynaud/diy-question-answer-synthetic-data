@@ -19,7 +19,7 @@
 | B4 | B | Generator `v5-step-order`: steps walked through for state and order (D1) | - | 42% judge (B3 53%) | Keep; D3–D5 hand-check 10/10 pass; D1: judge misses 008, 009 adds a D-015 rule |
 | B5 | B | Generator `v6-fix-steps`: every fix, check and part gets steps or a hand-off, check after each fix (D1); tips written last, no repeats (D6) | - | 25% judge (B4 42%) | Keep; D3–D5 hand-check 10/10 pass; check-after-fix fails 2 of 10 |
 | B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check 10/10 pass |
-| B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | 14% judge (B6 27%; baseline 92%, 85% reduction) | Keep: meets the <= 18% target; D3–D5 hand-check pending |
+| B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | 14% judge (B6 27%; baseline 92%, 85% reduction) | Keep: meets the <= 18% target; D3–D5 hand-check 10/10 pass |
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
 
 <!-- One entry per prompt change (generator or judge):
@@ -1225,7 +1225,8 @@
   The caveat above stands: the notes name fixes for topics in the rotation, so B7 shows the
   seen failures corrected, not that the generator handles new repairs.
 - **Hand-check**: `docs/runs/gen-v8-category-notes-d3d5-check.md` (items 001-010, with the
-  check-after-fix column), pending.
+  check-after-fix column). Result (the user's labels, 2026-12-23): D3-D5 10/10 pass, matching
+  the judge; check-after-fix passes on all 10.
 - **Next**: Phase B ends on Haiku 5.5 with prompting alone; B8 (Opus) is not needed. Next is
   the final run with >= 20 blind human labels.
 

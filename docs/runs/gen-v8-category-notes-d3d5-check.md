@@ -65,7 +65,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 002 (plumbing)
 
@@ -110,7 +110,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 003 (electrical)
 
@@ -147,8 +147,9 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y  | Y |
 
+There should be a step between 4 & 5 where the existing switch is tested. 
 ## 004 (hvac)
 
 **Question:** My furnace filter looks gray and clogged and the air from the vents feels weak. How do I replace the filter myself?
@@ -181,7 +182,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 005 (general)
 
@@ -226,7 +227,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
 
 ## 006 (appliance)
 
@@ -272,7 +273,9 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| Y | Y | Y | Y |
+
+* removing and reinstalling the kick plate is superfluous
 
 ## 007 (plumbing)
 
@@ -308,7 +311,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 008 (electrical)
 
@@ -347,7 +350,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 009 (hvac)
 
@@ -383,7 +386,7 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
 
 ## 010 (general)
 
@@ -418,4 +421,4 @@ before any fix for the next cause? Mark n/a if the item names only one cause.
 
 | D3 tools | D4 scope | D5 context | Check after fix |
 |---|---|---|---|
-|  |  |  |  |
+| y | y | y | y |
