@@ -1093,4 +1093,20 @@
 - **Risk**: B5 had 3 of 60 items cut off at the 16,000-token limit, and v7 is longer again.
   Dropped items are likely the longest, multi-cause ones, the items most likely to fail, so a
   rise in truncations would flatter the failure rate. Count them, and report the rate both out
-  of the items judged and with truncations counted as fails.
+  of the items judged and with truncations counted as fails. `max_tokens` goes from 16,000
+  to 21,000 for this run (`config.py`; the SDK refuses non-streaming calls above about 21,333).
+  It applies to the judge too, which never came near the old limit.
+- **Length so far** (mean words per item; median output tokens, thinking included):
+
+  | Run | Answer | Steps | Safety | Tips | Output tokens (max) |
+  |---|---|---|---|---|---|
+  | baseline | 96 | 156 | 50 | 70 | 908 (1,365) |
+  | B2 | 94 | 420 | 130 | 112 | 3,846 (6,409) |
+  | B3 | 93 | 332 | 111 | 94 | 4,292 (7,777) |
+  | B4 | 85 | 399 | 113 | 103 | 5,728 (9,709) |
+  | B5 | 94 | 508 | 116 | 95 | 7,903 (14,170) |
+
+  Steps are 3x the baseline, and safety text over 2x, since B2 (D-013's harms). But the item
+  itself is about 800 words, roughly 1,100 tokens: most of B5's 7,900 output tokens are
+  thinking, which grows with each walk-through and audit. The cut-off items ran out while
+  thinking. No length limit in B6 (it would be a second change, and nothing scores length).

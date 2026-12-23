@@ -64,7 +64,7 @@ def test_sends_effort_and_max_tokens_not_temperature():
     kw = client.calls[0]
     assert "temperature" not in kw
     assert kw["output_config"] == {"effort": "high"}
-    assert kw["max_tokens"] == FAST.max_tokens == 16000
+    assert kw["max_tokens"] == FAST.max_tokens == 21000
 
 
 def test_retries_transient_error_wrapped_by_instructor():

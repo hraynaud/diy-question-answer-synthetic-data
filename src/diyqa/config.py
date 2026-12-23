@@ -27,7 +27,9 @@ class Settings:
     temperature: int = None
     generator_effort: str = "medium"
     judge_effort: str = "high"
-    max_tokens: int = 16000  # room for thinking plus the answer; non-streaming calls
+    # Room for thinking plus the answer. Raised from 16000 for B6 (3 of 60 B5 items were cut
+    # off). The SDK refuses non-streaming calls above about 21333 (its 10-minute estimate).
+    max_tokens: int = 21000
     max_retries: int = 3  # Instructor's re-asks when output fails validation
     request_delay_s: float = 0.5  # simple rate limiting between calls
     max_attempts: int = 4  # tries on rate limits and server errors
