@@ -1242,7 +1242,7 @@
   --split holdout` (all 20 in one split, so agreement is read on 20 items, not two halves
   of 10), then `judge` (v11), `analyze --compare-to gen-v1.1-baseline`.
 - **Pass if**: judge failure <= 18% (overall pass >= 82%, and > 80% below the baseline's 92%);
-  human failure on the 20 labelled items well below the baseline's human 43%, and <= 20%;
+  human failure on the 20 labelled items <= 20% (baseline: 93% on my 60 labels, 56 fail);
   human/judge agreement >= 80% on every dimension (D-017's revisit trigger); no D3-D5 fail
   in the hand labels that the judge passes.
 - **If it misses**: a judge failure of 19-22% is within the run-to-run noise B7's control
