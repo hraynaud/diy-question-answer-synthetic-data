@@ -64,7 +64,7 @@ def test_label_passes_the_target_and_split(monkeypatch):
 
 def test_judge_labels_the_gated_items(monkeypatch, capsys):
     make_gated_run("r", 1, S)
-    monkeypatch.setattr(step4_judge, "judge_client", lambda: FakeClient([DimScores(**ALL)]))
+    monkeypatch.setattr(step4_judge, "client_for", lambda model: FakeClient([DimScores(**ALL)]))
 
     cli.main(["judge", "--run", "r", "--judge", "v1"])
 

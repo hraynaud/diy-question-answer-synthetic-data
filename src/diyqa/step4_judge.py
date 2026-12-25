@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 from diyqa import jsonl, prompts
 from diyqa.config import SETTINGS, RunPaths, Settings
-from diyqa.llm import LLMClient, ask_llm_for, judge_client
+from diyqa.llm import LLMClient, ask_llm_for, client_for
 from diyqa.schemas import DimScores, JudgeVerdict, LabelRecord
 from diyqa.step2_gate import passed_items
 
@@ -83,5 +83,11 @@ def _reasons(parsed: DimScores) -> dict[str, str] | None:
     return None
 
 
+def judge_model_for(judge_version: str, settings: Settings = SETTINGS) -> str:
+    """The model a judge prompt runs on: its own `model` if it names one, else the setting."""
+    return prompts.load("judge", judge_version).model or settings.judge_model
+
+
 def run(run_name: str, judge_version: str) -> None:
-    judge(run_name, judge_version, judge_client(), SETTINGS.judge_model)
+    model = judge_model_for(judge_version)
+    judge(run_name, judge_version, client_for(model), model)

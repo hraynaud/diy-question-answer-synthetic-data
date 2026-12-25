@@ -21,7 +21,8 @@
 | B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check 10/10 pass |
 | B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | 14% judge (B6 27%; baseline 92%, 85% reduction) | Keep: meets the <= 18% target; D3–D5 hand-check 10/10 pass |
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
-| Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | 65% (D1, holdout, blind) | 29% judge (B7 14%) / 25% human (20 items) | Misses: decision pending |
+| Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | 65% (D1, holdout, blind) | 29% judge (B7 14%) / 25% human (20 items) | Misses: judge model test next |
+| J1 | A | Judge `v11-opus`: v11's text unchanged, run on Opus 5.5 instead of Sonnet 5.5 | pending | pending | Planned |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1276,6 +1277,31 @@
   back and pulls it out again; 025 gives a pipe check that can't be done from above (it
   fails safe, and the screw can't reach a pipe); 037 names a double breaker without a way to
   tell which one, though its voltage test catches a wrong guess.
+
+### Iteration J1: the v11 rubric on Opus 5.5 (judge model test)
+- **Date**: 2026-12-25
+- **Why**: the final run's blind labels put D1 agreement at 65%: the judge caught none of my
+  4 D1 fails, which were items that assume a house or hardware the reader may not have (030,
+  048, 060) and a contradiction (044). A stronger model may know the hardware better. If it
+  does, the judge moves to Opus and the generator to Sonnet (still a different model from the
+  judge); if not, the judge stays Sonnet and B8 (Opus generator) runs.
+- **Change**: `prompts/judge/v11-opus.yaml` is v11 with an added `model:
+  anthropic/claude-opus-5-5`. Judge prompt files can now name their own model (`prompts.py`,
+  `step4_judge.judge_model_for`, tested in `tests/test_step4.py`), so the Opus labels go to
+  their own files (`step4_judge_labels.v11-opus.jsonl`) and v11 on Sonnet stays as it was.
+  `judge_model` in `config.py` is unchanged. Effort stays `high`.
+- **Run**: `judge --judge v11-opus` on `gen-v1.1-baseline` (60 items, my 60 labels: tune and
+  holdout) and `gen-v8-final` (59 items, my 20 blind holdout labels); `analyze --judge
+  v11-opus` on both. No new labels; the 80 I have are the reference. The final run's 20 labels
+  stay as labelled blind (none changed after reading v11's reasons for 007, 056 and 059).
+- **Hypothesis**: on `gen-v8-final`, D1 agreement rises from 65% to >= 80%, and Opus catches at
+  least 2 of my 4 D1 fails. On the baseline, no dimension's agreement falls more than 5 points
+  below v11 on Sonnet.
+- **Adopt Opus as judge if**: both hold. Then the generator moves to Sonnet 5.5, and every
+  run compared in the write-up is re-judged on `v11-opus`.
+- **Refuted if**: final-run D1 agreement stays below 80%, or the baseline loses more than 5
+  points on any dimension. Then the judge stays v11 on Sonnet, B8 runs, and the D1 gap goes in
+  the write-up as a limitation.
 
 ### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
 - **Date**: 2026-12-22

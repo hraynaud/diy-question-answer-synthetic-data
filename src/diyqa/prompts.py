@@ -20,6 +20,9 @@ class PromptTemplate:
     # generator only: extra text for one category, filled in where the user prompt has
     # {category_notes} (empty for categories without a note)
     category_notes: dict[str, str] = field(default_factory=dict)
+    # judge only: the model this prompt runs on, if not settings.judge_model. Lets the same
+    # rubric be re-measured on another model under its own version (and its own label file).
+    model: str = ""
 
     def render_user(self, **params: str) -> str:
         return self.user.format(**params)
