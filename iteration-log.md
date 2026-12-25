@@ -22,7 +22,7 @@
 | B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | 14% judge (B6 27%; baseline 92%, 85% reduction) | Keep: meets the <= 18% target; D3–D5 hand-check 10/10 pass |
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
 | Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | 65% (D1, holdout, blind) | 29% judge (B7 14%) / 25% human (20 items) | Misses: judge model test next |
-| J1 | A | Judge `v11-opus`: v11's text unchanged, run on Opus 5.5 instead of Sonnet 5.5 | pending | pending | Planned |
+| J1 | A | Judge `v11-opus`: v11's text unchanged, run on Opus 5.5 instead of Sonnet 5.5 | 55% (D1, final holdout; v11 65%); baseline D2 holdout 80% (v11 93%) | 46% judge on final (v11 29%); 95% on baseline (v11 92%) | Refuted: judge stays v11 on Sonnet |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1302,6 +1302,27 @@
 - **Refuted if**: final-run D1 agreement stays below 80%, or the baseline loses more than 5
   points on any dimension. Then the judge stays v11 on Sonnet, B8 runs, and the D1 gap goes in
   the write-up as a limitation.
+
+- **Result** (2026-12-25): **refuted on both conditions.** Judge stays v11 on Sonnet 5.5.
+  - Final run (20 blind labels): D1 agreement 65% -> 55%. Opus catches 1 of my 4 D1 fails (044,
+    the frost contradiction) and misses 030, 048, 060, the house and hardware assumptions the
+    test was for. It fails 6 items I pass (Sonnet: 3). Judge failure 29% -> 46%.
+  - Baseline (my 60 labels), agreement v11 Sonnet -> Opus: D1 96% -> 87% tune, 87% -> 80%
+    holdout; D2 96% -> 89%, 93% -> 80%; D6 82% -> 73% tune, 93% -> 93% holdout; D3-D5 within 2
+    points. D1 and D2 lose 7-13 points, past the 5-point limit. The losses are passes
+    Opus fails (D2 holdout passes kept 4/5 -> 2/5, tune 15/17 -> 12/17): Opus is stricter on
+    every dimension, not better aligned with my labels.
+- **What Opus fails that I pass** (final run, D1): 016 (steps run the dryer before the duct is
+  cleared, against the safety text), 020 (no fix for stains in intact grout), 025 (no case for
+  a squeak between joists), 046 (reseats a fridge gasket into a cabinet groove; the gasket sits
+  on the door), 056 and 059 (as Sonnet). Several look like real flaws I missed, two of them
+  (025, 046) the same kind of hardware assumption I failed elsewhere. Reading them after
+  labelling, I can't correct my labels without bias, so the blind numbers above stand.
+- **Reading**: no single labeler finds every flaw. On the final run's 20 items my D1 fails
+  overlap Opus's on one item (044) and Sonnet's on none; the two models share 056 and 059. A stronger model doesn't close the gap; it
+  finds a different set. This goes into the write-up as the main limitation: the judge
+  failure rate and my own each undercount.
+- **Then**: B8 (Opus generator), per the plan above, if the user approves its cost.
 
 ### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
 - **Date**: 2026-12-22
