@@ -23,6 +23,7 @@
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
 | Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | 65% (D1, holdout, blind) | 29% judge (B7 14%) / 25% human (20 items) | Misses: judge model test next |
 | J1 | A | Judge `v11-opus`: v11's text unchanged, run on Opus 5.5 instead of Sonnet 5.5 | 55% (D1, final holdout; v11 65%); baseline D2 holdout 80% (v11 93%) | 46% judge on final (v11 29%); 95% on baseline (v11 92%) | Refuted: judge stays v11 on Sonnet |
+| B9 | B | Generator `v9-concise`: v8 plus a final length pass (say each thing once, steps <= ~40 words, item ~600 words) | - | pending | Planned |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1323,6 +1324,33 @@
   finds a different set. This goes into the write-up as the main limitation: the judge
   failure rate and my own each undercount.
 - **Then**: B8 (Opus generator), per the plan above, if the user approves its cost.
+
+### Iteration B9: generator cuts its own length (v9-concise)
+- **Date**: 2026-12-25
+- **Starting point** (`v8-category-notes`, two runs, judge v11): failure 14% (B7) and 29%
+  (final), pooled 21%. Median item 894 words, 9 steps of 56 words, 47 sentences (baseline: 392
+  words, 6 steps of 27, 19 sentences). Contradictions are the largest D1 fail group: 7 of 18
+  D1 fails over the two runs.
+- **Why**: every rule since B2 asked for more text, and no dimension scores length. Checking
+  for contradictions means checking sentence pairs: about 170 at baseline, about 1,080 now.
+  More pairs give the generator more chances to contradict itself and give a labeller more
+  to miss (056's vinegar count got past my labels). The user found final-run labelling
+  tedious for this reason.
+- **Change**: `prompts/generator/v9-concise.yaml` is v8's text plus one last pass: say each
+  thing once (a precaution's harm only in safety_info; a part described at its first
+  mention; the answer doesn't walk through the steps), one action and its check per step at
+  about 40 words, branches with no reason restated, about 600 words in all, and never cut
+  anything the earlier rules require. No other change; model Haiku 5.5, judge v11 on Sonnet.
+- **Run**: `gen-v9-concise`: `generate --prompt v9-concise`, `gate`, `label --target 10
+  --split holdout` (blind, before judging; note the minutes spent), `judge` (v11), `analyze
+  --compare-to gen-v1.1-baseline`.
+- **Hypothesis**: median item <= 650 words and <= 40 words per step; contradiction D1 fails
+  <= 2 (two-run mean 3.5); failure <= 21% and D1 >= 78% (completeness survives the cut);
+  truncations <= 2 (the extra pass adds thinking). Labelling 10 items takes clearly less time
+  per item than the final run did.
+- **Refuted if**: median item > 750 words, or failure > 29% (worse than either v8 run), or D1
+  < 75%. One run can't separate 14-29% (+/- 8 points), so a failure rate inside that range is
+  read as no change; the length and contradiction counts are the main readout.
 
 ### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
 - **Date**: 2026-12-22
