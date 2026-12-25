@@ -21,7 +21,7 @@
 | B6 | B | Generator `v7-branches`: no step numbers in branches, check and stop after each fix, stops credit only the fix made (D1) | - | 27% judge (B5 25%) | Keep (cross-references fixed); D3–D5 hand-check 10/10 pass |
 | B7 | B | Generator `v8-category-notes`: integral steps for plumbing and general, other categories unchanged as control (D1) | - | 14% judge (B6 27%; baseline 92%, 85% reduction) | Keep: meets the <= 18% target; D3–D5 hand-check 10/10 pass |
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
-| Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | pending | pending | Planned |
+| Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | 65% (D1, holdout, blind) | 29% judge (B7 14%) / 25% human (20 items) | Misses: decision pending |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1247,6 +1247,35 @@
   in the hand labels that the judge passes.
 - **If it misses**: a judge failure of 19-22% is within the run-to-run noise B7's control
   showed; report both runs. Above 22%, or agreement below 80%, reopens Phase B (B8) or Phase A.
+
+- **Result** (2026-12-25; judge v11, 59 items; 20 hand labels, all holdout, labelled before
+  judging): **misses on every count.**
+  - Judge failure 29% (17 of 59; 18 of 60, 30%, counting cut-off 013), against B7's 14% on the
+    same prompt, model and judge. 69% below the baseline, short of 80%.
+  - Human failure 25% (5 of 20: 030, 044, 048, 051, 060), above the plan's <= 20%. The baseline
+    was 93% on my labels.
+  - Agreement: D1 65% (13 of 20; the judge catches 0 of my 4 D1 fails and fails 3 items I
+    pass), below D-017's 80% trigger. D2 95% (misses my 051 fail), D6 95% (fails 025, which I
+    pass), D3-D5 100% (no fails either side). This is the clean, blind number; any label
+    correction after reading the judge's reasons is reported separately.
+- **B7's 14% was a low draw.** 8 vs 17 fails of 59 on one configuration (Fisher p = 0.07);
+  pooled, 25 of 118 = 21%. By category the B7 effect is gone: plumbing 6 of 12 fail again (B6
+  6, B7 1), general 4 (B6 5, B7 3), appliance 5 (B6 2, B7 1), electrical 0, HVAC 2. One run of
+  59 items can't resolve a change of 10 points: a single run's failure rate moves about +/- 8
+  points (one standard error at 20%).
+- **The disagreements fall into two kinds** (no overlap between my D1 fails and the judge's):
+  - I fail, the judge passes: items that assume a house the reader may not have, or don't
+    match real hardware. 030 (the weatherstrip fix fits few windows; V-strip can't go in a
+    groove), 048 (attic access assumed for a recessed light), 060; plus 044, a contradiction
+    the judge should catch (step 4 sends frost to a technician though the answer names frost
+    from a dirty filter as a fix, and step 5 waits for frost to melt). 051 fails D2 on my label.
+  - The judge fails, I pass: textual flaws I missed or didn't count. 007 ("float arm" not
+    described, D-014), 056 (vinegar: tools say 3 cups, steps use 5), 059 (step 7 runs the
+    system right after the foam; a tip says wait 24 hours).
+- **Notes from labelling** (not fails, for the write-up): 016 pulls the dryer out, pushes it
+  back and pulls it out again; 025 gives a pipe check that can't be done from above (it
+  fails safe, and the screw can't reach a pipe); 037 names a double breaker without a way to
+  tell which one, though its voltage test catches a wrong guess.
 
 ### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
 - **Date**: 2026-12-22
