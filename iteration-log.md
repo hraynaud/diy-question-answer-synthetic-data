@@ -23,7 +23,7 @@
 | B8 | B | Generator model Haiku 5.5 -> Opus 5.5, with v1.1 baseline on Opus for a 2x2 | - | - | Not run: B7 met the target |
 | Final | B | Fresh run of `v8-category-notes` (`gen-v8-final`), >= 20 blind hand labels before judging | 65% (D1, holdout, blind) | 29% judge (B7 14%) / 25% human (20 items) | Misses: judge model test next |
 | J1 | A | Judge `v11-opus`: v11's text unchanged, run on Opus 5.5 instead of Sonnet 5.5 | 55% (D1, final holdout; v11 65%); baseline D2 holdout 80% (v11 93%) | 46% judge on final (v11 29%); 95% on baseline (v11 92%) | Refuted: judge stays v11 on Sonnet |
-| B9 | B | Generator `v9-concise`: v8 plus a final length pass (say each thing once, steps <= ~40 words, item ~600 words) | - | pending | Planned |
+| B9 | B | Generator `v9-concise`: v8 plus a final length pass (say each thing once, steps <= ~40 words, item ~600 words) | 100% (D1, holdout, 10 items) | 22% judge (v8 pooled 21%) / 20% human (10 items); median 573 words (v8 924) | Keep: same quality, 38% shorter |
 
 <!-- One entry per prompt change (generator or judge):
 
@@ -1351,6 +1351,39 @@
 - **Refuted if**: median item > 750 words, or failure > 29% (worse than either v8 run), or D1
   < 75%. One run can't separate 14-29% (+/- 8 points), so a failure rate inside that range is
   read as no change; the length and contradiction counts are the main readout.
+
+- **Result** (2026-12-26, judge v11, 60 items, 0 truncations; first attempt lost 26 items to a
+  dropped connection and was regenerated in full, partial file kept as
+  `step1_generated.partial.jsonl`):
+
+  | Median per item | Baseline | v8 final | B9 |
+  |---|---|---|---|
+  | Words | 420 | 924 | 573 |
+  | Steps | 6 | 9 | 10 |
+  | Words per step | 27 | 55 | 28 |
+  | Sentences | 18 | 46 | 35 |
+  | Longest item | 671 | 1,189 | 792 |
+
+  (Counted the same way for all three runs; slightly different from the earlier 392/894
+  figures, which used another word count.)
+  - Failure 22% (13 of 60): D1 80% (12 fails), D2 98% (1), D3-D6 100%. Inside the v8 range
+    (14-29%, pooled 21%), so no change in quality. 3 items short of the 18% target.
+  - Contradiction D1 fails: 3 (005 answer vs step, 033 tip vs answer, 040 step vs safety),
+    against <= 2 predicted and a v8 mean of 3.5. Not a clear drop. The other D1 fails are 5
+    sequencing or dead-end flaws (006, 013, 038, 048, 049) and 4 missing coverage (017, 020,
+    041, 044). 049 is a cut-related slip: "go on to the step after next" points at the wrong
+    step.
+  - Human (10 blind items): 2 fail, 050 D2 (the stated reason for standing below the rail
+    makes no sense) and 055 D5 (steps written for a flat wall seam, not the ceiling-wall corner
+    asked about; truss uplift not named; the truss point came from Claude during labelling, so
+    055 is not fully blind). The judge passed both. D1 agreement 10/10; D2 and D5 9/10.
+  - Labelling notes: 050 steps 8-9 leave "post solid, rail still moves" without a hand-off
+    (labelled a note); 055 hunts the breaker panel for a drywall job and leaves the light off
+    for 3 days, the Phase B electrical rules spreading into a non-electrical item.
+- **Reading**: the length cut removed 38% of the words and brought steps back to baseline
+  length without losing completeness (D1 80% vs 78% and 87% on the v8 runs). It did not
+  measurably cut contradictions in one run. Kept: same failure rate, much cheaper to review.
+  The hypothesis's review-time claim was not measured (no minutes recorded).
 
 ### Iteration B8: generator model Haiku 5.5 -> Opus 5.5 (prompt unchanged)
 - **Date**: 2026-12-22
