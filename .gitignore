@@ -3,6 +3,11 @@ __pycache__/
 .env
 runs/*/
 !runs/.gitkeep
+# deliverable runs: baseline, blind final run, kept generator prompt
+!runs/gen-v1.1-baseline/
+!runs/gen-v8-final/
+!runs/gen-v9-concise/
+runs/*/*.partial.jsonl
 .pytest_cache/
 .ruff_cache/
 .superpowers/

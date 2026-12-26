@@ -1,0 +1,25 @@
+{
+  "run": "gen-v9-concise",
+  "total": 60,
+  "passed": 60,
+  "dropped_per_check": {
+    "schema": 0
+  },
+  "duplicates_removed": 0,
+  "category_counts": {
+    "appliance": 12,
+    "plumbing": 12,
+    "electrical": 12,
+    "hvac": 12,
+    "general": 12
+  },
+  "category_shares": {
+    "appliance": 0.2,
+    "plumbing": 0.2,
+    "electrical": 0.2,
+    "hvac": 0.2,
+    "general": 0.2
+  },
+  "min_share": 0.18,
+  "distribution_ok": true
+}

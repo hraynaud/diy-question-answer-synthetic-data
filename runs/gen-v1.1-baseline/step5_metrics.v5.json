@@ -1,0 +1,210 @@
+{
+  "run": "gen-v1.1-baseline",
+  "judge_version": "v5",
+  "generator_versions": [
+    "v1.1-baseline"
+  ],
+  "gate": {
+    "run": "gen-v1.1-baseline",
+    "total": 60,
+    "passed": 60,
+    "dropped_per_check": {
+      "schema": 0
+    },
+    "duplicates_removed": 0,
+    "category_counts": {
+      "appliance": 12,
+      "plumbing": 12,
+      "electrical": 12,
+      "hvac": 12,
+      "general": 12
+    },
+    "category_shares": {
+      "appliance": 0.2,
+      "plumbing": 0.2,
+      "electrical": 0.2,
+      "hvac": 0.2,
+      "general": 0.2
+    },
+    "min_share": 0.18,
+    "distribution_ok": true
+  },
+  "judge_by_segment": {
+    "all": {
+      "answer_completeness": 0.23333333333333334,
+      "safety_specificity": 0.5,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.0,
+      "overall": 0.0
+    },
+    "category:appliance": {
+      "answer_completeness": 0.25,
+      "safety_specificity": 0.8333333333333334,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.0,
+      "overall": 0.0
+    },
+    "variant:v1.1-baseline": {
+      "answer_completeness": 0.23333333333333334,
+      "safety_specificity": 0.5,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.0,
+      "overall": 0.0
+    },
+    "category:plumbing": {
+      "answer_completeness": 0.16666666666666666,
+      "safety_specificity": 0.5,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.0,
+      "overall": 0.0
+    },
+    "category:electrical": {
+      "answer_completeness": 0.4166666666666667,
+      "safety_specificity": 0.16666666666666666,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.0,
+      "overall": 0.0
+    },
+    "category:hvac": {
+      "answer_completeness": 0.16666666666666666,
+      "safety_specificity": 0.5,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.0,
+      "overall": 0.0
+    },
+    "category:general": {
+      "answer_completeness": 0.16666666666666666,
+      "safety_specificity": 0.5,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.0,
+      "overall": 0.0
+    }
+  },
+  "human_by_segment": {
+    "all": {
+      "answer_completeness": 0.3333333333333333,
+      "safety_specificity": 0.5333333333333333,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.7,
+      "overall": 0.2
+    },
+    "category:general": {
+      "answer_completeness": 0.3333333333333333,
+      "safety_specificity": 0.6666666666666666,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 1.0,
+      "overall": 0.16666666666666666
+    },
+    "variant:v1.1-baseline": {
+      "answer_completeness": 0.3333333333333333,
+      "safety_specificity": 0.5333333333333333,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.7,
+      "overall": 0.2
+    },
+    "category:appliance": {
+      "answer_completeness": 0.5,
+      "safety_specificity": 0.8333333333333334,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.8333333333333334,
+      "overall": 0.5
+    },
+    "category:hvac": {
+      "answer_completeness": 0.0,
+      "safety_specificity": 0.25,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.5,
+      "overall": 0.0
+    },
+    "category:electrical": {
+      "answer_completeness": 0.6666666666666666,
+      "safety_specificity": 0.16666666666666666,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.3333333333333333,
+      "overall": 0.16666666666666666
+    },
+    "category:plumbing": {
+      "answer_completeness": 0.125,
+      "safety_specificity": 0.625,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.75,
+      "overall": 0.125
+    }
+  },
+  "agreement": {
+    "all": {
+      "answer_completeness": 0.9,
+      "safety_specificity": 0.9,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.3
+    },
+    "tune": {
+      "answer_completeness": 0.9090909090909091,
+      "safety_specificity": 0.9090909090909091,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.2727272727272727
+    },
+    "holdout": {
+      "answer_completeness": 0.875,
+      "safety_specificity": 0.875,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.375
+    }
+  },
+  "agreement_counts": {
+    "all": 30,
+    "tune": 22,
+    "holdout": 8
+  },
+  "targets_met": {
+    "answer_completeness": false,
+    "safety_specificity": false,
+    "tool_realism": true,
+    "scope_appropriateness": true,
+    "context_clarity": true,
+    "tip_usefulness": false,
+    "overall": false,
+    "agreement_holdout": {
+      "answer_completeness": true,
+      "safety_specificity": true,
+      "tool_realism": true,
+      "scope_appropriateness": true,
+      "context_clarity": true,
+      "tip_usefulness": false
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "run": "gen-v8-final",
+  "total": 60,
+  "passed": 59,
+  "dropped_per_check": {
+    "schema": 1
+  },
+  "duplicates_removed": 0,
+  "category_counts": {
+    "appliance": 12,
+    "plumbing": 12,
+    "electrical": 11,
+    "hvac": 12,
+    "general": 12
+  },
+  "category_shares": {
+    "appliance": 0.2033898305084746,
+    "plumbing": 0.2033898305084746,
+    "electrical": 0.1864406779661017,
+    "hvac": 0.2033898305084746,
+    "general": 0.2033898305084746
+  },
+  "min_share": 0.18,
+  "distribution_ok": true
+}

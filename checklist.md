@@ -61,27 +61,27 @@ Goal: at least 80% agreement with my labels on every dimension.
 
 Goal: overall pass rate at least 80%, and failures down more than 80% from the baseline.
 
-- [ ] **Find the worst spot**: run `iterate b` and pick the lowest category × dimension
-- [ ] **Make one targeted change** in a new generator prompt file (e.g. `v2-...yaml`)
-- [ ] **Regenerate, gate and judge** a fresh run with the new prompt
-- [ ] **Measure before and after** against the baseline; log the hypothesis, metrics and
+- [x] **Find the worst spot**: run `iterate b` and pick the lowest category × dimension
+- [x] **Make one targeted change** in a new generator prompt file (e.g. `v2-...yaml`)
+- [x] **Regenerate, gate and judge** a fresh run with the new prompt
+- [x] **Measure before and after** against the baseline; log the hypothesis, metrics and
       keep/revert decision in `iteration-log.md`
-- [ ] **Repeat** until both targets hold:
-  - [ ] overall pass rate (all 6 dimensions pass) at least 80%
-  - [ ] failure rate below 20% of the baseline's (e.g. 60% → under 12%)
-- [ ] **Label the final run**: at least 20 items by hand, and check that failures drop on my
+- [x] **Repeat** until both targets hold (stopped after B9; both missed, see `docs/write-up.md`):
+  - [ ] overall pass rate (all 6 dimensions pass) at least 80% (missed: 71–78%)
+  - [ ] failure rate below 20% of the baseline's (e.g. 60% → under 12%) (missed: 92% → 21% pooled, 77% reduction)
+- [x] **Label the final run**: at least 20 items by hand, and check that failures drop on my
       labels too, not only the judge's
 
 ## Wrap up (deliverables, brief lines 300–322)
 
-- [ ] Charts saved as PNG in `visualizations/`, with titles and labelled axes:
-  - [ ] per-dimension pass rate (judge), before and after
-  - [ ] segment heatmap (category or prompt version × dimension)
-  - [ ] human vs judge agreement per dimension
-  - [ ] category distribution vs benchmark
-  - [ ] before/after paired bars per dimension
-- [ ] Revised judge prompt and corrected generator prompt committed, with every change in
+- [x] Charts saved as PNG in `visualizations/`, with titles and labelled axes:
+  - [x] per-dimension pass rate (judge), before and after
+  - [x] segment heatmap (category or prompt version × dimension)
+  - [x] human vs judge agreement per dimension
+  - [x] category distribution vs benchmark
+  - [x] before/after paired bars per dimension
+- [x] Revised judge prompt and corrected generator prompt committed, with every change in
       `iteration-log.md`
-- [ ] Per-item trace records (`traces.<judge version>.jsonl`) for the baseline and final runs
-- [ ] Pipeline runs all 6 steps end to end from the CLI
-- [ ] README: how to run each step, how to read the results, and the final numbers
+- [x] Per-item trace records (`traces.<judge version>.jsonl`) for the baseline and final runs
+- [x] Pipeline runs all 6 steps end to end from the CLI
+- [x] README: how to run each step, how to read the results, and the final numbers

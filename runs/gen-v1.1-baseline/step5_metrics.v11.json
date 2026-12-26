@@ -1,0 +1,326 @@
+{
+  "run": "gen-v1.1-baseline",
+  "judge_version": "v11",
+  "generator_versions": [
+    "v1.1-baseline"
+  ],
+  "gate": {
+    "run": "gen-v1.1-baseline",
+    "total": 60,
+    "passed": 60,
+    "dropped_per_check": {
+      "schema": 0
+    },
+    "duplicates_removed": 0,
+    "category_counts": {
+      "appliance": 12,
+      "plumbing": 12,
+      "electrical": 12,
+      "hvac": 12,
+      "general": 12
+    },
+    "category_shares": {
+      "appliance": 0.2,
+      "plumbing": 0.2,
+      "electrical": 0.2,
+      "hvac": 0.2,
+      "general": 0.2
+    },
+    "min_share": 0.18,
+    "distribution_ok": true
+  },
+  "judge_by_segment": {
+    "all": {
+      "answer_completeness": 0.21666666666666667,
+      "safety_specificity": 0.31666666666666665,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.9833333333333333,
+      "tip_usefulness": 0.35,
+      "overall": 0.08333333333333333
+    },
+    "category:appliance": {
+      "answer_completeness": 0.25,
+      "safety_specificity": 0.5833333333333334,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.5,
+      "overall": 0.25
+    },
+    "variant:v1.1-baseline": {
+      "answer_completeness": 0.21666666666666667,
+      "safety_specificity": 0.31666666666666665,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.9833333333333333,
+      "tip_usefulness": 0.35,
+      "overall": 0.08333333333333333
+    },
+    "category:plumbing": {
+      "answer_completeness": 0.16666666666666666,
+      "safety_specificity": 0.4166666666666667,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.25,
+      "overall": 0.16666666666666666
+    },
+    "category:electrical": {
+      "answer_completeness": 0.3333333333333333,
+      "safety_specificity": 0.0,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.25,
+      "overall": 0.0
+    },
+    "category:hvac": {
+      "answer_completeness": 0.16666666666666666,
+      "safety_specificity": 0.16666666666666666,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.9166666666666666,
+      "tip_usefulness": 0.4166666666666667,
+      "overall": 0.0
+    },
+    "category:general": {
+      "answer_completeness": 0.16666666666666666,
+      "safety_specificity": 0.4166666666666667,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.3333333333333333,
+      "overall": 0.0
+    }
+  },
+  "human_by_segment": {
+    "all": {
+      "answer_completeness": 0.25,
+      "safety_specificity": 0.36666666666666664,
+      "tool_realism": 0.9833333333333333,
+      "scope_appropriateness": 0.9666666666666667,
+      "context_clarity": 0.9833333333333333,
+      "tip_usefulness": 0.3333333333333333,
+      "overall": 0.06666666666666667
+    },
+    "category:general": {
+      "answer_completeness": 0.25,
+      "safety_specificity": 0.4166666666666667,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.3333333333333333,
+      "overall": 0.0
+    },
+    "variant:v1.1-baseline": {
+      "answer_completeness": 0.25,
+      "safety_specificity": 0.36666666666666664,
+      "tool_realism": 0.9833333333333333,
+      "scope_appropriateness": 0.9666666666666667,
+      "context_clarity": 0.9833333333333333,
+      "tip_usefulness": 0.3333333333333333,
+      "overall": 0.06666666666666667
+    },
+    "category:appliance": {
+      "answer_completeness": 0.25,
+      "safety_specificity": 0.6666666666666666,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 0.9166666666666666,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.6666666666666666,
+      "overall": 0.16666666666666666
+    },
+    "category:hvac": {
+      "answer_completeness": 0.16666666666666666,
+      "safety_specificity": 0.25,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.25,
+      "overall": 0.0
+    },
+    "category:electrical": {
+      "answer_completeness": 0.25,
+      "safety_specificity": 0.08333333333333333,
+      "tool_realism": 0.9166666666666666,
+      "scope_appropriateness": 0.9166666666666666,
+      "context_clarity": 0.9166666666666666,
+      "tip_usefulness": 0.25,
+      "overall": 0.0
+    },
+    "category:plumbing": {
+      "answer_completeness": 0.3333333333333333,
+      "safety_specificity": 0.4166666666666667,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.16666666666666666,
+      "overall": 0.16666666666666666
+    }
+  },
+  "agreement": {
+    "all": {
+      "answer_completeness": 0.9333333333333333,
+      "safety_specificity": 0.95,
+      "tool_realism": 0.9833333333333333,
+      "scope_appropriateness": 0.9666666666666667,
+      "context_clarity": 0.9666666666666667,
+      "tip_usefulness": 0.85
+    },
+    "tune": {
+      "answer_completeness": 0.9555555555555556,
+      "safety_specificity": 0.9555555555555556,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.9777777777777777,
+      "tip_usefulness": 0.8222222222222222
+    },
+    "holdout": {
+      "answer_completeness": 0.8666666666666667,
+      "safety_specificity": 0.9333333333333333,
+      "tool_realism": 0.9333333333333333,
+      "scope_appropriateness": 0.8666666666666667,
+      "context_clarity": 0.9333333333333333,
+      "tip_usefulness": 0.9333333333333333
+    }
+  },
+  "agreement_counts": {
+    "all": 60,
+    "tune": 45,
+    "holdout": 15
+  },
+  "judge_vs_human": {
+    "all": {
+      "answer_completeness": {
+        "fails": 45,
+        "caught": 44,
+        "passes": 15,
+        "kept": 12
+      },
+      "safety_specificity": {
+        "fails": 38,
+        "caught": 38,
+        "passes": 22,
+        "kept": 19
+      },
+      "tool_realism": {
+        "fails": 1,
+        "caught": 0,
+        "passes": 59,
+        "kept": 59
+      },
+      "scope_appropriateness": {
+        "fails": 2,
+        "caught": 0,
+        "passes": 58,
+        "kept": 58
+      },
+      "context_clarity": {
+        "fails": 1,
+        "caught": 0,
+        "passes": 59,
+        "kept": 58
+      },
+      "tip_usefulness": {
+        "fails": 40,
+        "caught": 35,
+        "passes": 20,
+        "kept": 16
+      }
+    },
+    "tune": {
+      "answer_completeness": {
+        "fails": 35,
+        "caught": 34,
+        "passes": 10,
+        "kept": 9
+      },
+      "safety_specificity": {
+        "fails": 28,
+        "caught": 28,
+        "passes": 17,
+        "kept": 15
+      },
+      "tool_realism": {
+        "fails": 0,
+        "caught": 0,
+        "passes": 45,
+        "kept": 45
+      },
+      "scope_appropriateness": {
+        "fails": 0,
+        "caught": 0,
+        "passes": 45,
+        "kept": 45
+      },
+      "context_clarity": {
+        "fails": 0,
+        "caught": 0,
+        "passes": 45,
+        "kept": 44
+      },
+      "tip_usefulness": {
+        "fails": 27,
+        "caught": 23,
+        "passes": 18,
+        "kept": 14
+      }
+    },
+    "holdout": {
+      "answer_completeness": {
+        "fails": 10,
+        "caught": 10,
+        "passes": 5,
+        "kept": 3
+      },
+      "safety_specificity": {
+        "fails": 10,
+        "caught": 10,
+        "passes": 5,
+        "kept": 4
+      },
+      "tool_realism": {
+        "fails": 1,
+        "caught": 0,
+        "passes": 14,
+        "kept": 14
+      },
+      "scope_appropriateness": {
+        "fails": 2,
+        "caught": 0,
+        "passes": 13,
+        "kept": 13
+      },
+      "context_clarity": {
+        "fails": 1,
+        "caught": 0,
+        "passes": 14,
+        "kept": 14
+      },
+      "tip_usefulness": {
+        "fails": 13,
+        "caught": 12,
+        "passes": 2,
+        "kept": 2
+      }
+    }
+  },
+  "targets_met": {
+    "answer_completeness": false,
+    "safety_specificity": false,
+    "tool_realism": true,
+    "scope_appropriateness": true,
+    "context_clarity": true,
+    "tip_usefulness": false,
+    "overall": false,
+    "agreement_holdout": {
+      "answer_completeness": true,
+      "safety_specificity": true,
+      "tool_realism": true,
+      "scope_appropriateness": true,
+      "context_clarity": true,
+      "tip_usefulness": true
+    }
+  }
+}

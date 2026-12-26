@@ -1,58 +1,95 @@
 # DIY repair Q&A: synthetic data with a calibrated judge
 
-The brief is `project-description.md` (converted from `project-description.rtf`).
+The brief is `project-description.md` (converted from
+`project-description.rtf`). The results and what they mean are in `docs/write-up.md`.
+
+## Results
+
+| | Baseline (`v1.1`) | Corrected (`v8` and `v9`, 3 runs pooled) |
+|---|---|---|
+| Failure rate, judge v11 | 92% (55 of 60) | 21% (38 of 178) |
+| Failure rate, human labels | 93% (56 of 60) | 23% (7 of 30) |
+| Median words per item | 420 | 573 on `v9` (924 on `v8`) |
+
+- **Reduction:** 77%, against the brief's 80%. One 60-item run varies by about ±8 points, so the
+  pooled figure is the one to read.
+- **Judge agreement:** the judge agrees with the human labels on at least 82% of items on every
+  dimension on the baseline. On the blind final run it agreed on 65% for D1 (answer
+  completeness).
+- **What the eval checks:** whether an answer is consistent and can be followed as written, not
+  whether the fix works on real hardware. See the write-up's limitations.
 
 ## Setup
 
 ```bash
 uv sync
-export ANTHROPIC_API_KEY=...   # or another provider; models are set in src/diyqa/config.py
+export ANTHROPIC_API_KEY=...   # models are set in src/diyqa/config.py
 uv run pytest
 ```
 
-## Working in the notebook
+Models: the generator runs on Haiku 5.5 and the judge on Sonnet 5.5. They're kept as different
+models so the judge doesn't grade its own output.
 
-`pipeline.ipynb` walks through the six steps in order. Cells marked ✍ are yours to write, and
-cells marked ✔ check your function on worked examples. Everything else calls the tested
-`diyqa` package.
+## Run the pipeline
 
-1. In a terminal: `export ANTHROPIC_API_KEY=...`, then `uv sync` and `code .` (VS Code inherits
-   the key from that terminal).
-2. Open `pipeline.ipynb` and pick the `.venv` interpreter as the kernel when VS Code asks.
-3. Run Section 0, then work down. After a kernel restart, run Section 0 again and continue from
-   any section: each one reads the files the previous step wrote under `runs/<run>/`.
-
-`tests/reference.py` holds working versions of your four functions for testing the plumbing.
-Don't open it if you want to solve the exercises yourself.
-
-## Run the pipeline (CLI, not wired yet)
-
-Each step reads the files the previous step wrote under `runs/<run>/`.
+Each step reads the files the previous step wrote under `runs/<run>/`. Steps 1 and 4 call the
+API; the others run locally.
 
 | Step | Command | Writes |
 |---|---|---|
-| 1 Generate | `uv run diyqa generate --run baseline --prompt v1-baseline` | `step1_generated.jsonl` |
-| 2 Gate | `uv run diyqa gate --run baseline` | `step2_gate.jsonl`, `step2_report.json` |
-| 3 Human labels | `uv run diyqa label --run baseline --limit 20` | `step3_human_labels.jsonl` |
-| 4 LLM judge | `uv run diyqa judge --run baseline --judge v1` | `step4_judge_labels.jsonl` |
-| 5 Analyze | `uv run diyqa analyze --run baseline --judge v1` | `step5_metrics.v1.json`, `traces.v1.jsonl`, `visualizations/*.png` (one set per judge version) |
-| 6A Calibrate judge | `uv run diyqa iterate a --run baseline --judge v1` | entry in `iteration-log.md` |
-| 6B Fix generator | `uv run diyqa iterate b --run baseline --judge v2` | entry in `iteration-log.md` |
+| 1 Generate | `uv run diyqa generate --run <run> --prompt v9-concise` | `step1_generated.jsonl` |
+| 2 Gate | `uv run diyqa gate --run <run>` | `step2_gate.jsonl`, `step2_report.json` |
+| 3 Human labels | `uv run diyqa label --run <run> --target 20 --split holdout` | `step3_human_labels.jsonl` |
+| 4 LLM judge | `uv run diyqa judge --run <run>` | `step4_judge_labels.v11.jsonl` |
+| 5 Analyze | `uv run diyqa analyze --run <run> --compare-to gen-v1.1-baseline` | `step5_metrics.v11.json`, `traces.v11.jsonl`, `visualizations/<run>-*.png` |
+| 6 Iterate | `uv run diyqa iterate a --run <run>` (judge) or `iterate b` (generator) | Prints only: `a` lists dimensions by holdout agreement, `b` lists categories by pass rate, lowest first. Record the change in `iteration-log.md` |
 
-After Phase B, write a new generator prompt (for example `prompts/generator/v2-…yaml`) and run
-steps 1–5 again under a new run name, with `--compare-to baseline` on `analyze`.
+Notes on the commands:
+- **Defaults.** `--prompt` defaults to `v1-baseline` and `--judge` to `v11`, the calibrated
+  judge.
+- **Label before judging.** That keeps the human labels blind: the labelling CLI shows items in
+  shuffled order and never shows judge scores.
+- **`--split`.** Without it, labels are split into tune and holdout by trace id. Change the judge
+  only from tune disagreements.
+- **Reruns append.** `generate` adds to an existing run file rather than replacing it. To redo a
+  run, move the old file aside first.
+
+## Reading the results
+
+`analyze` prints, for each of the six dimensions:
+- the pass rate, from the judge and from the human labels;
+- human/judge agreement on the tune and holdout splits;
+- "fails caught" and "passes kept". These matter when almost everything passes: then high
+  agreement can hide a judge that catches none of the fails.
+
+With `--compare-to` it also prints the failure rate before and after, and whether the 80%
+reduction is met.
+
+`traces.<judge>.jsonl` joins steps 1–4 for each item: the generated item, its gate result, the
+human labels and the judge's labels with reasons. Use it to audit any single label.
+
+The charts in `visualizations/` are, per run and judge version:
+
+| File | Shows |
+|---|---|
+| `*-pass-rates.png` | Pass rate per dimension, judge and human |
+| `*-segment-heatmap.png` | Pass rate by category × dimension: where to aim the next prompt change |
+| `*-agreement.png` | Human/judge agreement per dimension |
+| `*-before-after.png` | Paired bars per dimension against the compared run |
+| `*-distribution.png` | Category counts against the benchmark |
 
 ## Layout
 
 | Path | Holds |
 |---|---|
-| `src/diyqa/schemas.py` | Pydantic models: Q&A item, gate result, label record, trace record |
-| `src/diyqa/step*.py` | One module per step |
-| `prompts/{generator,judge}/` | Versioned prompt templates; a new file per change |
-| `runs/<run>/` | Outputs of each run (baseline and corrected kept apart) |
+| `src/diyqa/` | The package: `schemas.py` (Pydantic models), one `step*.py` per step, `cli.py` |
+| `prompts/generator/`, `prompts/judge/` | Versioned prompt templates, one file per change. Kept: `generator/v9-concise.yaml`, `judge/v11.yaml` |
+| `runs/gen-v1.1-baseline/` | Baseline run, with 60 human labels and every judge version's labels |
+| `runs/gen-v8-final/` | Blind final run of the `v8` prompt, with 20 human labels |
+| `runs/gen-v9-concise/` | Run of the kept `v9` prompt, with 10 human labels |
 | `visualizations/` | Chart PNGs |
 | `iteration-log.md` | Every prompt change, with its hypothesis, result and decision |
+| `docs/decisions.md` | The labelling rules, D-001 to D-019 |
+| `docs/write-up.md` | Results, limitations and lessons |
 
-## Status
-
-The plumbing for all six steps is implemented and tested, and the notebook drives it. The CLI commands are still stubs: they get wired up once your functions have moved into the package (notebook Section 7).
+`pipeline.ipynb` was used to learn the code; the CLI is the maintained way to run the pipeline.
