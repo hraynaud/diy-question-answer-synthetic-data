@@ -80,3 +80,52 @@ the project for each one (numbers from `iteration-log.md`, rules from `docs/deci
   catches none of my fails. Report "fails caught" and "passes kept" alongside agreement.
 - **Write each rule down as a decision, with examples**, and keep the reason it changed.
   D-013 to D-016 became the rubric that both I and the judge apply.
+
+## Framing: impedance mismatch between the human and the judge
+
+Use the electrical sense: where two parts with different impedances meet, part of the signal
+reflects back instead of passing through. Here the human and the judge are the two parts and the
+rubric is the joint. Whatever one of us checks and the rubric doesn't put into words doesn't
+cross over. (Readers from software will think of object-relational impedance mismatch; one
+sentence pointing to the electrical sense will help.)
+
+### Each side reads a different signal
+- **I read items against real houses.** My best catch, 030 (window drafts), came from looking at a
+  window in my own house: the weatherstrip it describes isn't what most windows have, and the
+  adhesive V-strip it names can't go in a groove.
+- **The judge reads items against themselves**: contradictions, counts that don't match (056: 3
+  cups of vinegar in the tools list, 5 in the steps), steps in the wrong order.
+
+### Phase A was the matching network
+- Making the rules literal moved us toward each other, and it changed my labels more than the
+  judge's ("name the harm in plain words"; the four tip tests; 32 of 60 D6 labels re-done).
+- Agreement went from 50% to at least 82% on every dimension on the baseline.
+
+### The blind final run showed where the match stopped
+- It held wherever a rule existed: D2–D6 at 95–100%.
+- On D1 it fell to 65%. "Does this fit a real house?" was never written into the rubric, and the
+  judge caught none of my 4 D1 fails (030 weatherstrip, 048 attic assumed, 060, 044 frost
+  contradiction). It failed 3 items I had passed (007, 056, 059), all on flaws visible in the text.
+- **Length widened the gap.** Items doubled in length (420 to 924 words), so my check for
+  contradictions got slower and less reliable while the judge's doesn't tire. Phase B pushed our
+  strengths further apart.
+
+### Where the metaphor strains
+- **It isn't only between human and LLM.** Sonnet and Opus disagreed too: on the final run my D1
+  fails overlapped Opus on one item (044) and Sonnet on none, and the two models shared two. A
+  stronger judge agreed with me less (D1 55% vs 65%). Each labeler reads the same text against a
+  different reference.
+- **Matching isn't correctness.** Perfect agreement would only mean we make the same calls, and
+  we could both be wrong. On 055 (ceiling-wall crack) I'd have reached the right label for a
+  reason my own rules don't support; the reason that does (truss uplift) took framing knowledge I
+  didn't have. The real reference is a tradesperson or a repair actually carried out, and the
+  project had neither. So there are two mismatches: me against the judge, and both of us against
+  the real world.
+
+### Possible arc
+1. Two labelers, one rubric.
+2. Phase A: build the matching network (the literal rules).
+3. The blind run: what reflected back.
+4. Why a stronger judge didn't help (J1).
+5. What would close the gap: a domain where a source text settles what's right, or checks
+   against the real world.
