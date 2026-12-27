@@ -22,7 +22,9 @@ prompt change is in `iteration-log.md` and every labelling rule in `docs/decisio
 A six-step pipeline in the `diyqa` package, run from the CLI (see `README.md`):
 
 1. **Generate** Q&A items for five repair categories with Instructor and Pydantic (Haiku 5.5).
-2. **Gate** them: schema checks, deduplication, and a check that each category is 20% of the set.
+2. **Gate** them: a schema check, eight cheap pre-checks (one or two per dimension: minimum
+   lengths, generic safety and tip phrases, pro-only tools, a hand-off when a trigger word appears),
+   deduplication, and a check that each category is 20% of the set.
 3. **Label** items by hand on six pass/fail dimensions, in a CLI that hides the judge's scores.
 4. **Judge** every item on the same six dimensions (Sonnet 5.5, a different model from the
    generator).
@@ -83,6 +85,25 @@ met; the final run showed it was a low draw (Fisher p = 0.07 for the difference)
 On the baseline the judge meets the brief's ≥ 80% on every dimension. The final run's 65% on D1 is
 the number that matters most: on 20 items labelled before reading the judge, the judge caught none
 of my four D1 fails, and failed three items I had passed.
+
+### Agreement by category
+
+The same agreement, split by repair category, over all human labels on each run (`analyze` prints
+this table; it's in `agreement_by_segment` in `step5_metrics.v11.json`):
+
+| Run (labels per category) | Cells below 80% |
+|---|---|
+| Baseline (12 each) | Appliance D6 50%; every other cell 83–100% |
+| Final, blind (3–5 each) | D1: general 50%, HVAC 33%, plumbing 67%. Appliance and electrical D1 80% |
+| B9, blind (1–4 each) | General D2 and D5 75% (one item each) |
+
+Two things show up here that the per-dimension totals hide:
+
+- **The baseline's 82% on D6 averages one bad category with four good ones.** Appliance tips were
+  where my labels and the judge's split most, at 50%; the other categories were 83–100%.
+- **The final run's D1 miss isn't spread evenly.** Appliance and electrical held at 80%; general,
+  HVAC and plumbing fell to 33–67%. With 3–5 labels per category, one item moves a cell 20–33
+  points, so these are pointers to items worth reading, not measured rates.
 
 ## How the judge was calibrated (Phase A)
 
@@ -196,10 +217,10 @@ Neither fails a dimension, but both make the repair longer and harder for no saf
 
 | Requirement | Result |
 |---|---|
-| ≥ 50 items per run, all 5 categories, ≥ 95% pass schema | Met on every run (gate 98–100%; the final run dropped 1 item on schema) |
+| ≥ 50 items per run, all 5 categories, ≥ 95% pass schema | Met on every run (gate 98–100%; the final run dropped 1 item on schema; the eight pre-checks dropped none, and dedup removed none) |
 | Each category ≥ 20% of the set | Met (12 per category) |
 | ≥ 20 human labels per run | Met: 60 baseline, 20 final, 10 on B9 |
-| Human/judge agreement ≥ 80% per dimension | Met on the baseline; missed on the blind final run (D1 65%) |
+| Human/judge agreement ≥ 80% per dimension | Met on the baseline; missed on the blind final run (D1 65%). Per category, baseline appliance D6 is 50% |
 | ≥ 80% of items pass all six dimensions (judge) | Missed: 71–78% on the corrected runs |
 | > 80% reduction in failure rate | Missed: 77% pooled (76% on v9) |
 | Drop in failure rate for both human labels and judge | Met: human 93% to 23%, judge 92% to 21% |

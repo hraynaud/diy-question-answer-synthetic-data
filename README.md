@@ -59,6 +59,7 @@ Notes on the commands:
 `analyze` prints, for each of the six dimensions:
 - the pass rate, from the judge and from the human labels;
 - human/judge agreement on the tune and holdout splits;
+- human/judge agreement per category, over all human labels;
 - "fails caught" and "passes kept". These matter when almost everything passes: then high
   agreement can hide a judge that catches none of the fails.
 

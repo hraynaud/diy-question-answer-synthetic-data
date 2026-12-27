@@ -183,6 +183,73 @@
     "tune": 0,
     "holdout": 10
   },
+  "agreement_by_segment": {
+    "all": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 0.9,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.9,
+      "tip_usefulness": 1.0
+    },
+    "category:general": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 0.75,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.75,
+      "tip_usefulness": 1.0
+    },
+    "variant:v9-concise": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 0.9,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.9,
+      "tip_usefulness": 1.0
+    },
+    "category:appliance": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 1.0,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 1.0
+    },
+    "category:hvac": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 1.0,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 1.0
+    },
+    "category:electrical": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 1.0,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 1.0
+    },
+    "category:plumbing": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 1.0,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 1.0
+    }
+  },
+  "agreement_counts_by_segment": {
+    "all": 10,
+    "category:general": 4,
+    "variant:v9-concise": 10,
+    "category:appliance": 3,
+    "category:hvac": 1,
+    "category:electrical": 1,
+    "category:plumbing": 1
+  },
   "judge_vs_human": {
     "all": {
       "answer_completeness": {

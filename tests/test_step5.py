@@ -138,3 +138,21 @@ def test_summary_table_shows_fails_caught_and_passes_kept(run10):
     assert "fails caught" in table and "passes kept" in table
     rows = [line for line in table.splitlines() if line.startswith("safety_specificity")]
     assert any("0/0" in row and "3/4" in row for row in rows)
+
+
+def test_agreement_by_segment(run10):
+    m = _analyze()
+    seg = m["agreement_by_segment"]
+    counts = m["agreement_counts_by_segment"]
+    # r-003 is the only labelled electrical item; the judge failed its D2, the human passed it.
+    assert seg["category:electrical"]["safety_specificity"] == 0.0
+    assert counts["category:electrical"] == 1
+    assert seg["all"] == m["agreement"]["all"]
+    assert counts["all"] == 6
+    assert seg["variant:v1-baseline"]["safety_specificity"] == pytest.approx(5 / 6)
+
+
+def test_summary_table_shows_agreement_by_category(run10):
+    table = summary_table(_analyze())
+    assert "agreement by category" in table
+    assert "electrical (n=1)" in table

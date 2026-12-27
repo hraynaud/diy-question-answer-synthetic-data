@@ -4,7 +4,8 @@ Joins Steps 1-4 into one trace record per item (traces.<judge version>.jsonl), t
 (all, each category, each generator prompt version): judge and human pass rates with the
 `metrics.pass_rates`, and human/judge agreement with `metrics.agreement`, reported
 for all human labels, the tune split and the holdout split, with `metrics.catch_counts`
-(fails caught, passes kept) per split. Writes step5_metrics.<judge version>.json.
+(fails caught, passes kept) per split. Agreement is also reported per segment, over all
+human labels. Writes step5_metrics.<judge version>.json.
 Charts are in diyqa.charts.
 """
 
@@ -112,6 +113,13 @@ def analyze(
         )
         caught[name] = catch_counts(shared, judged)
 
+    agree_seg: dict[str, dict[str, float]] = {}
+    agree_seg_counts: dict[str, int] = {}
+    shared_all = [h for h in humans if h.trace_id in judged_ids]
+    for seg, hs in _segments(shared_all, recs).items():
+        agree_seg[seg] = _checked("agreement", agreement(hs, judged), set(DIMENSIONS))
+        agree_seg_counts[seg] = len(hs)
+
     judge_seg = rates(_segments(judged, recs)) if judged else {}
     holdout = agree["holdout"]
     targets = {
@@ -133,6 +141,8 @@ def analyze(
         "agreement_counts": {
             k: sum(h.trace_id in judged_ids for h in v) for k, v in splits.items()
         },
+        "agreement_by_segment": agree_seg,
+        "agreement_counts_by_segment": agree_seg_counts,
         "judge_vs_human": caught,
         "targets_met": targets,
     }
@@ -177,6 +187,23 @@ def summary_table(metrics: dict) -> str:
     lines.append(f"agreement labels: tune {counts['tune']}, holdout {counts['holdout']}")
     lines.append("")
     lines.append(catch_table(metrics))
+    lines.append("")
+    lines.append(segment_agreement_table(metrics))
+    return "\n".join(lines)
+
+
+def segment_agreement_table(metrics: dict) -> str:
+    """Rows: the 6 dimensions. Columns: human/judge agreement per category, over all human
+    labels; each header gives the number of items labelled by both."""
+    agree = metrics.get("agreement_by_segment", {})
+    counts = metrics.get("agreement_counts_by_segment", {})
+    categories = sorted(seg for seg in agree if seg.startswith("category:"))
+    headers = [f"{seg.removeprefix('category:')} (n={counts[seg]})" for seg in categories]
+    lines = ["agreement by category (all human labels)"]
+    lines.append(f"{'dimension':<24}" + "".join(f"{h:>20}" for h in headers))
+    for dimension in DIMENSIONS:
+        cells = "".join(f"{agree[seg][dimension]:>20.0%}" for seg in categories)
+        lines.append(f"{dimension:<24}{cells}")
     return "\n".join(lines)
 
 

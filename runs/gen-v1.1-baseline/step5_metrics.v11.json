@@ -190,6 +190,73 @@
     "tune": 45,
     "holdout": 15
   },
+  "agreement_by_segment": {
+    "all": {
+      "answer_completeness": 0.9333333333333333,
+      "safety_specificity": 0.95,
+      "tool_realism": 0.9833333333333333,
+      "scope_appropriateness": 0.9666666666666667,
+      "context_clarity": 0.9666666666666667,
+      "tip_usefulness": 0.85
+    },
+    "category:general": {
+      "answer_completeness": 0.9166666666666666,
+      "safety_specificity": 1.0,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 1.0
+    },
+    "variant:v1.1-baseline": {
+      "answer_completeness": 0.9333333333333333,
+      "safety_specificity": 0.95,
+      "tool_realism": 0.9833333333333333,
+      "scope_appropriateness": 0.9666666666666667,
+      "context_clarity": 0.9666666666666667,
+      "tip_usefulness": 0.85
+    },
+    "category:appliance": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 0.9166666666666666,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 0.9166666666666666,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.5
+    },
+    "category:hvac": {
+      "answer_completeness": 1.0,
+      "safety_specificity": 0.9166666666666666,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 0.9166666666666666,
+      "tip_usefulness": 0.8333333333333334
+    },
+    "category:electrical": {
+      "answer_completeness": 0.9166666666666666,
+      "safety_specificity": 0.9166666666666666,
+      "tool_realism": 0.9166666666666666,
+      "scope_appropriateness": 0.9166666666666666,
+      "context_clarity": 0.9166666666666666,
+      "tip_usefulness": 1.0
+    },
+    "category:plumbing": {
+      "answer_completeness": 0.8333333333333334,
+      "safety_specificity": 1.0,
+      "tool_realism": 1.0,
+      "scope_appropriateness": 1.0,
+      "context_clarity": 1.0,
+      "tip_usefulness": 0.9166666666666666
+    }
+  },
+  "agreement_counts_by_segment": {
+    "all": 60,
+    "category:general": 12,
+    "variant:v1.1-baseline": 60,
+    "category:appliance": 12,
+    "category:hvac": 12,
+    "category:electrical": 12,
+    "category:plumbing": 12
+  },
   "judge_vs_human": {
     "all": {
       "answer_completeness": {
