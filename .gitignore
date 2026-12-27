@@ -13,3 +13,6 @@ runs/*/*.partial.jsonl
 .superpowers/
 .DS_Store
 data/
+
+# Working notes, not part of the project
+archive/
