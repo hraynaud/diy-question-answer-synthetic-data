@@ -1,8 +1,8 @@
 # Write-up: synthetic DIY repair Q&A with a calibrated judge
 
-Built 2026-12-13 to 2026-12-26. The course brief isn't in this repo; its
-targets are listed in "Against the brief" below. Every prompt change is in `iteration-log.md` and
-every labelling rule in `docs/decisions.md`.
+Built 2026-12-13 to 2026-12-26. The original project brief isn't in this repo; its targets are
+listed in "Against the brief" below. Every prompt change is in `iteration-log.md` and every
+labelling rule in `docs/decisions.md`.
 
 ## Summary
 

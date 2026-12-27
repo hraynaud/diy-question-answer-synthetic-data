@@ -1,12 +1,11 @@
 # DIY repair Q&A: synthetic data with a calibrated judge
 
-The pipeline generates DIY repair
-Q&A with one model, gates it, labels it by hand and with an LLM judge on six pass/fail dimensions,
-calibrates the judge against the hand labels, then improves the generator prompt against the judge.
-The results and what they mean are in `docs/write-up.md`.
+The pipeline generates DIY repair Q&A with one model, gates it, labels it by hand and with an LLM
+judge on six pass/fail dimensions, calibrates the judge against the hand labels, then improves the
+generator prompt against the judge. The results and what they mean are in `docs/write-up.md`.
 
-The original project brief isn't in this repo. Notes that cite
-`project-description.md` by line refer to it.
+The original project brief isn't in this repo. Notes that cite `project-description.md` by line
+refer to it.
 
 ## Results
 
